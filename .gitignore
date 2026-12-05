@@ -15,3 +15,7 @@ VoC/**/*.bak
 .jules/sessions/
 .hypernexus/
 scripts/__pycache__/
+
+# Python bytecode (never track)
+*.pyc
+__pycache__/
