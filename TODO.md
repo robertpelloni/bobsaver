@@ -51,7 +51,7 @@
 - [x] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** IMPLEMENTED v1.0.54 (single-phase core) + v1.0.59 (multiphase: two miscible fluids with per-phase properties and cohesion mixing) — `fluid/SphFluidEngine.java`, Engine Lab entry.
 
 - [ ] **Video Interpolation Pipeline (Phase 3):** UNVERIFIED — submodule claim, not hub code
-    - Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker.
+    - [x] Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker. DONE v1.0.65 — `org.jwildfire.ml.VideoInterpolationWrapper` over the RPC bridge (params-aware infer, packed [2,...] frame pair + alpha); 4 headless wire-contract tests. File-level Easy Movie Maker hookup remains as follow-up work.
 
 - [ ] **Audio & Speech Architecture (Phase 3):** UNVERIFIED — submodule claim, not hub code
     - Implement `SpeechGenerationWrapper.java` using `PythonEnvironmentManager` and `PythonRPCBridge` to interface with F5-TTS/Zonos.

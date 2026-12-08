@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.65] - 2026-12-08
+
+### Added (JWildfire)
+- **VideoInterpolationWrapper** — FILM/RIFE frame interpolation over `MlBridge` (packed `[2,...]` frame pair + `params:{alpha}` wire extension, backward compatible). 4 headless wire-contract tests. Model-call layer done; Easy Movie Maker file hookup is follow-up.
+
 ## [1.0.64] - 2026-12-08
 
 ### Added (JWildfire)

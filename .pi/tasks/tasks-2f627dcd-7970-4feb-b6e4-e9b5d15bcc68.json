@@ -1,5 +1,5 @@
 {
-  "nextId": 26,
+  "nextId": 27,
   "tasks": [
     {
       "id": "11",
@@ -173,13 +173,25 @@
       "id": "25",
       "subject": "PythonEnvironmentManager (voc_base/voc_sd venv lifecycle)",
       "description": "TODO.md Phase 3 sub-item (the pair of the just-shipped RPC bridge): implement Python virtual environment manager (PythonEnvironmentManager.java) to handle setup and lifecycle of voc_base, voc_sd environments from Java. Design in org.jwildfire.ml: EnvSpec (name + requirements), PythonEnvironmentManager with ensure(spec) creating venvs via an injectable CommandRunner (ProcessBuilder impl default; stub-injectable for headless tests), interpreter verification, pip requirements install, EnvHandle exposing interpreter path. Reuse MlException. Tests must not require real Python (fake CommandRunner capturing invocations; optional integration test guarded by assumption if python present). Flip TODO line 46 with DONE evidence, CHANGELOG, VERSION 1.0.64, Gradle compile+test gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building PythonEnvironmentManager",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734102179,
-      "updatedAt": 1796734183507
+      "updatedAt": 1796734468800
+    },
+    {
+      "id": "26",
+      "subject": "VideoInterpolationWrapper (FILM/RIFE via RPC bridge)",
+      "description": "TODO.md Phase 3 sub-item line 54: integrate local video interpolation tools (FILM, RIFE) by creating VideoInterpolationWrapper.java using the PythonEnvironmentManager and PythonRPCBridge scaffolding (now org.jwildfire.ml). Scope: wrapper class over MlBridge (model ids \"film\"/\"rife\") exposing frame-pair interpolation (MlTensor frameA/frameB + alpha in [0,1]), packing both frames into one wire tensor [2,...] with a small optional \"params\" extension to MlJson requests (backward compatible; response unchanged). Validation of matching shapes + alpha range. Headless tests against the JDK mock HTTP server asserting the wire layout (data concat, shape [2]+orig, alpha param) and error paths. The Easy Movie Maker file-level hookup stays a separate future task (note it in the TODO flip). Flip TODO line 54 with DONE evidence, CHANGELOG, VERSION 1.0.65, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building VideoInterpolationWrapper",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796734468830,
+      "updatedAt": 1796734492813
     }
   ]
 }
