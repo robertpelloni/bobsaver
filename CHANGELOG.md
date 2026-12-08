@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.71] - 2026-12-08
+
+### Added (JWildfire)
+- **Electric Sheep DecentralizedClient** — NIO socket job-poll/frame-submit client with line-delimited JSON protocol (Phase 4 client layer). 8 headless mock-server tests.
+
 ## [1.0.70] - 2026-12-08
 
 ### Added (JWildfire)

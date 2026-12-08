@@ -56,8 +56,8 @@
 - [x] **Audio & Speech Architecture (Phase 3):** DONE v1.0.66 (model-call layer) — F5-TTS/Zonos integration via `org.jwildfire.ml.SpeechGenerationWrapper`. (Was "UNVERIFIED — submodule claim, not hub code".)
     - [x] Implement `SpeechGenerationWrapper.java` using `PythonEnvironmentManager` and `PythonRPCBridge` to interface with F5-TTS/Zonos. DONE v1.0.66 — `org.jwildfire.ml.SpeechGenerationWrapper` over the RPC bridge (text/speed params on the widened `Map<String,?>` channel); 4 headless wire-contract tests.
 
-- [ ] **Electric Sheep Network Revival (Phase 4):** UNVERIFIED — submodule claim, not hub code
-    - Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.
+- [x] **Electric Sheep Network Revival (Phase 4):** DONE v1.0.71 (client layer) — `org.jwildfire.electricsheep.DecentralizedClient`: NIO socket job polling + frame result submission with a line-delimited JSON protocol; 8 headless mock-server tests. (Was "UNVERIFIED — submodule claim, not hub code".) *Follow-up: tracking server side + fractal job definition format.*
+    - [x] Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server. DONE v1.0.71.
 
 - [x] **Advanced ML Features (Phase 3):** DONE v1.0.69–1.0.70 — audio-reactive StableDiffusionWrapper + DatasetGenerator shipped in `org.jwildfire.ml`. (Was "UNVERIFIED — submodule claim, not hub code (greenfield)".)
     - [x] Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters. DONE v1.0.69 — truth note: the class was verified absent, so `org.jwildfire.ml.StableDiffusionWrapper` was CREATED and extended together; `AudioReactiveParams.fromSpectrum` maps bass→cfg / treble→steps / mid→seed deterministically; 5 headless tests.

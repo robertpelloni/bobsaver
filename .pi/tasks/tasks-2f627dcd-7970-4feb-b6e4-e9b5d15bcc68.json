@@ -1,5 +1,5 @@
 {
-  "nextId": 32,
+  "nextId": 33,
   "tasks": [
     {
       "id": "11",
@@ -245,13 +245,25 @@
       "id": "31",
       "subject": "DatasetGenerator (synthetic image+caption datasets for LoRA)",
       "description": "TODO.md Advanced ML Features (Phase 3) second sub-item: \"Implement DatasetGenerator.java to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs.\" Design org.jwildfire.ml.DatasetGenerator: config (output dir, count, width/height, seed, caption word pools/templates), streaming per-index generation (no memory blowup) with deterministic per-sample seeding (same seed => identical output bytes), procedural synthetic images (gradient/plasma pattern via BufferedImage, PNG via ImageIO) + caption text, plus a manifest (index -> caption, e.g. manifest.jsonl) so the output is a usable image-caption pair dataset for LoRA fine-tuning. Headless tests in temp dirs: file counts/dims valid PNGs, captions non-blank with template tokens, determinism (same seed identical bytes), different seeds differ, manifest lines pair correctly, validation (count/dims). When both Advanced ML sub-items are done, flip the Advanced ML parent checkbox too. CHANGELOG, VERSION 1.0.70, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building DatasetGenerator",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796737176493,
-      "updatedAt": 1796737209309
+      "updatedAt": 1796737459675
+    },
+    {
+      "id": "32",
+      "subject": "Electric Sheep DecentralizedClient (NIO job poll/result submit)",
+      "description": "TODO.md Electric Sheep Network Revival (Phase 4): \"Implement DecentralizedClient.java to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.\" Design org.jwildfire.electricsheep.DecentralizedClient (AutoCloseable): NIO SocketChannel TCP client, newline-delimited JSON protocol (poll -> job{id,frames,payload} | idle; result{jobId,frame,data base64} -> ack; protocol errors -> IOException), nested RenderJob record + small protocol codec (string/number flat JSON, proper escaping). Frame bytes travel base64 (java.util.Base64). Headless tests with an in-process mock tracking server thread (ServerSocket): job poll parsing, idle empty-Optional, submit round-trip (jobId/frame/base64 verified server-side), ack handling, protocol-violation -> IOException, connection refused graceful, close() idempotent. Flip the TODO block with evidence, CHANGELOG, VERSION 1.0.71, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building Electric Sheep DecentralizedClient",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796737510765,
+      "updatedAt": 1796737510775
     }
   ]
 }
