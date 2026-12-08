@@ -1,5 +1,5 @@
 {
-  "nextId": 37,
+  "nextId": 38,
   "tasks": [
     {
       "id": "11",
@@ -305,13 +305,25 @@
       "id": "36",
       "subject": "Apophysis dispositions resolved + gap ingestion",
       "description": "Next concrete step from the refreshed IDEAS.md/TODO transform entry: resolve the 3 dispositions in APOPHYSIS_MAPPING.md (v1.0.62) by comparing actual math, then ingest anything genuinely missing into create/tina/variation/ (register in VariationFuncList.java, contract test). Scope: (1) read apophysis-j MoebiusVariation/SecantVariation/MoveVariation sources; (2) read JWildfire counterparts (mobius family incl. MobiusFunc, Secant2Func, shift/affine params); (3) mathematically compare each disposition — Moebius vs mobius family, Secant vs secant2 (is Apophysis Secant the base case?), Move vs affine translation; (4) ingest any true gaps (likely Secant base case) as *Func with registration + deterministic contract test; (5) spot-check 3-4 of the 38 same-name pairs for parameterization drift (e.g. butterfly, lazysusan, popcorn2) and record findings; (6) update APOPHYSIS_MAPPING.md dispositions table with evidence. VERSION 1.0.75, CHANGELOG, TODO note, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Resolving Apophysis formula dispositions",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796739843361,
-      "updatedAt": 1796739843382
+      "updatedAt": 1796740351290
+    },
+    {
+      "id": "37",
+      "subject": "Particle Life spatial hash + measured evidence",
+      "description": "From the IDEAS.md benchmark entry: make the O(n^2) Particle Life neighbor loop a measurable optimization target (spatial hash like SPH already uses) instead of a guess. Scope: (1) read JWildfire ParticleLifeEngine.java (and the 3D variant) to find the pairwise force loop; (2) implement a spatial hash grid (cell = interaction radius; rebuild per step, query neighbor cells) behind the same math so results stay correct; (3) correctness test: brute-force reference vs spatial-hash forces on randomized configs within tight tolerance (summation-order differences allowed ~1e-9); (4) timing evidence: a small headless benchmark comparing brute vs hash at production-ish particle counts (print results; avoid flaky hard assertions on wall time); (5) update the IDEAS.md/TODO benchmark entry with the measured outcome, CHANGELOG, VERSION 1.0.76, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Optimizing Particle Life with a spatial hash",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796740351302,
+      "updatedAt": 1796740351313
     }
   ]
 }

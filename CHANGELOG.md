@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.76] - 2026-12-08
+
+### Added (JWildfire)
+- **Particle Life spatial hash** — both engines (2D/3D) accelerated with counting-sort grids; brute-force equivalence proven by tests. Measured: **89.8x** (2D, 3000 particles) and **103.6x** (3D volume) speedups. 9 new tests; existing contract suite green.
+
 ## [1.0.75] - 2026-12-08
 
 ### Added (JWildfire)
