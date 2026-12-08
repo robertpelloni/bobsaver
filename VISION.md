@@ -1,14 +1,15 @@
 # Omni-Workspace Global Vision & Design Architecture
 
-> **ASPIRATIONAL — NOT IMPLEMENTED (truth pass, 2026-11-19)**
+> **ASPIRATIONAL — PARTIALLY REALIZED (truth pass, updated 2026-12-08, v1.0.50)**
 >
-> Everything below is a stated ambition, not an implementation, not a roadmap of record, and not a description of this repository. As of v1.0.45 (2026-11-17, head 11ad1cee):
+> Everything below remains a stated ambition, not a roadmap of record. Verified state as of v1.0.50 (2026-12-08):
 >
-> - bobsaver contains essentially no application code of its own — only `scripts/` sync tooling, submodule pointers, and a Visions of Chaos *data* dump (see `README.md`).
-> - No VoC assimilation, FFM native-visualizer bridge, ML orchestration, 3D export hub, autonomous DJ, or Electric Sheep rendering network exists in this repo. Any code bearing those names lives, if at all, in a submodule repo and is **unverified from here**.
-> - The supposed central hub, JWildfire, is currently a skeleton on master (8 `src/` files vs 2,137 on its real code branch) and does not compile as pinned.
+> - bobsaver root: `scripts/` sync tooling (with tree-health guards), submodule pointers, VoC *data* dump.
+> - **VoC engine assimilation: PARTIALLY DONE and verified in-repo** (v1.0.49): 16 engines in `JWildfire/src/org/jwildfire/ca/` (CA x7, ABM x2, fluid x2, math x3 + interfaces) compile and are wired to the UI (v1.0.50: "VoC Engine Lab" window with parameter forms + live preview + contract tests). Still missing: Particle Life, SPH, 3D LBM, full 3D rendering.
+> - JWildfire: recovered from the 2026-12 wipe (v1.0.46), full 5,773-file tree, build-verified (v1.0.47), all branches unified.
+> - **NOT verified / not present**: FFM native-visualizer bridge claims, ML orchestration (ONNX/Python RPC, SD/SDXL/Flux, FILM/RIFE, MusicGen/Riffusion, F5-TTS/Zonos), 3D export hub, autonomous DJ, Electric Sheep rendering network. Claims about these remain submodule-asserted or aspirational (see ROADMAP.md Phase 3).
 >
-> This document is kept as a record of the original ambition. Do not cite it as current capability.
+> Do not cite the sections below as current capability beyond what this header states.
 
 ---
 ## Ultimate Goal
