@@ -1,5 +1,5 @@
 {
-  "nextId": 48,
+  "nextId": 49,
   "tasks": [
     {
       "id": "11",
@@ -437,13 +437,25 @@
       "id": "47",
       "subject": "Preset gallery generator (thumbnails + index page)",
       "description": "IDEAS.md line ~40: \"Preset gallery generator: batch-render every shipped preset to thumbnails + an index page; doubles as a regression corpus for the golden-image harness.\" Scope: (1) add two tiny package-visible hooks to VoCEnginePanel: currentEngineLabel() and tickAndGetArgb(int steps) (ticks the current adapter then returns its getArgb buffer) — everything else (applyPreset/exportCurrentPreset) already exists; (2) headless PresetGalleryGenerator (org.jwildfire.ca.ui): for each presets/*.properties — load, applyPreset on one reused panel, tick N steps, render the ARGB buffer to a 128px PNG thumbnail (ImageIO) and build index.html rows (thumbnail + engine label + param summary); returns the rendered count; a main() wires default dirs (presets/ -> presets/gallery/) for CLI use; (3) PresetGalleryGeneratorTest: generate into a temp dir over the shipped presets/ — count matches file count, every thumbnail exists and is a valid non-blank PNG, index.html references every preset name; steps kept small for test speed; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.86, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the preset gallery generator",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796747204753,
-      "updatedAt": 1796747204764
+      "updatedAt": 1796747393853
+    },
+    {
+      "id": "48",
+      "subject": "OpenCL acceleration seam for Particle Life (graceful fallback)",
+      "description": "Roadmap item: GPU compute via OpenCL (lwjgl-opencl is already a dependency). Scope (conservative, following the FFM-native graceful-degradation precedent): (1) ParticleLifeGpu — an opt-in OpenCL accelerator for the 2D particle-life pairwise force step: probe lwjgl-opencl platform availability, compile a kernel implementing the exact accumulate() math (toroidal delta, radius cutoff, beta shape, matrix scaling), run the force pass into a float[] output; on ANY failure (no platform, build error, device error) fall back cleanly with an availability flag + diagnostic message - never throw out of the probe; (2) contract tests: parity between the GPU path and the CPU accumulate() baseline when an OpenCL platform exists (guarded by Assumptions so headless CI skips), and the fallback contract everywhere (probe returns unavailable with a message, force computation still correct via CPU path); verify whether this machine has an OpenCL runtime and report honestly; (3) note in IDEAS.md (GPU entry) with the seam + what remains (kernel wiring into the engine loop + benchmarks), CHANGELOG, VERSION 1.0.87, Gradle gate, commit + push both repos.",
+      "status": "completed",
+      "activeForm": "Building the OpenCL acceleration seam",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796747393867,
+      "updatedAt": 1796749078783
     }
   ]
 }

@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.87] - 2026-12-08
+
+### Added (JWildfire)
+- **Particle Life GPU acceleration seam** — `ParticleLifeGpu` OpenCL accelerator whose kernel mirrors `ParticleLifeEngine.accumulate()` exactly, plus `ParticleLifeGpuTest` GPU/CPU identical-output parity suite (assumption-guarded for machines without working OpenCL). Crash-isolated probe (`ParticleLifeGpuProbe` child JVM): this machine's nvopencl64.dll hard-crashes the JVM at `clSetKernelArg`, so the probe reports that as unavailability and the CPU path stays authoritative. Engine-loop wiring + LBM/SPH kernels remain open.
+
 ## [1.0.86] - 2026-12-08
 
 ### Added (JWildfire)
