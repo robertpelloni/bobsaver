@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.74] - 2026-12-08
+
+### Added (docs)
+- **IDEAS.md Section 4 truth refresh + expansion** — six stale entries marked shipped with versions (FFT v1.0.60, pub/sub v1.0.61, apophysis map v1.0.62, MilkDrop bridge v1.0.67, geiss bridge v1.0.68, sheep client v1.0.71), plus ~20 new grounded ideas across every subsection (OpenCL compute, audio-reactive engine mode, timeline recorder, palette engine, core swaps behind the stable `jw_md_*`/`jw_geiss_*` ABIs, sheep tracking-server prototype, cross-repo release automation, more).
+
 ## [1.0.73] - 2026-12-08
 
 ### Verified (JWildfire)

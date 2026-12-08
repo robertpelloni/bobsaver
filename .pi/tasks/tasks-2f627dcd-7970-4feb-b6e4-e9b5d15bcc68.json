@@ -1,5 +1,5 @@
 {
-  "nextId": 35,
+  "nextId": 36,
   "tasks": [
     {
       "id": "11",
@@ -281,13 +281,25 @@
       "id": "34",
       "subject": "Hub build verification + TODO line 69 truthful annotation",
       "description": "TODO.md line 69 is partially verifiable without touching owner-gated submodule trees: \"Build/run native submodules (projectm/MilkDrop3/geiss C++) and JWildfire hub; verify FFM bindings end-to-end.\" Do the NON-gated parts: (1) verify the JWildfire hub builds end-to-end including shadowJar assembly with all new packages (ml, ffm, electricsheep, visualizer.geiss, visualizer.xr + lwjgl-openxr dependency); (2) the FFM binding end-to-end verification is already proven (v1.0.67/68 g++ compile-and-call smokes). Then annotate TODO line 69 truthfully: hub build + FFM verification DONE (evidence), native submodule builds remain owner-gated (dirty nested trees) so the checkbox stays open with exact remaining scope. VERSION 1.0.73, CHANGELOG, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Verifying JWildfire hub end-to-end build",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796739289654,
-      "updatedAt": 1796739289667
+      "updatedAt": 1796739506160
+    },
+    {
+      "id": "35",
+      "subject": "IDEAS.md Section 4 truth refresh + go-nuts expansion",
+      "description": "Standing owner directive: \"go nuts\" on IDEAS.md Section 4 (Specific Repository Improvements). Two-part pass: (1) evidence-graded refresh of stale entries now shipped — FFT service extraction (v1.0.60), AudioListener pub/sub (v1.0.61), transform/apophysis mapping (v1.0.62), MilkDrop headless FFM extractor (v1.0.67), geiss headless FFM extractor (v1.0.68), Electric Sheep client (v1.0.71); (2) substantial new idea expansion across every subsection (JWildfire hub engine, projectm, MilkDrop3, geiss, electricsheep, BeatDrop, bobmani, Hub/workspace) — creative but grounded in the actual codebase (e.g. lwjgl-opencl is already a dependency so GPU compute paths are concrete; AudioReactiveParams exists so band-energy param modulation is concrete). Keep the file's bullet style. Then VERSION 1.0.74, CHANGELOG, commit + push root.",
+      "status": "in_progress",
+      "activeForm": "Expanding IDEAS.md Section 4",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796739573373,
+      "updatedAt": 1796739573384
     }
   ]
 }

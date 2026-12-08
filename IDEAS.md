@@ -26,39 +26,56 @@ This document captures brainstorming, radical refactoring ideas, and ambitious p
 *   **Finish the OBJ/MTL scope:** extend `VoCObjExporter` beyond Engine Lab outputs — flame renders and animation frame sequences as textured meshes (heightfield/displacement OBJ from the z-buffer, flame point clouds with real MTL emission materials) so every JWildfire output can round-trip into Blender.
 *   **Engine Lab growth:** wire the remaining engine knobs as first-class params (Life3D survival/birth ranges, Boids vision radius, Physarum sensor angle), add a param-search mode (random-restart sweeps that screenshot the top-N most "interesting" states by edge-density fitness), and a share-code button that serializes engine+params to a compact URL-safe string.
 *   **Preset ecosystem:** make the `.properties` preset format a documented standard with a `presets/` directory shipped in-repo (curated CA/Particle Life/fluid looks), import/export from the VoC preset format where fields map cleanly.
-*   **FFT service extraction:** pull the local FFT processing out of `AudioCapture.java` into a standalone `AudioSpectrumService` consumable by both the live Music Visualizer and offline `.wav`/`.mp3` files (unblocks Easy Movie Maker audio-reactivity and the Phase 3 latent-reactivity idea).
-*   **AudioListener pub/sub completion:** connect the new pub/sub model to the legacy Swing Music Visualizer so both audio paths (legacy + JavaFX rewrite) share one capture pipeline during the transition.
-*   **transform package prep:** finish the `org.jwildfire.transform` re-examination and ship the apophysis formula mapping document (shared vs unique), then batch-ingest the unique Apophysis formulas behind the existing variation interface.
+*   **FFT service extraction:** DONE v1.0.60 — `create/tina/audio/AudioSpectrumService` (byte→PCM, FFT magnitudes, `SpectrumTimeline`) extracted from `AudioCapture.java`, which now delegates; offline `.wav`/`.mp3` analysis works headlessly. *Easy Movie Maker hookup remains.*
+*   **AudioListener pub/sub completion:** DONE v1.0.61 — `GLFWVisualizerRunner` joins the same `AudioListener` push contract as the JavaFX controller (cached stable buffers + null-guard), one capture pipeline for both frontends; 3 headless dispatch tests.
+*   **transform package prep:** mapping DONE v1.0.62 — `APOPHYSIS_MAPPING.md` (38/41 exact-name shared; 3 near-covered). *Remaining:* resolve the three dispositions (Moebius vs the `mobius` family, Secant vs `secant2`, Move→affine note) and spot-check the 38 same-name pairs (name ≠ math) before batch ingest into `create/tina/variation/`.
 *   **Deterministic render harness:** a headless golden-image test for the flame renderer (fixed seed → PNG hash compare) so rendering refactors and the JavaFX rewrite can't silently change output.
 *   **Benchmark harness for the heavy engines:** JMH-style timing for LBM/SPH/Particle Life at production grid sizes — makes the O(n^2) Particle Life neighbor loop a measurable optimization target (spatial hash, same one SPH already uses) instead of a guess.
+*   **GPU compute for the heavy engines:** LWJGL OpenCL is already a dependency — port the LBM/SPH/Particle Life hot loops to OpenCL kernels with a CPU fallback and identical-output tests, so "GPU accelerated" becomes an evidence-backed claim.
+*   **Live audio-reactive engine mode:** map `AudioSpectrumService` band energies onto engine knobs (bass→gravity/attraction, treble→diffusion) using the `AudioReactiveParams` mapping style — a performance mode for the Engine Lab preview.
+*   **Engine timeline recorder:** render N engine steps to numbered frames or a WebM straight from the Engine Lab (pairs with Easy Movie Maker and the OBJ sequence export).
+*   **Palette engine:** recolor engine output through curated animated palettes (VoC-style color cycling) shared across every engine via the adapter layer.
+*   **Volume render upgrade:** depth-cued MIP plus marching-cubes isosurface extraction from 3D CA fields → mesh → the existing OBJ export; smoke-test it on Life3D first.
+*   **Live GLSL playground:** hot-reloading shader editor for `RaymarchingVisualizer` with A/B screenshot compare.
+*   **Preset gallery generator:** batch-render every shipped preset to thumbnails + an index page; doubles as a regression corpus for the golden-image harness.
 
 ### projectm
 *   **Re-evaluate the 4.1.x merge in a scratch branch** once the VoC pressure drops: `projectm_pcm_add_float` and the PCM API cleanups are worth having for the audio-reactive pipeline, and the conflicts may shrink with the current tree's stability.
 *   **Preset bridge:** a `ProjectMBinding.java` (FFM) that renders a projectm preset to an offscreen texture JWildfire can composite as a layer in the animation renderer — the visualizer becomes a filter, not a separate window.
 *   **Preset linter:** validate community preset XMLs against the equation compiler before shipping them (catch the malformed-eq crash class early).
+*   **Spectrum adapter:** feed `AudioSpectrumService` magnitudes through `projectm_pcm_add_float` once 4.1.x merges — one audio front-end for every visualizer.
+*   **Headless preset renderer + morpher:** offscreen preset rendering to PNG thumbnails (pairs with the preset gallery idea), and preset morphing that interpolates parameter vectors for seamless transitions.
 
 ### MilkDrop3
-*   **Headless texture extractor:** `milkdrop3_ffi` + `MilkDropBinding.java` (Java 21 FFM) exposing init/frame-capture endpoints, mirroring the planned geiss bridge — same protocol, two visualizers.
+*   **Headless texture extractor:** DONE v1.0.67 — `native/jw_md_bridge.cpp` stub + `MilkDropBinding.java` (Java 21 FFM) expose init/frame/step/render/shutdown; the stable `jw_md_*` C ABI is the seam a real render core swaps into (g++ smoke-tested end-to-end).
 *   **Preset ingestion:** parse MilkDrop preset equations into JWildfire's variation graph where a mapping exists; flag the unmappable ones in the mapping doc rather than half-porting them.
+*   **Core swap:** implement the real MilkDrop render core behind the `jw_md_*` symbols — zero Java changes required, the ABI contract is already tested.
+*   **q-var surface:** expose MilkDrop per-preset q-variables as Engine-Lab-style live knobs once the core is behind the ABI.
 
 ### geiss
-*   **Headless texture extractor:** `geiss_ffi` + `GeissBinding.java`, same FFM protocol as MilkDrop3 — a shared `NativeVisualizer` interface with two implementations beats two bespoke bridges.
+*   **Headless texture extractor:** DONE v1.0.68 — `native/jw_geiss_bridge.cpp` stub + `GeissBinding.java` (`org.jwildfire.visualizer.geiss`) expose init/step/capture; same `NativeBridgeException` graceful-degradation pattern as MilkDrop (g++ smoke-tested end-to-end).
 *   **Nested submodule WIP disposition** (owner-gated): the intentionally-dirty geiss nested submodule needs an owner decision — commit, stash, or discard — before any sync tooling touches that tree.
+*   **Core swap:** extract the Geiss render core out of the Win32 message loop into a library behind the `jw_geiss_*` ABI (owner decision first) — then fold both bridges under one shared `NativeVisualizer` interface.
 
 ### electricsheep
 *   **IPFS migration:** replace the legacy tracker/BitTorrent flow for genome XML + frame distribution (idea above) — start with a read-only IPFS mirror of the genome archive before touching the render client.
 *   **Genome → JWildfire:** a one-way importer that turns sheep genomes into JWildfire flame files (the gene format is flame-compatible in spirit) — resurrect classic sheep as editable fractals.
-*   **Client revival scope doc:** before any `DecentralizedClient.java` work, document what the modern server protocol must look like (authentication, job queue, anti-abuse) — the Phase 4 item is a network service, not just a socket loop.
+*   **Client revival scope doc:** client layer DONE v1.0.71 — `org.jwildfire.electricsheep.DecentralizedClient` (NIO, line-delimited JSON poll/result/ack protocol, 8 mock-server tests); that wire contract doubles as the draft server spec. *Remaining:* the tracking server prototype (job queue, auth, anti-abuse per the original scope note) and versioned job payloads.
+*   **Result channel upgrades:** zstd-compressed frame payloads and a schema-version field so old clients fail loudly instead of misrendering.
 
 ### BeatDrop
 *   **Audio pipeline unification:** route BeatDrop's analysis through the same `AudioSpectrumService` extracted from JWildfire — one FFT implementation, two frontends.
 *   **Playlist → animation storyboard:** export a BeatDrop playlist as a timed sequence of JWildfire animation cues (beat markers → parameter keyframes) for the Autonomous DJ concept.
+*   **Beat cuts:** on detected beats, reseed/switch the active Engine Lab engine for music-video-style cuts — the storyboard above becomes a rendering directive, not just a cue sheet.
 
 ### bobmani
 *   **Continue the staged-deletion footgun hardening:** extend the backup/revert pattern into a pre-commit hook that refuses bulk deletions without an explicit marker.
+*   **Same guard everywhere:** fold the marker convention into every repo's sync tooling (ties into the tree-health item below).
 
 ### Hub / workspace level
 *   **Tree-health guards everywhere:** port the `sync_all.py` merge-source/merge-result/push-safety checks (parent-SHA probes, never `HEAD^` — cmd.exe caret escaping) into any new sync tooling; the 2026-12-07 double wipe proves the cost of skipping this.
 *   **Submodule status dashboard:** extend `DASHBOARD.md` (or the Go backend) with live per-submodule status: dirty/clean, ahead/behind, last verified commit, open owner-gated decisions — one glance answers "what state is the fleet in?".
 *   **Evidence-graded docs convention (adopted):** ROADMAP/TODO claims carry their verification date and the evidence that settled them (this file's truth-pass history is the reason). Keep doing truth passes after every large work block.
 *   **Automated gap sweeps:** a scheduled script that re-runs the "VERIFIED ABSENT" sweeps (grep-based implementation detection) and files a report when new code appears — turns the 2026-12-08 manual sweep into continuous verification.
+*   **One-command cross-repo release:** bump VERSION + CHANGELOG in root and sub-repos and tag both — the v1.0.48→v1.0.73 run did this by hand on every task.
+*   **Daily render bot:** a scheduled job renders a random Engine Lab preset and appends it to a gallery README — keeps the visual identity evolving and doubles as smoke coverage.
