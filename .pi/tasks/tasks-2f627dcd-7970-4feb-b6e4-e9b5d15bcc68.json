@@ -5,13 +5,13 @@
       "id": "8",
       "subject": "Add tree-health pre-push guard to sync_all.py",
       "description": "Add the Protocol Sync Guardrail tree-health check (merge source non-empty, post-merge tree top-level entries not below half of first parent) to scripts/sync_all.py as an automated pre-push gate. Also fold scripts/test_sync_all.py conventions in. Nondestructive.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Codifying tree-health pre-push guard",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796712699217,
-      "updatedAt": 1796712737210
+      "updatedAt": 1796714050005
     }
   ]
 }

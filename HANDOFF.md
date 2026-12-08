@@ -17,11 +17,22 @@
 - When merging a line that deleted files the other line kept, git silently auto-deletes unmodified files. Use `git merge --no-commit` + `git checkout <good-side> -- .` to force the union, then verify `git diff` between result and good side is empty.
 - The wipe signature to watch for: a "chore: sync uncommitted changes" / "auto checkpoint" commit touching thousands of files with near-total deletions. Tree-health check (top-level entries vs first parent, must not drop below half) before any push of a merge result.
 
+
+### Addendum (2026-12-08, v1.0.47/v1.0.48) — all 1.0.46 "next steps" closed
+1. **JWildfire build-verified**: `gradle compileJava` BUILD SUCCESSFUL (37m44s) over the recovered 2,096-file tree. Blocker found on the way: the cached Gradle 8.8 dist was missing **15 jars** (corrupt extraction — `ModuleRegistry`, `ant`, `ivy` failures were all this one cause). Restored from official `gradle-8.8-bin.zip` (in backups/, gitignored — 132MB exceeds GitHub's 100MB limit; the push rejection taught us that). Nondestructive: only missing jars added.
+2. **Tree-health pre-push guard automated** in `scripts/sync_all.py` (rules 1-2 of the Protocol Sync Guardrail): `check_merge_source` (refuse empty / <50% trees), `verify_merge_result` (post-merge tree-check + rollback via `reset --keep`, SHA recoverable in reflog), `verify_push_safety` (final gate on unpushed merges). Probes use rev-list parent SHAs — never `HEAD^1` (caret is cmd.exe's escape char). 10/10 tests in `scripts/test_sync_all.py`.
+3. Windows gotchas hit this session: MSYS `fork` failures under memory pressure (retry works); `ProcessStartInfo` needs `WorkingDirectory` set explicitly (PowerShell's location is NOT inherited by spawned processes); heredoc delimiter typos can silently mangle shell scripts — always verify file contents after scripted writes.
+
+**Still owner-gated / open**: geiss nested aios/fwber WIP disposition (telemetry); VoC engine claims in ROADMAP/TODO need in-repo verification; IDEAS.md/MEMORY.md/DEPLOY.md/VISION.md content refresh was not done this pass (structure exists, content audit pending).
+
+---
+
 ### Open items / next steps
-- Verify the recovered JWildfire tree actually compiles (gradle build) — not attempted this session.
+- ~~Verify the recovered JWildfire tree actually compiles~~ DONE 2026-12-08 (v1.0.47).
+- ~~Fold `test_sync_all.py` into the sync tooling + tree-health guard~~ DONE 2026-12-08 (v1.0.48).
 - VoC engine claims in ROADMAP/TODO remain UNVERIFIED pending in-repo verification (files exist in the recovered tree).
 - geiss nested aios/fwber WIP disposition is owner-gated (telemetry).
-- `scripts/test_sync_all.py` is untracked test scaffolding — kept, to be folded into the sync tooling or archived.
+- IDEAS.md / MEMORY.md / DEPLOY.md / VISION.md content audit pending.
 
 
 ---
