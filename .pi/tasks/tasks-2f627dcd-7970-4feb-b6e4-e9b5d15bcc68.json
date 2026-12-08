@@ -1,17 +1,17 @@
 {
-  "nextId": 50,
+  "nextId": 51,
   "tasks": [
     {
-      "id": "49",
-      "subject": "Task #49: opt-in GPU path in ParticleLifeEngine step loop",
-      "description": "Wire the ParticleLifeGpu OpenCL seam into ParticleLifeEngine's step loop as an opt-in GPU path: setGpuAcceleration(boolean) never throws (probe-guarded), isGpuAccelerationActive() reports state, default off = CPU path unchanged. Contract tests: default-off, enable-never-throws + CPU fallback correctness, GPU/CPU step equivalence (assumption-guarded, float32 tolerance), step-stability on both paths. Then IDEAS.md/CHANGELOG [1.0.88]/VERSION.md/HANDOFF.md close-out and commit+push both repos.",
+      "id": "50",
+      "subject": "Task #50: Engine timeline recorder (frames + GIF from Engine Lab)",
+      "description": "Engine timeline recorder (IDEAS entry: render N engine steps to numbered frames or animation from the Engine Lab). Headless core EngineTimelineRecorder over VoCEngineAdapter: record(adapter, steps, stride, outDir, baseName) -> numbered PNG frames + animated GIF via ImageIO sequence writer (pure Java; WebM stays with Easy Movie Maker). Deterministic, stride sampling, edge cases (0 steps, stride<=0 -> clamp). UI: \"Record frames...\" button in VoCEnginePanel with steps/stride/output dialog on a background thread (param-search precedent). Contract tests: frame count/dimensions, GIF frame count, byte-determinism across runs, edge cases. Close-out: IDEAS.md DONE annotation, CHANGELOG [1.0.89], VERSION.md 1.0.89, HANDOFF.md, commits+push both repos.",
       "status": "completed",
-      "activeForm": "Wiring ParticleLifeGpu into the engine loop",
+      "activeForm": "Building the Engine timeline recorder",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
-      "createdAt": 1796749653455,
-      "updatedAt": 1796752361217
+      "createdAt": 1796752629440,
+      "updatedAt": 1796753637889
     }
   ]
 }

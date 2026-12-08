@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.89] - 2026-12-08
+
+### Added (JWildfire)
+- **Engine timeline recorder** — `EngineTimelineRecorder`: engine evolution -> numbered PNG frames (ceil(steps/stride) contract, final state always captured) + looping animated GIF via pure-Java ImageIO (fixed 100ms cadence; WebM stays with Easy Movie Maker). **Record frames...** Engine Lab button: steps/stride/GIF dialog + folder chooser, worker thread with the preview timer paused. `EngineTimelineRecorderTest`: 5 contracts incl. cross-run byte-determinism from cloned state (`ParticleLifeEngine.copyStateFrom` is now public). Full suite 185 tests / 0 failures / 5 intentional skips.
+
 ## [1.0.88] - 2026-12-08
 
 ### Added (JWildfire)
