@@ -19,3 +19,6 @@ scripts/__pycache__/
 # Python bytecode (never track)
 *.pyc
 __pycache__/
+
+# Build-tool redistributable (132MB, exceeds GitHub 100MB limit) — kept on disk, re-downloadable from services.gradle.org
+backups/gradle-8.8-bin.zip

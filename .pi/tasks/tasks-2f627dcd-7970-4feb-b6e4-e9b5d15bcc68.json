@@ -1,5 +1,5 @@
 {
-  "nextId": 7,
+  "nextId": 8,
   "tasks": [
     {
       "id": "1",
@@ -52,13 +52,13 @@
       "id": "5",
       "subject": "Documentation governance pass + version bump + HANDOFF",
       "description": "Fix CHANGELOG.md double-header structure, bump VERSION.md, sync CHANGELOG, refresh ROADMAP.md/TODO.md with merge findings, write HANDOFF.md session summary. Commit with version number in message and push.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Updating docs and version",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796694790375,
-      "updatedAt": 1796706538081
+      "updatedAt": 1796707101298
     },
     {
       "id": "6",
@@ -71,6 +71,18 @@
       "blockedBy": [],
       "createdAt": 1796704656055,
       "updatedAt": 1796706537562
+    },
+    {
+      "id": "7",
+      "subject": "Build-verify recovered JWildfire tree",
+      "description": "Run gradle build on recovered JWildfire tree (ef147c8b) to verify the 5,216-file recovery compiles. Throttle to below-normal priority. Fix any compile errors from the union merge without losing content.",
+      "status": "completed",
+      "activeForm": "Compile-verifying recovered JWildfire",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796707202101,
+      "updatedAt": 1796712159011
     }
   ]
 }

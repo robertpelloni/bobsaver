@@ -2,6 +2,14 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.47] - 2026-12-08
+
+### Fixed
+- **Gradle 8.8 distribution repair**: the wrapper's cached dist was missing 15 jars (10 in `lib/` incl. `ant-1.10.13.jar`, `groovy-3.0.21.jar`, `guava-32.1.2-jre.jar`; 5 in `lib/plugins/` incl. `ivy-2.5.2.jar`) — a corrupt extraction causing `NoClassDefFoundError: ModuleRegistry` and `UnknownModuleException: module 'ant'` on every build. Restored all 15 from the official `gradle-8.8-bin.zip` (kept in `backups/`). Nondestructive: only missing jars added.
+
+### Verified
+- **Recovered JWildfire tree compiles**: `gradle compileJava` BUILD SUCCESSFUL (37m44s, BelowNormal priority) over the 2,096-file source tree restored in 1.0.46. The wipe recovery is now build-verified, closing the last open item from the 1.0.46 handoff.
+
 ## [1.0.46] - 2026-12-07
 
 ### Fixed
