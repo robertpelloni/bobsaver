@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.93] - 2026-12-08
+
+### Added (JWildfire)
+- **VoC preset format bridge** (the Preset ecosystem entry's remaining slice) — `org.jwildfire.ca.ui.VoCPresetBridge`: parses VoC `[Settings]` INI presets (spaces-in-keys, last-wins, comments/other sections ignored) and maps the fields that map cleanly — `.HPM` Hodgepodge `K1/K2/G` -> `param.k1/k2/g`, `.BOI` Boids `Boid Count`/`Max Speed` x10/`Max Steer Force` x1000/`Separation/Alignment/Cohesion Strength` x100. Unmapped VoC fields (`Palette`, `View Distance`, ...) are deliberately dropped rather than invented; unsupported types fail loudly. Mapped-fields-only round-trips are exact and exports deterministic. **VoC import...** / **VoC export...** buttons in the Engine Lab. `VoCPresetBridgeTest`: 8 contracts (incl. the real `Examples/Data` sample shapes). Full suite 213 tests / 0 failures / 5 intentional skips.
+
 ## [1.0.92] - 2026-12-08
 
 ### Added (JWildfire)
