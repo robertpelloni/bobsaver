@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.83] - 2026-12-08
+
+### Added (JWildfire)
+- **False-color heatmap view** — FieldPalette ramp mapping + FieldView capability on the Physarum/LBM2D/LBM3D adapters, with a panel toggle that survives engine switches. 7 new contract tests; all ui suites green. Closes the Engine Lab growth entry.
+
 ## [1.0.82] - 2026-12-08
 
 ### Added (JWildfire)
