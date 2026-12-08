@@ -1,5 +1,5 @@
 {
-  "nextId": 43,
+  "nextId": 44,
   "tasks": [
     {
       "id": "11",
@@ -377,13 +377,25 @@
       "id": "42",
       "subject": "Share-code button: compact URL-safe engine+params serialization",
       "description": "IDEAS.md Engine Lab growth last remainder: \"a share-code button that serializes engine+params to a compact URL-safe string\". Scope: (1) headless ParamShare core: encode(engine label, param values) -> compact URL-safe string (short engine id + comma/period-delimited values, base64url-no-padding or plain safe alphabet, plus a tiny version prefix + checksum char so corrupt codes are rejected gracefully like applyPreset); decode -> (engine label, int values) with the same safety contract as presets (unknown engine rejected with clear failure, corrupt codes rejected without exceptions escaping); (2) contract tests: round-trip every engine+param shape (0 params, multi params, negative/boundary values), URL-safety of the alphabet (no +,/,=,spaces), corrupt/truncated code rejection, deterministic encoding; (3) UI: 'Share code' button (encode current engine+params, show dialog with the code + copy-to-clipboard) and 'Load code' (paste dialog -> applyPreset-equivalent application); (4) IDEAS.md annotation closing the Engine Lab growth entry, CHANGELOG, VERSION 1.0.81, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the share-code button",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796744703727,
-      "updatedAt": 1796744703736
+      "updatedAt": 1796745072542
+    },
+    {
+      "id": "43",
+      "subject": "LBM/SPH timing benchmarks (test-based, benchmark-harness close-out)",
+      "description": "Last slice of the IDEAS.md benchmark-harness entry (\"JMH-style timing for LBM/SPH/Particle Life at production grid sizes\" — Particle Life half done v1.0.76 with the test-based benchmark precedent: printed measurements, no wall-clock flake assertions). Scope: (1) EngineBenchmarkTest in test/src/org/jwildfire/ca/fluid/ timing SphFluidEngine (800 particles), LatticeBoltzmannEngine 2D (128x128 grid with obstacle), and LatticeBoltzmann3DEngine (32^3) over representative step counts; print ms/step + throughput like the Particle Life benchmark; assert only correctness invariants (finite density/velocity state, still stepping, wrapped/contained positions for SPH) — no absolute timing assertions; (2) capture the measured numbers from the test XML output; (3) annotate the IDEAS.md benchmark entry: Particle Life done v1.0.76, LBM/SPH now measured v1.0.82 with the same harness style (note JMH-proper remains optional); (4) CHANGELOG, VERSION 1.0.82, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Benchmarking LBM/SPH engines",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796745072553,
+      "updatedAt": 1796745072566
     }
   ]
 }

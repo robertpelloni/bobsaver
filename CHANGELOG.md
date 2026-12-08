@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.82] - 2026-12-08
+
+### Added (JWildfire)
+- **LBM/SPH timing benchmarks** — EngineBenchmarkTest prints production-size step times (SPH 5.34 ms/step, LBM2D 4.97, LBM3D 33.87) with correctness-only assertions. Closes the benchmark-harness entry.
+
 ## [1.0.81] - 2026-12-08
 
 ### Added (JWildfire)
