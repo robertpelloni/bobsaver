@@ -1,0 +1,9 @@
+[submodule "bobmani"]
+	path = bobmani
+	url = https://github.com/robertpelloni/bobmani.git
+[submodule "bg"]
+	path = bg
+	url = https://github.com/robertpelloni/bg.git
+[submodule "fwber"]
+	path = fwber
+	url = https://github.com/robertpelloni/fwber.git

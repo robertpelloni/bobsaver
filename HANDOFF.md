@@ -1,0 +1,63 @@
+# Session Handoff
+
+## Current summary (2026-11-19, v1.0.45, head 11ad1cee)
+
+- bobsaver is a submodule hub with essentially no application code of its own (see `README.md`). The only hub-native work in the record below is the single-page dashboard in `geiss/src/App.jsx`, its pure-Go backend, and `scripts/system_tray.py`.
+- **Blocker:** JWildfire master is a skeleton — `src/` has 8 files vs 2,137 on the branch carrying the real tree; `tina/base` was mass-deleted in 6d851b50, a restore attempt was reverted, and a merge was aborted 2026-11-17. Owner decision pending: promote the branch tree to master, or keep master docs-only. Do not piecemeal-restore.
+- projectM: stuck interactive rebase aborted 2026-11-17; main restored, `vendor/projectm-eval` still modified at last record.
+- Native visualizers (projectM, MilkDrop3, geiss C++, electricsheep) are submodule pointers, not built in any hub session. `VoC/` is data only.
+- Owner-gated, do not auto-run: JWildfire / projectM merge and rebase resolution, telemetry disposition for nested aios/fwber, `sync.ps1`.
+- Everything below this summary is the **archived lane log, 2026-11-14 to 2026-11-17**. It records blocked pushes, aborted merges, dirty pointers, and session-local state (PIDs, cron IDs, local paths) that are **historical, not current state**. Do not act on it as if it were live.
+
+---
+
+## Archived lane log (2026-11-14 to 2026-11-17, historical)
+
+## Summary (1.0.42, 2026-11-14)
+- Dashboard: single page in geiss/src/App.jsx covering every backend route; see CHANGELOG 1.0.42.
+- Backend: pure-Go (no cgo/sqlite), go test ./... passes; server_control.go provides tray/dashboard status+shutdown.
+- Tray: scripts/system_tray.py (pystray GUI when available, else CLI) -> Open Dashboard / Check Server Status / Tail Recent Logs / Quit Servers & Exit.
+- Run: cd geiss; npm run build; cd backend-go; go run .  (serves ../dist on :8080). Heavy processes at BelowNormal priority.
+- Coordination: identify as [muse-wonder-1.0 in Muse Code in C:\Users\hyper\workspace\bobsaver on laptop]; Edge CDP 9222 checked at runtime (see final report).
+- Cron: autopilot loop 82fa7a59 every 15 min (permanent, skips while a run is active).
+
+## Known gaps
+- JWildfire/native visualizers (projectm, MilkDrop3, geiss C++, electricsheep) are submodule pointers; not built in this hub session.
+- VoC/ is data only (includes credentials.toml - do not commit secrets from it).
+- Submodule pointers were already modified/dirty on arrival; not blindly committed.
+## Sync state (2026-11-14)
+- Root main: ahead 2 (v1.0.42 commits), push blocked - GITHUB_TOKEN invalid (401). Renew via gh auth login.
+- geiss main: ahead 2, behind 5 upstream - fetch/merge also blocked by same auth.
+- Local branch jules-17743220499720909756-2032f7d7: no diff vs main (already merged); remote dashboard-consolidation branch merged in 32684413.
+- Other submodule pointers (JWildfire, MilkDrop3, apophysis-j, electricsheep, projectm) were dirty/detached on arrival - left untouched, not committed.
+- npm install: registry reachable but TLS (ERR_SSL_TLSV1_ALERT_PROTOCOL_VERSION) makes fetches crawl (~130s each); frontend build pending node_modules.
+- Security: ~/.npmrc holds an npm auth token - rotate it; it surfaced in a local session log.
+
+## Nested submodules (2026-11-14)
+- geiss nested aios/bobmani/borg/fwber all initialised and Synchronized (fwber needed --depth 50; full clone fails). borg re-pinned earlier (stale pin). Dashboard merged upstream v1.0.40 + strict single-page; both shutdown route families live.
+
+## 2026-11-16 1.0.43 handoff [muse-wonder-1.0 in Muse Code in C:/Users/hyper/workspace/bobsaver on laptop]
+Backend pure Go (no sqlite), bun frontend, root VERSION.md=1.0.43 source of truth. Do NOT run sync.ps1; dirty JWildfire/projectm/aios/fwber left untouched pending owner decisions. See geiss/MANUAL.md.
+
+## 1.0.44 (2026-11-16)
+- Workflow consolidation (1.0.43) pushed: geiss 6c40ee5, root a2a3ff3d. This cycle: backup [] fix, shadow warning-line fix, card relocation, suite 62.6s green, backend PID 40668 on :8080 (BelowNormal, session-scoped).
+- OWNER-GATED (do not auto-run): aios/fwber telemetry disposition (fwber still dirty), JWildfire UU merge, projectm rebase, AI-branch deletions, sync.ps1. See workflow synthesis in session log.
+- Edge CDP 9222: two muse.ai Bobbi threads; no gemini/chatgpt tabs present. Identity: [muse-wonder-1.0 in Muse Code in C:\Users\hyper\workspace\bobsaver on laptop].
+
+## Telemetry stash + fwber advance (2026-11-17)
+- aios + fwber telemetry-stub injections preserved as stash@{0} in each repo ('telemetry-stub injection 2026-11-14 (preserved by muse-wonder-1.0 autopilot)'); restore with git -C geiss/<repo> stash pop, or drop after owner review.
+- fwber pointer advanced f3417993 -> 55130b326 (fwber lane main, v2.3.108). geiss fd3a9bc, root a5f11c7.
+
+## Conflict triage (2026-11-17)
+- projectm: aborted stuck interactive rebase (pick d2831fede onto ba052dcc6, UU vendor/projectm-eval); main restored at d2831fede [ahead1, behind2], vendor/projectm-eval still modified.
+- JWildfire: merge of origin/jules-9169863700792038266 into master ABORTED by muse-wonder-1.0: conflicts in HANDOFF.md (union-resolvable) PLUS src/org/jwildfire/create/tina/swing/MainEditorFrame.java + TinaController.java (lane code, not mechanical). Master restored clean at 76e74136. Owner/lane to complete that merge.
+
+## Branch cleanup (2026-11-17)
+- Deleted fully-merged (0 unique commits, verified by rev-list) AI branches: root jules-17743220499720909756 + jules-dashboard-consolidation-v1041 (local+remote), geiss jules-4513212691906134133 + jules-ui-improvements-7018479838332640361 + chore/init-core-docs-v1 (local+remote). Both repos now carry only main.
+
+## JWildfire compile root cause (2026-11-17)
+- master HEAD has 0 files under src/org/jwildfire/create/tina/base (jules branch: 99). Commit 6d851b50 'sync uncommitted changes' deleted the whole base package + Delphi/ + Denoiser DLLs - looks like an accidental mass-deletion in a sync commit, not a refactor. 28 errors are all in the 6 merged *ControllerFX files referencing tina.base/TinaController. Decision: restore tina/base (+TinaController) from 308e1f8d/6d851b50^ OR drop the 6 ControllerFX files. Compile log: %TEMP%\jwildfire-compile.log.
+
+## JWildfire restore attempt reverted (2026-11-17)
+- Restore of tina/base+TinaController from 308e1f8d attempted, compile still failed (mathlib/animate/edit/palette/variation also missing), restore fully reverted - master clean at e2539122.
+- TRUE SCOPE: master HEAD src/ has 8 files; branch 308e1f8d src/ has 2137. Master is a skeleton (docs/config); the real code tree lives on the jules branch (and local main ahead-11). Owner decision: promote branch tree to master, or keep master docs-only. Do not piecemeal-restore.
