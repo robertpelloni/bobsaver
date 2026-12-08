@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.86] - 2026-12-08
+
+### Added (JWildfire)
+- **Preset gallery generator** — headless batch-render of every shipped preset to 128px thumbnails + index.html; CLI main() + full-coverage contract test. Doubles as a regression corpus.
+
 ## [1.0.85] - 2026-12-08
 
 ### Added (JWildfire)

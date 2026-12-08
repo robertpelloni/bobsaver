@@ -39,7 +39,7 @@ This document captures brainstorming, radical refactoring ideas, and ambitious p
 *   **Palette engine:** recolor engine output through curated animated palettes (VoC-style color cycling) shared across every engine via the adapter layer.
 *   **Volume render upgrade:** depth-cued MIP plus marching-cubes isosurface extraction from 3D CA fields → mesh → the existing OBJ export; smoke-test it on Life3D first.
 *   **Live GLSL playground:** hot-reloading shader editor for `RaymarchingVisualizer` with A/B screenshot compare.
-*   **Preset gallery generator:** batch-render every shipped preset to thumbnails + an index page; doubles as a regression corpus for the golden-image harness.
+*   **Preset gallery generator:** batch-render every shipped preset to thumbnails + an index page; doubles as a regression corpus for the golden-image harness. **DONE v1.0.86** — `PresetGalleryGenerator` (headless; drives the same applyPreset/tick pipeline as the UI) renders every shipped preset to a 128px PNG + `index.html` (thumbnail, preset name, engine label), with a CLI `main()` (`presets/` -> `presets/gallery/`). Contract test covers all shipped presets: count parity, valid non-blank 128px PNGs, index listing.
 
 ### projectm
 *   **Re-evaluate the 4.1.x merge in a scratch branch** once the VoC pressure drops: `projectm_pcm_add_float` and the PCM API cleanups are worth having for the audio-reactive pipeline, and the conflicts may shrink with the current tree's stability.

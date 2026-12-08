@@ -1,5 +1,5 @@
 {
-  "nextId": 47,
+  "nextId": 48,
   "tasks": [
     {
       "id": "11",
@@ -425,13 +425,25 @@
       "id": "46",
       "subject": "Audio-reactive Engine Lab mode (FFT bands -> live params)",
       "description": "Flagship remaining Engine Lab item (IDEAS.md audio-reactive vision): map live FFT band energies to engine params. Scope: (1) headless AudioReactiveBinding core — a SpectrumSource probe interface (bands()/level(band)) + binding logic that maps band levels to param values with base offset, sensitivity, exponential smoothing and clamping to each row's [min,max]; deterministic, silence settles params to base; (2) contract tests with synthetic spectra: clamping at extremes, smoothing determinism (same input sequence -> same outputs), silence -> base, band->param mapping correctness; (3) panel wiring: an 'Audio-reactive' toggle — when on, the existing 33ms timer tick also pulls the spectrum source and pushes clamped values through the param rows' apply consumers (bass/mid/treble -> first three params); live source = whatever the existing AudioCapture/AudioSpectrumService seam offers cheaply, otherwise a documented stub + wire point; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.85, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building audio-reactive Engine Lab mode",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796746812844,
-      "updatedAt": 1796746812853
+      "updatedAt": 1796747204740
+    },
+    {
+      "id": "47",
+      "subject": "Preset gallery generator (thumbnails + index page)",
+      "description": "IDEAS.md line ~40: \"Preset gallery generator: batch-render every shipped preset to thumbnails + an index page; doubles as a regression corpus for the golden-image harness.\" Scope: (1) add two tiny package-visible hooks to VoCEnginePanel: currentEngineLabel() and tickAndGetArgb(int steps) (ticks the current adapter then returns its getArgb buffer) — everything else (applyPreset/exportCurrentPreset) already exists; (2) headless PresetGalleryGenerator (org.jwildfire.ca.ui): for each presets/*.properties — load, applyPreset on one reused panel, tick N steps, render the ARGB buffer to a 128px PNG thumbnail (ImageIO) and build index.html rows (thumbnail + engine label + param summary); returns the rendered count; a main() wires default dirs (presets/ -> presets/gallery/) for CLI use; (3) PresetGalleryGeneratorTest: generate into a temp dir over the shipped presets/ — count matches file count, every thumbnail exists and is a valid non-blank PNG, index.html references every preset name; steps kept small for test speed; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.86, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the preset gallery generator",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796747204753,
+      "updatedAt": 1796747204764
     }
   ]
 }
