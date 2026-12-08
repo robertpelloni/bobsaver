@@ -1,5 +1,5 @@
 {
-  "nextId": 33,
+  "nextId": 34,
   "tasks": [
     {
       "id": "11",
@@ -257,13 +257,25 @@
       "id": "32",
       "subject": "Electric Sheep DecentralizedClient (NIO job poll/result submit)",
       "description": "TODO.md Electric Sheep Network Revival (Phase 4): \"Implement DecentralizedClient.java to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.\" Design org.jwildfire.electricsheep.DecentralizedClient (AutoCloseable): NIO SocketChannel TCP client, newline-delimited JSON protocol (poll -> job{id,frames,payload} | idle; result{jobId,frame,data base64} -> ack; protocol errors -> IOException), nested RenderJob record + small protocol codec (string/number flat JSON, proper escaping). Frame bytes travel base64 (java.util.Base64). Headless tests with an in-process mock tracking server thread (ServerSocket): job poll parsing, idle empty-Optional, submit round-trip (jobId/frame/base64 verified server-side), ack handling, protocol-violation -> IOException, connection refused graceful, close() idempotent. Flip the TODO block with evidence, CHANGELOG, VERSION 1.0.71, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building Electric Sheep DecentralizedClient",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796737510765,
-      "updatedAt": 1796737510775
+      "updatedAt": 1796737805986
+    },
+    {
+      "id": "33",
+      "subject": "OpenXR bridge prototype (OpenXRBridge.java via LWJGL)",
+      "description": "TODO.md UI/UX Enhancements sub-item: \"Build an OpenXR bridge prototype (OpenXRBridge.java) to render 3D elements (Mandelbulbs, 3D CA) natively in VR/XR headsets via LWJGL.\" Design org.jwildfire.visualizer.xr.OpenXRBridge (mirroring the geiss package precedent): LWJGL OpenXR bindings (add lwjgl-openxr + natives to build.gradle following the EXISTING lwjgl dependency pattern — read it first), prototype scope = XR instance/system lifecycle (xrCreateInstance, get system, enumerate view configurations) + a documented frame-loop interface for handing engine frames to swapchain images, gracefully degrading when no OpenXR runtime/headset is present (checked exception / isAvailable probe — the FFM pattern). Headless tests: config validation, graceful no-runtime behavior (must not crash), assumption-guarded happy path if a runtime happens to exist. Flip the TODO UI/UX block, CHANGELOG, VERSION 1.0.72, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building OpenXR bridge prototype",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796737805997,
+      "updatedAt": 1796737840438
     }
   ]
 }

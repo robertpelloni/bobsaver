@@ -63,8 +63,8 @@
     - [x] Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters. DONE v1.0.69 — truth note: the class was verified absent, so `org.jwildfire.ml.StableDiffusionWrapper` was CREATED and extended together; `AudioReactiveParams.fromSpectrum` maps bass→cfg / treble→steps / mid→seed deterministically; 5 headless tests.
     - [x] Implement `DatasetGenerator.java` to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs. DONE v1.0.70 — `org.jwildfire.ml.DatasetGenerator`: deterministic streaming image+caption pair generation with `manifest.jsonl` pairing; 5 headless tests (byte-identical reproducibility, pairing, validation).
 
-- [ ] **UI/UX Enhancements:**
-    - Build an OpenXR bridge prototype (`OpenXRBridge.java`) to render 3D elements (Mandelbulbs, 3D CA) natively in VR/XR headsets via LWJGL.
+- [x] **UI/UX Enhancements:** OpenXR prototype DONE v1.0.72.
+    - [x] Build an OpenXR bridge prototype (`OpenXRBridge.java`) to render 3D elements (Mandelbulbs, 3D CA) natively in VR/XR headsets via LWJGL. DONE v1.0.72 — `org.jwildfire.visualizer.xr.OpenXRBridge`: instance/system lifecycle + stereo view config via LWJGL OpenXR 3.3.3, graceful no-headset degradation (5 tests). *Follow-up: per-eye frame loop (session/swapchain/XR_KHR_opengl_enable) to feed engine frames to the compositor.*
 
 - [x] **Dashboard (1.0.42):** consolidate all backend routes onto one value-ordered page; fix backend build (drop dead sqlite) and register pipeline/refactor/server routes so tray quit works.
 - [ ] Build/run native submodules (projectm/MilkDrop3/geiss C++) and JWildfire hub; verify FFM bindings end-to-end.

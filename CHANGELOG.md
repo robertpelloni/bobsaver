@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.72] - 2026-12-08
+
+### Added (JWildfire)
+- **OpenXR bridge prototype** — `OpenXRBridge.java` (LWJGL OpenXR 3.3.3): XR instance/system lifecycle for VR/Mandelbulb/3D-CA rendering, graceful no-headset degradation. 5 headless tests. Frame-loop binding documented as follow-up.
+
 ## [1.0.71] - 2026-12-08
 
 ### Added (JWildfire)
