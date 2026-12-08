@@ -1,5 +1,5 @@
 {
-  "nextId": 22,
+  "nextId": 23,
   "tasks": [
     {
       "id": "11",
@@ -125,13 +125,25 @@
       "id": "21",
       "subject": "Extract FFT processing into standalone audio spectrum service",
       "description": "Short-term task from TODO.md: extract the local FFT processing code from AudioCapture.java into a standalone modular service (AudioSpectrumService) so it can be applied to recorded .wav/.mp3 files (for Easy Movie Maker), not just live microphone inputs. Keeps the existing Music Visualizer working (audio path compatibility), adds offline file analysis entry point, tests for FFT correctness (known sine peak detection), bump v1.0.60, commit+push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Extracting FFT service from AudioCapture",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796731109513,
-      "updatedAt": 1796731137112
+      "updatedAt": 1796732516593
+    },
+    {
+      "id": "22",
+      "subject": "Wire AudioListener pub/sub to Music Visualizer",
+      "description": "Open short-term task from TODO.md: connect the new AudioListener Pub/Sub model in JWildfire (org.jwildfire.visualizer) to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite. Audit how the Music Visualizer currently receives audio (direct AudioCapture reference vs listener), wire it through AudioListener.onAudioData, verify both paths (legacy + new) receive identical pcm/spectrum buffers, tests where feasible (listener dispatch contract), bump v1.0.61, commit+push both repos.",
+      "status": "in_progress",
+      "activeForm": "Connecting AudioListener pub/sub to Music Visualizer",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796732516637,
+      "updatedAt": 1796732544970
     }
   ]
 }

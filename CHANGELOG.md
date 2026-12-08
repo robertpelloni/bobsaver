@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.61] - 2026-12-08
+
+### Added (JWildfire)
+- **AudioListener pub/sub unified** — `GLFWVisualizerRunner` now consumes audio through the same `AudioListener` contract as the JavaFX controller (push + cached stable buffers instead of per-frame getter polling), with a null-guard for pre-start buffers. 3 headless dispatch-contract tests. Swing Music Visualizer stays compatible through the JavaFX rewrite.
+
 ## [1.0.60] - 2026-12-08
 
 ### Added (JWildfire)

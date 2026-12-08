@@ -31,7 +31,7 @@
 - [x] **VoC Engine UI Wiring:** DONE v1.0.50 — `VoCEngineFrame`/`VoCEnginePanel`/`VoCEngineAdapters` in `org.jwildfire.ca.ui`, registered in the window menu as "VoC Engine Lab". Engine picker, generated parameter forms (labels + tooltips), live preview, Run/Step/Randomize. Contract tests added (`VoCEngineContractTest`). Fixed TuringPatternEngine toroidal-wrap AIOOBE found by the tests. *Remaining niceties: none open from the v1.0.50 list — ~~preset save/load~~ DONE v1.0.51, ~~full 3D volume rendering~~ DONE v1.0.52 (MIP).*
 
 - [x] Update `README.md` in root to point to the new `VISION.md` and `DASHBOARD.md`.
-- [ ] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite.
+- [x] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite. DONE v1.0.61 — `GLFWVisualizerRunner` implements `AudioListener` (push + cached buffers, null-guard), same contract as the JavaFX controller; 3 headless dispatch tests.
 - [x] **Visions of Chaos - 3D LBM:** IMPLEMENTED v1.0.55 — `fluid/LatticeBoltzmann3DEngine.java` (D3Q19, BGK collision, bounce-back walls, sphere obstacle), Engine Lab volume MIP preview. (Was "VERIFIED MISSING": `LatticeBoltzmannEngine.java` is D2Q9-only.)
 - [x] Extract the local FFT processing code from `AudioCapture.java` into a standalone modular service (`create/tina/audio/AudioSpectrumService.java`, v1.0.60) so that it can be applied to recorded `.wav`/`.mp3` files (for `Easy Movie Maker`), not just live microphone inputs. `AudioCapture` delegates to it; `SpectrumTimeline` carries frame timing.
 
