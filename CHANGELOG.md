@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.60] - 2026-12-08
+
+### Added (JWildfire)
+- **AudioSpectrumService** — FFT processing extracted from `AudioCapture` into a standalone service: same math for live mic input and recorded files (`analyzeWav` via javax.sound, `analyzeMp3` via headless JLayer decode). `SpectrumTimeline` provides keyframe timing for Easy Movie Maker. 5 new tests (sine-peak ground truth, WAV round-trip).
+
 ## [1.0.59] - 2026-12-08
 
 ### Added (JWildfire)

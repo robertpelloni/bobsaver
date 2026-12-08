@@ -33,7 +33,7 @@
 - [x] Update `README.md` in root to point to the new `VISION.md` and `DASHBOARD.md`.
 - [ ] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite.
 - [x] **Visions of Chaos - 3D LBM:** IMPLEMENTED v1.0.55 — `fluid/LatticeBoltzmann3DEngine.java` (D3Q19, BGK collision, bounce-back walls, sphere obstacle), Engine Lab volume MIP preview. (Was "VERIFIED MISSING": `LatticeBoltzmannEngine.java` is D2Q9-only.)
-- [ ] Extract the local FFT processing code from `AudioCapture.java` into a standalone modular service so that it can be applied to recorded `.wav`/`.mp3` files (for `Easy Movie Maker`), not just live microphone inputs.
+- [x] Extract the local FFT processing code from `AudioCapture.java` into a standalone modular service (`create/tina/audio/AudioSpectrumService.java`, v1.0.60) so that it can be applied to recorded `.wav`/`.mp3` files (for `Easy Movie Maker`), not just live microphone inputs. `AudioCapture` delegates to it; `SpectrumTimeline` carries frame timing.
 
 ## Backlog / Needs Refactoring
 - [ ] Re-examine the `JWildfire/src/org/jwildfire/transform/` package. Prepare it for the mass ingestion of `apophysis-j` fractal formulas. Create a mapping document to identify which formulas exist in both, and which are unique to Apophysis.

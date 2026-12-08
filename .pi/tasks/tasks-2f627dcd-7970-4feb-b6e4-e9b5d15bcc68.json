@@ -1,5 +1,5 @@
 {
-  "nextId": 21,
+  "nextId": 22,
   "tasks": [
     {
       "id": "11",
@@ -113,13 +113,25 @@
       "id": "20",
       "subject": "Multiphase SPH extension (two miscible fluids)",
       "description": "Last remaining \"still open\" item in Phase 2 (ROADMAP: SPH entry notes \"Multiphase\" extension (two miscible fluids) still open). Extend fluid/SphFluidEngine.java to two miscible fluid phases (per-particle phase type, per-phase rest density/stiffness/viscosity, cross-phase mixing forces), wire phase-color rendering into the SphFluidAdapter (two-hue coloring by phase, blended by speed), live-tunable mixing param, contract test (both phases stay bounded, phase count respected, live tuning stable), bump v1.0.59, commit+push both repos. This completes Phase 2 entirely.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Implementing multiphase SPH extension",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796730511153,
-      "updatedAt": 1796730527717
+      "updatedAt": 1796731109498
+    },
+    {
+      "id": "21",
+      "subject": "Extract FFT processing into standalone audio spectrum service",
+      "description": "Short-term task from TODO.md: extract the local FFT processing code from AudioCapture.java into a standalone modular service (AudioSpectrumService) so it can be applied to recorded .wav/.mp3 files (for Easy Movie Maker), not just live microphone inputs. Keeps the existing Music Visualizer working (audio path compatibility), adds offline file analysis entry point, tests for FFT correctness (known sine peak detection), bump v1.0.60, commit+push both repos.",
+      "status": "in_progress",
+      "activeForm": "Extracting FFT service from AudioCapture",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796731109513,
+      "updatedAt": 1796731137112
     }
   ]
 }
