@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.54] - 2026-12-08
+
+### Added (JWildfire)
+- **SPH fluid engine** (particle-based, Muller 2003) — closes the ROADMAP "Multiphase SPH: NOT IMPLEMENTED" gap. Poly6 density / spiky pressure gradient / viscosity Laplacian over a spatial hash, bounded box with restitution. Engine Lab entry with 4 param bindings (Particles + live-tunable Radius, Viscosity, Gravity); speed-shaded rendering.
+
 ## [1.0.53] - 2026-12-08
 
 ### Added (JWildfire)

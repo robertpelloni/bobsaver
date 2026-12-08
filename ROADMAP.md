@@ -28,7 +28,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
 - [ ] **Fluid Dynamics (Grid & Particle)** (verified 2026-12-08):
     - [x] Lattice Boltzmann D2Q9 (2D): `fluid/LatticeBoltzmannEngine.java` + `fluid/FluidEngine.java`.
     - [ ] LBM 3D (D3Q19): **NOT IMPLEMENTED** (engine is D2Q9 only).
-    - [ ] Multiphase SPH: **NOT IMPLEMENTED**.
+    - [x] SPH (single-phase particle fluid): IMPLEMENTED v1.0.54 — `fluid/SphFluidEngine.java` (Muller 2003, spatial hash), wired into Engine Lab with 4 params. "Multiphase" extension (two miscible fluids) still open.
 - [ ] **Fractals & Physics** (verified 2026-12-08):
     - [x] Mandelbulb/Hypercomplex fractals referenced in `RaymarchingVisualizer.java` (mandelbulb/hypercomplex/quaternion code paths present) — depth of integration unverified.
     - [x] Strange Attractors (Lorenz, Rossler): `math/AttractorEngine`, `math/LorenzAttractorEngine`, `math/RosslerAttractorEngine`.
