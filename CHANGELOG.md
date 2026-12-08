@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.63] - 2026-12-08
+
+### Added (JWildfire)
+- **Python RPC inference bridge** — `org.jwildfire.ml` (Phase 3 scaffolding): `MlBridge` interface, `PythonRpcMlBridge` (HTTP/JSON loopback RPC per the roadmap's DO rule), validated `MlTensor`, hand-rolled `MlJson` codec. 7 headless mock-HTTP-server tests. ONNX Runtime impl noted as future work behind the same interface.
+
 ## [1.0.62] - 2026-12-08
 
 ### Added (JWildfire)

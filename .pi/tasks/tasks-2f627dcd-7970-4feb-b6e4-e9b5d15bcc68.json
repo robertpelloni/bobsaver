@@ -1,5 +1,5 @@
 {
-  "nextId": 24,
+  "nextId": 25,
   "tasks": [
     {
       "id": "11",
@@ -149,13 +149,25 @@
       "id": "23",
       "subject": "Transform package prep + apophysis-j formula mapping doc",
       "description": "Backlog task from TODO.md: re-examine JWildfire/src/org/jwildfire/transform/ package and prepare it for mass ingestion of apophysis-j fractal formulas. Create a mapping document identifying which formulas exist in both codebases and which are unique to Apophysis (docs/ or transform package doc), evidence-graded against actual source in both repos (JWildfire variations vs apophysis-j formula list). Update TODO.md on completion.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building apophysis-j formula mapping document",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796733040653,
-      "updatedAt": 1796733058677
+      "updatedAt": 1796733646648
+    },
+    {
+      "id": "24",
+      "subject": "Local Python RPC inference bridge (org.jwildfire.ml)",
+      "description": "Phase 3 first item from TODO.md: establish a local Python RPC (HTTP/JSON) bridge to JWildfire. Per the TODO's own DO rule (\"use a local Python inference RPC bridge (HTTP/JSON) for heavy ML\"), implement org.jwildfire.ml: an MlBridge interface + PythonRpcMlBridge (java.net.http.HttpClient, JSON request {model, data, shape} / response {data, shape}), headless-tested against an in-process mock HTTP server (com.sun.net.httpserver). Avoid new JSON deps if feasible (hand-roll the tiny fixed schema) or use an existing dep if already present in build.gradle. Leave an OnnxRuntimeMlBridge as documented future work. Tests must run without Python. Update TODO.md (Phase 3 item -> DONE, ONNX noted as future impl), CHANGELOG, VERSION 1.0.63; compile-test via Gradle; commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the Python RPC inference bridge",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796733646661,
+      "updatedAt": 1796733663174
     }
   ]
 }
