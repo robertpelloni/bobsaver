@@ -1,5 +1,5 @@
 {
-  "nextId": 40,
+  "nextId": 41,
   "tasks": [
     {
       "id": "11",
@@ -341,13 +341,25 @@
       "id": "39",
       "subject": "Preset ecosystem: documented format + curated presets/ directory",
       "description": "IDEAS.md: make the .properties preset format a documented standard with a presets/ directory shipped in-repo (curated CA/Particle Life/fluid looks). The Engine Lab already has savePresetBtn/loadPresetBtn (VoCEnginePanel) writing/reading the format. Scope: (1) read the existing preset save/load code to pin the exact format; (2) document the format (README/docs section: fields, engine ids, param keys, versioning); (3) create presets/ in the JWildfire repo with curated looks — at minimum: Gray-Scott coral + spots, Cyclic CA spirals, Hodgepodge BZ, Elementary 30/90/110, Life 3D B56/S45 + a custom rule, Boids flock, Physarum network, Particle Life cells/rotors (2D + 3D), SPH splash, LBM vortex — each hand-tuned or captured from verified runs; (4) make loadPresetBtn discover the shipped directory (or document where to find it); (5) a round-trip parse test for every shipped preset file (each must load cleanly through the same parser the UI uses); (6) IDEAS.md annotation, CHANGELOG, VERSION 1.0.78, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the preset ecosystem",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796741908595,
-      "updatedAt": 1796741908607
+      "updatedAt": 1796742982299
+    },
+    {
+      "id": "40",
+      "subject": "Deterministic render harness + golden-image flame test",
+      "description": "IDEAS.md (Modernization entry): \"a deterministic, seeded render harness (golden-image flame test) to catch visual regressions.\" Scope: (1) survey the repo for a headless render entry point (flame/fractal renderer that can render to a BufferedImage/int[] buffer without Swing — check src/org/jwildfire/create and the VoC engine getArgb paths); (2) build a RenderHarness that renders a small fixed flame/scene deterministically (fixed seed, fixed resolution, no wall-clock influence); (3) golden-image strategy that is robust across JVMs/platforms: store the golden as a checksum of quantized pixels or a low-res perceptual signature with tolerance, plus structural invariants (dimensions, non-blank, dynamic range); (4) JUnit test that renders and compares against the stored golden, failing with a clear diff message; (5) document how to regenerate the golden when an intentional visual change lands; (6) IDEAS.md annotation, CHANGELOG, VERSION 1.0.79, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the deterministic render harness",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796742982538,
+      "updatedAt": 1796742982615
     }
   ]
 }

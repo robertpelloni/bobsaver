@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.79] - 2026-12-08
+
+### Added (JWildfire)
+- **Deterministic render harness** — headless golden-image flame test: fixed Sierpinski-IFS reference flame through the production pipeline, tolerant perceptual signature vs stored golden, regeneration + debug-dump env flags. Four flame-construction gotchas documented (zero-default xform weight, degenerate single-linear IFS, escaping norm-preserving variations, amount-scaling variation semantics).
+
 ## [1.0.78] - 2026-12-08
 
 ### Added (JWildfire)
