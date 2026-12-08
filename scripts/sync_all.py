@@ -1,7 +1,6 @@
 import argparse
 import os
 import subprocess
-import sys
 
 # Submodules to process
 SUBMODULES = [
@@ -14,6 +13,15 @@ SUBMODULES = [
 ]
 
 DEFAULT_TIMEOUT_SEC = 25
+
+# --- Protocol Sync Guardrail (added 2026-12-08; see workspace AGENTS.md) ---
+# Twice an empty-tree / deletion-marker branch was merged over a full project
+# (ddc #277, Simply-Love-SM5 #336). Rule 1: never merge a branch whose tree is
+# empty or below half of the target's top-level entries. Rule 2: after a merge,
+# before pushing, block the push if the result's top-level entries dropped below
+# half versus the merge's first parent. Both probes resolve parent SHAs via
+# rev-list, never `HEAD^1` (caret is the cmd.exe escape character).
+MIN_TREE_RATIO = 0.5
 
 DRY_RUN = False
 
@@ -57,6 +65,107 @@ def get_primary_branch(repo_path):
         return "main"
     return "master"
 
+def count_top_level_entries(path, ref):
+    """Counts top-level tree entries of a ref (guardrail tree-health probe).
+
+    Returns None when the ref or tree cannot be read so callers can fail
+    closed: an unreadable tree must never pass a health check.
+    """
+    res = run_git(["ls-tree", "--name-only", ref], cwd=path)
+    if res is None or res.returncode != 0:
+        return None
+    return len([line for line in res.stdout.split('\n') if line.strip()])
+
+def get_parent_shas(path, commit):
+    """Returns parent SHAs of a commit via rev-list (no caret notation:
+    `HEAD^1` is unsafe in cmd.exe because '^' is its escape character)."""
+    res = run_git(["rev-list", "--parents", "-n", "1", commit], cwd=path)
+    if res is None or res.returncode != 0:
+        return []
+    parts = res.stdout.strip().split()
+    return parts[1:]  # parts[0] is the commit itself
+
+def check_merge_source(path, branch, primary):
+    """Guardrail rule 1: refuse to merge an empty or near-empty branch.
+
+    A deletion-marker branch (backup/*-docs-delete style) has a tree far
+    smaller than the target; merging it silently wipes the project. The
+    comparison is top-level entries: cheap, stable, and sufficient to catch
+    empty-tree and half-tree disasters without reading full file lists.
+    """
+    src = count_top_level_entries(path, branch)
+    dst = count_top_level_entries(path, primary)
+    if src is None or dst is None:
+        print(f"GUARDRAIL: cannot read trees for {branch} vs {primary}; refusing merge (fail closed).")
+        return False
+    if src == 0:
+        print(f"GUARDRAIL: {branch} has an EMPTY tree; refusing to merge (deletion-marker pattern).")
+        return False
+    if src < dst * MIN_TREE_RATIO:
+        print(f"GUARDRAIL: {branch} has {src} top-level entries vs {dst} on {primary} "
+              f"(below {MIN_TREE_RATIO:.0%}); refusing to merge.")
+        return False
+    return True
+
+def verify_merge_result(path, merge_commit):
+    """Guardrail rule 2: tree-check a fresh merge against its first parent.
+
+    Returns True when healthy. On failure the merge is rolled back to its
+    first parent with --keep (refuses if the working tree would lose changes)
+    and the merge SHA is reported: it stays recoverable via reflog for
+    investigation, but never reaches the push.
+    """
+    parents = get_parent_shas(path, merge_commit)
+    if not parents:
+        print(f"GUARDRAIL: cannot resolve parents of {merge_commit}; treating as unhealthy.")
+        return False
+    result_n = count_top_level_entries(path, merge_commit)
+    parent_n = count_top_level_entries(path, parents[0])
+    if result_n is None or parent_n is None:
+        print(f"GUARDRAIL: cannot read trees for merge {merge_commit}; treating as unhealthy.")
+        return False
+    if result_n >= parent_n * MIN_TREE_RATIO:
+        return True
+    print(f"GUARDRAIL: merge {merge_commit} shrunk top-level entries {parent_n} -> {result_n} "
+          f"(below {MIN_TREE_RATIO:.0%} of first parent {parents[0][:9]}); blocking push.")
+    # Roll back so the broken merge cannot be pushed; the SHA survives in
+    # reflog and is printed for manual investigation.
+    res = run_git(["reset", "--keep", parents[0]], cwd=path)
+    if res is not None and res.returncode == 0:
+        print(f"GUARDRAIL: rolled back to {parents[0][:9]}; recover {merge_commit[:9]} via reflog if needed.")
+    else:
+        print(f"GUARDRAIL: rollback failed; DO NOT PUSH {path} until {merge_commit[:9]} is investigated.")
+    return False
+
+def verify_push_safety(path, primary):
+    """Final gate: tree-check every not-yet-pushed merge commit before push.
+
+    Covers merges made earlier in the run and any pre-existing local merges:
+    nothing that shrinks a tree past the threshold reaches origin.
+    """
+    res = run_git(["rev-list", "--parents", f"origin/{primary}..{primary}"], cwd=path)
+    if res is None or res.returncode != 0:
+        # No upstream tracking ref yet, or the range is unreadable: nothing
+        # merged in this run to check, so don't block unrelated first pushes.
+        return True
+    ok = True
+    for line in res.stdout.split('\n'):
+        parts = line.split()
+        if len(parts) < 3:
+            continue  # plain commit, not a merge — nothing to tree-check
+        commit = parts[0]
+        result_n = count_top_level_entries(path, commit)
+        parent_n = count_top_level_entries(path, parts[1])
+        if result_n is None or parent_n is None:
+            print(f"GUARDRAIL: cannot read trees for {commit[:9]}; blocking push (fail closed).")
+            ok = False
+            continue
+        if result_n < parent_n * MIN_TREE_RATIO:
+            print(f"GUARDRAIL: unpushed merge {commit[:9]} shrunk top-level entries "
+                  f"{parent_n} -> {result_n}; blocking push.")
+            ok = False
+    return ok
+
 def sync_repo(name, path):
     print(f"\n--- Syncing {name} ({path}) ---")
     
@@ -87,6 +196,10 @@ def sync_repo(name, path):
             to_merge.append(rb)
             
     for branch in to_merge:
+        # Guardrail rule 1: never merge an empty / deletion-marker branch.
+        if not check_merge_source(path, branch, primary):
+            print(f"Skipping {branch} (guardrail). Investigate before merging.")
+            continue
         print(f"Merging {branch} into {primary}...")
         res = run_git(["merge", branch], cwd=path)
         if res is None or res.returncode != 0:
@@ -97,10 +210,16 @@ def sync_repo(name, path):
             if res is None or res.returncode != 0:
                 print(f"FAILED to merge {branch} even with '-X theirs'. Skipping for now.")
                 run_git(["merge", "--abort"], cwd=path)
+                continue
             else:
                 print(f"Successfully merged {branch} with '-X theirs'.")
         else:
             print(f"Successfully merged {branch}.")
+        # Guardrail rule 2: tree-check the merge result before it can spread.
+        if not DRY_RUN:
+            head_res = run_git(["rev-parse", "HEAD"], cwd=path)
+            if head_res and head_res.returncode == 0:
+                verify_merge_result(path, head_res.stdout.strip())
             
     # 4. Pull upstream if it's a fork
     res = run_git(["remote"], cwd=path)
@@ -110,7 +229,10 @@ def sync_repo(name, path):
         if upstream_res and upstream_res.returncode == 0:
             run_git(["merge", f"upstream/{primary}"], cwd=path)
 
-    # 5. Push changes
+    # 5. Push changes — final guardrail gate on every unpushed merge
+    if not DRY_RUN and not verify_push_safety(path, primary):
+        print(f"GUARDRAIL: push of {name}/{primary} blocked; investigate shrink merges above.")
+        return
     print(f"Pushing {primary} to origin...")
     run_git(["push", "origin", primary], cwd=path, timeout=30)
 

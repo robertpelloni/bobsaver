@@ -1,88 +1,17 @@
 {
-  "nextId": 8,
+  "nextId": 9,
   "tasks": [
     {
-      "id": "1",
-      "subject": "Fix BeatDrop Submodule Clone Failure",
-      "description": "Resolved: BeatDrop remote https://github.com/robertpelloni/BeatDrop returns 404 (private/deleted). Root config URLs are correct; the 192.168.0.1:8080 password error came from an unreachable internal git server reference, not local config. Per CHANGELOG 1.0.42, BeatDrop was dropped as a stale submodule entry (not a submodule). No further action possible without a valid remote from Robert.",
-      "status": "completed",
+      "id": "8",
+      "subject": "Add tree-health pre-push guard to sync_all.py",
+      "description": "Add the Protocol Sync Guardrail tree-health check (merge source non-empty, post-merge tree top-level entries not below half of first parent) to scripts/sync_all.py as an automated pre-push gate. Also fold scripts/test_sync_all.py conventions in. Nondestructive.",
+      "status": "in_progress",
+      "activeForm": "Codifying tree-health pre-push guard",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
-      "createdAt": 1775863418786,
-      "updatedAt": 1796694507562
-    },
-    {
-      "id": "2",
-      "subject": "Restore accidentally deleted VoC tracked files",
-      "description": "64 tracked VoC files (large vocab/wav data) show as deleted in working tree but exist in main. Restore nondestructively with git restore. Verify counts match.",
-      "status": "completed",
-      "activeForm": "Restoring deleted VoC files",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796694790336,
-      "updatedAt": 1796694937413
-    },
-    {
-      "id": "3",
-      "subject": "Return to main and sync root + submodules",
-      "description": "HEAD is detached at 91fa68ac (ancestor of main, main 3 ahead). Checkout main, pull, git submodule sync/update --recursive, fetch all tags.",
-      "status": "completed",
-      "activeForm": "Syncing root and submodules",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796694790348,
-      "updatedAt": 1796696355894
-    },
-    {
-      "id": "4",
-      "subject": "Survey and merge AI feature branches across submodules",
-      "description": "Inspect branch lists in all 6 submodules; merge robertpelloni/AI feature branches (copilot-*, wip-*, jules-*, feat/*) into main/master per merge protocol; reverse-merge main into remaining feature branches. Push.",
-      "status": "completed",
-      "activeForm": "Merging feature branches",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796694790362,
-      "updatedAt": 1796706663114
-    },
-    {
-      "id": "5",
-      "subject": "Documentation governance pass + version bump + HANDOFF",
-      "description": "Fix CHANGELOG.md double-header structure, bump VERSION.md, sync CHANGELOG, refresh ROADMAP.md/TODO.md with merge findings, write HANDOFF.md session summary. Commit with version number in message and push.",
-      "status": "completed",
-      "activeForm": "Updating docs and version",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796694790375,
-      "updatedAt": 1796707101298
-    },
-    {
-      "id": "6",
-      "subject": "Repair JWildfire source-tree wipe (6d851b50) via union merge",
-      "description": "Merge 308e1f8d (FX modernization, full tree) into healthy main; apply post-wipe doc deltas; recovery-merge union into master (pinned e2539122 is gutted, 564 files vs 5773); reverse-merge jules branch; push; update root pin.",
-      "status": "completed",
-      "activeForm": "Repairing JWildfire source-tree wipe",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796704656055,
-      "updatedAt": 1796706537562
-    },
-    {
-      "id": "7",
-      "subject": "Build-verify recovered JWildfire tree",
-      "description": "Run gradle build on recovered JWildfire tree (ef147c8b) to verify the 5,216-file recovery compiles. Throttle to below-normal priority. Fix any compile errors from the union merge without losing content.",
-      "status": "completed",
-      "activeForm": "Compile-verifying recovered JWildfire",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796707202101,
-      "updatedAt": 1796712159011
+      "createdAt": 1796712699217,
+      "updatedAt": 1796712737210
     }
   ]
 }

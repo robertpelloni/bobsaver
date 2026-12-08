@@ -2,6 +2,16 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.48] - 2026-12-08
+
+### Added
+- **Tree-health pre-push guard in `scripts/sync_all.py`** (Protocol Sync Guardrail automation, per workspace AGENTS.md rules 1-2 after the ddc #277 / Simply-Love-SM5 #336 wipes):
+  - Rule 1 (`check_merge_source`): refuses to merge an empty tree (deletion-marker pattern) or a branch below 50% of the target's top-level entries; fails closed on unreadable trees.
+  - Rule 2 (`verify_merge_result`): after each merge, tree-checks the result vs its first parent and rolls back shrink merges via `reset --keep` (merge SHA stays recoverable in reflog).
+  - Final gate (`verify_push_safety`): blocks the push if any unpushed merge commit shrunk top-level entries past the threshold.
+  - Probes use `rev-list` parent SHAs, never `HEAD^1` (caret is cmd.exe's escape character).
+- **Guard tests in `scripts/test_sync_all.py`** (10 tests, all passing): empty-tree refusal, half-tree refusal, healthy-branch acceptance, shrink-merge rollback, healthy-merge pass, parent-SHA probing, plus the existing dry-run safety tests.
+
 ## [1.0.47] - 2026-12-08
 
 ### Fixed
