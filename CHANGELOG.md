@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.62] - 2026-12-08
+
+### Added (JWildfire)
+- **Apophysis-J formula mapping** — `APOPHYSIS_MAPPING.md`: 38/41 apophysis-j formulas exact-name shared with JWildfire's variation library; the 3 exceptions (Moebius, Move, Secant) are near-covered (`mobius` family, `secant2`, affine/shift). Ingestion target and checklist documented (`create/tina/variation/` + `VariationFuncList.java`).
+
 ## [1.0.61] - 2026-12-08
 
 ### Added (JWildfire)

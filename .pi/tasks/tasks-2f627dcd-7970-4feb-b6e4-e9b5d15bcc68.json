@@ -1,5 +1,5 @@
 {
-  "nextId": 23,
+  "nextId": 24,
   "tasks": [
     {
       "id": "11",
@@ -137,13 +137,25 @@
       "id": "22",
       "subject": "Wire AudioListener pub/sub to Music Visualizer",
       "description": "Open short-term task from TODO.md: connect the new AudioListener Pub/Sub model in JWildfire (org.jwildfire.visualizer) to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite. Audit how the Music Visualizer currently receives audio (direct AudioCapture reference vs listener), wire it through AudioListener.onAudioData, verify both paths (legacy + new) receive identical pcm/spectrum buffers, tests where feasible (listener dispatch contract), bump v1.0.61, commit+push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Connecting AudioListener pub/sub to Music Visualizer",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796732516637,
-      "updatedAt": 1796732544970
+      "updatedAt": 1796733040639
+    },
+    {
+      "id": "23",
+      "subject": "Transform package prep + apophysis-j formula mapping doc",
+      "description": "Backlog task from TODO.md: re-examine JWildfire/src/org/jwildfire/transform/ package and prepare it for mass ingestion of apophysis-j fractal formulas. Create a mapping document identifying which formulas exist in both codebases and which are unique to Apophysis (docs/ or transform package doc), evidence-graded against actual source in both repos (JWildfire variations vs apophysis-j formula list). Update TODO.md on completion.",
+      "status": "in_progress",
+      "activeForm": "Building apophysis-j formula mapping document",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796733040653,
+      "updatedAt": 1796733058677
     }
   ]
 }
