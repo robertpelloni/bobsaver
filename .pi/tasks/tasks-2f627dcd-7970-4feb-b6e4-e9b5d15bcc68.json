@@ -1,5 +1,5 @@
 {
-  "nextId": 16,
+  "nextId": 17,
   "tasks": [
     {
       "id": "11",
@@ -53,13 +53,25 @@
       "id": "15",
       "subject": "SPH fluid engine + UI wiring",
       "description": "Closes the ROADMAP \"Multiphase SPH: NOT IMPLEMENTED\" gap (last Phase 2 fluid item alongside 3D LBM). Implement org.jwildfire.ca.fluid.SphFluidEngine (particle-based smoothed-particle hydrodynamics: density/pressure/viscosity forces, spatial hash for neighbors), SphFluidAdapter in VoCEngineAdapters, Engine Lab entry with param bindings, contract tests. Build+test, bump v1.0.54, commit+push JWildfire + root.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Implementing SPH fluid engine",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796726205742,
-      "updatedAt": 1796726240710
+      "updatedAt": 1796726523710
+    },
+    {
+      "id": "16",
+      "subject": "3D LBM (D3Q19) engine + UI wiring",
+      "description": "Last remaining Phase 2 fluid gap (\"LBM 3D D3Q19: NOT IMPLEMENTED\"). Implement org.jwildfire.ca.fluid.LatticeBoltzmann3DEngine (D3Q19 lattice, BGK collision, Zou/He or bounce-back walls), reuse Grid3DSliceAdapter pattern for volume MIP preview, Engine Lab entry with params, contract tests. Build+test, bump v1.0.55, commit+push JWildfire + root.",
+      "status": "in_progress",
+      "activeForm": "Implementing 3D LBM fluid engine",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796726523720,
+      "updatedAt": 1796726599167
     }
   ]
 }

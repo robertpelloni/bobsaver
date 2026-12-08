@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.55] - 2026-12-08
+
+### Added (JWildfire)
+- **3D LBM (D3Q19) fluid engine** — closes the ROADMAP "LBM 3D (D3Q19): NOT IMPLEMENTED" gap, the last Phase 2 fluid target. BGK collision + body force, fullway bounce-back walls, sphere obstacle; density volume MIP preview with obstacle silhouette. Engine Lab entry with live-tunable Tau/Force. Contract suite now 10 tests.
+
 ## [1.0.54] - 2026-12-08
 
 ### Added (JWildfire)

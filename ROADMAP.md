@@ -27,7 +27,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
     - [x] Particle Life (2D): IMPLEMENTED v1.0.53 — `abm/ParticleLifeEngine.java` (Tom Mohr style, asymmetric attraction matrix), wired into Engine Lab with 5 params. 3D variant still open.
 - [ ] **Fluid Dynamics (Grid & Particle)** (verified 2026-12-08):
     - [x] Lattice Boltzmann D2Q9 (2D): `fluid/LatticeBoltzmannEngine.java` + `fluid/FluidEngine.java`.
-    - [ ] LBM 3D (D3Q19): **NOT IMPLEMENTED** (engine is D2Q9 only).
+    - [x] LBM 3D (D3Q19): IMPLEMENTED v1.0.55 — `fluid/LatticeBoltzmann3DEngine.java` (BGK collision, bounce-back walls, sphere obstacle), Engine Lab MIP preview. Closes the Phase 2 fluid gap.
     - [x] SPH (single-phase particle fluid): IMPLEMENTED v1.0.54 — `fluid/SphFluidEngine.java` (Muller 2003, spatial hash), wired into Engine Lab with 4 params. "Multiphase" extension (two miscible fluids) still open.
 - [ ] **Fractals & Physics** (verified 2026-12-08):
     - [x] Mandelbulb/Hypercomplex fractals referenced in `RaymarchingVisualizer.java` (mandelbulb/hypercomplex/quaternion code paths present) — depth of integration unverified.
