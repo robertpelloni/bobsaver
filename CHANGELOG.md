@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.88] - 2026-12-08
+
+### Added (JWildfire)
+- **Opt-in GPU path in the Particle Life engine loop** — `ParticleLifeEngine.step()` offloads the pairwise force step to `ParticleLifeGpu` when enabled (probe-gated, never-throws; denial leaves the CPU path bit-exact, CL errors drop back permanently) + a **GPU accel** Engine Lab toggle (Particle Life 2D only, honest denial dialog with the crash-isolated probe diagnostic, resets on engine switch). `ParticleLifeGpuWiringTest`: 5 contracts. Full suite 180 tests / 0 failures / 5 intentional skips. Also: LWJGL core `natives-windows` added to the runtime classpath (the OpenCL binding itself needs no module natives).
+
 ## [1.0.87] - 2026-12-08
 
 ### Added (JWildfire)
