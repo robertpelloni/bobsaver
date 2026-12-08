@@ -1,5 +1,5 @@
 {
-  "nextId": 29,
+  "nextId": 30,
   "tasks": [
     {
       "id": "11",
@@ -209,13 +209,25 @@
       "id": "28",
       "subject": "FFM Native Bridge (MilkDropBinding.java + jw_md_bridge.cpp)",
       "description": "TODO.md backlog item: FFM Native Bridge Implementation (MilkDrop3) — (1) Create MilkDropBinding.java via Java 21 FFM (java.lang.foreign), (2) create native C++ stub jw_md_bridge.cpp to expose headless endpoints. Constraints: the milkdrop nested submodule's tree is owner-gated WIP — examine READ-ONLY for the extern C contract; all new artifacts go in the JWildfire repo (e.g. src/org/jwildfire/ffm/ + native/), never inside the submodule. MilkDropBinding: Linker/SymbolLookup loading a jw_md_bridge library with graceful 'native lib not built' failure; function descriptors for headless endpoints (init/frame/step/render/shutdown-style). jw_md_bridge.cpp: extern C stub in JWildfire/native with build instructions (g++/cl). Headless tests: binding handles missing lib gracefully, descriptors/symbol names well-formed. If a C++ toolchain exists, compile the stub as a smoke test. Flip the TODO item with evidence, CHANGELOG, VERSION 1.0.67, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building MilkDropBinding FFM scaffolding",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796735527695,
-      "updatedAt": 1796735558734
+      "updatedAt": 1796736522164
+    },
+    {
+      "id": "29",
+      "subject": "FFM Native Bridge (GeissBinding.java + jw_geiss_bridge.cpp)",
+      "description": "TODO.md backlog item (line 25): FFM Native Bridge Implementation (Geiss) — examine geiss/main.cpp entry point (READ-ONLY: the geiss tree is owner-gated dirty WIP, no edits inside it), then create GeissBinding.java in JWildfire/src/org/jwildfire/visualizer/geiss/ per the TODO's explicit path (package org.jwildfire.visualizer.geiss; reuse org.jwildfire.ffm.NativeBridgeException), plus a native extern C stub (jw_geiss_bridge.cpp in JWildfire/native) exposing headless endpoints behind a stable C ABI. Mirror the MilkDrop pattern from v1.0.67 (Arena/sequenceLayout/reinterpret gotchas already solved; MinGW static-libgcc/static-libstdc++; g++-guarded smoke test). First read TODO.md lines 24-29 for the exact deliverables. Flip the TODO block with evidence, CHANGELOG, VERSION 1.0.68, Gradle gate (full suite green, smoke tests not skipped), commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building GeissBinding FFM scaffolding",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796736555139,
+      "updatedAt": 1796736593790
     }
   ]
 }

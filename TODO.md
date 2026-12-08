@@ -22,10 +22,10 @@
 - [x] **Visions of Chaos - Reaction Diffusion:** VERIFIED 2026-12-08 — `GrayScottEngine.java` exists and compiles.
 - [x] **Visions of Chaos - Boids:** VERIFIED 2026-12-08 — `abm/BoidEngine.java` exists and compiles.
 - [x] **Visions of Chaos - 3D Hub:** DONE v1.0.56 — OBJ/MTL export shipped: `ca/export/VoCObjExporter.java` writes OBJ + MTL for 3D CA voxels, 2D cells and attractor polylines; Export OBJ button in Engine Lab. (Phase 4's broader "all generative outputs" scope tracked in ROADMAP.)
-- [ ] **FFM Native Bridge Implementation (Geiss):** UNVERIFIED — submodule claim, not hub code
-    - Examine `geiss/main.cpp` or equivalent entry point.
-    - Expose `extern "C"` rendering functions for initialization and frame capture.
-    - Create `GeissBinding.java` in `JWildfire/src/org/jwildfire/visualizer/geiss/`.
+- [x] **FFM Native Bridge Implementation (Geiss):** DONE v1.0.68 — `org.jwildfire.visualizer.geiss.GeissBinding` (Java 21 FFM) + `native/jw_geiss_bridge.cpp` (extern C init/frame-capture stub, stable `jw_geiss_*` ABI); 3 tests incl. g++ compile-and-call smoke. `geiss/main.cpp` is a Win32 screensaver (~9.5k lines), not a library — the stub is the endpoint layer its render core plugs into later; the owner-gated geiss tree untouched. (Was "UNVERIFIED — submodule claim, not hub code".)
+    - [x] Examine `geiss/main.cpp` or equivalent entry point. DONE v1.0.68 (read-only examination).
+    - [x] Expose `extern "C"` rendering functions for initialization and frame capture. DONE v1.0.68 (`jw_geiss_init`/`jw_geiss_capture` in `native/jw_geiss_bridge.cpp`).
+    - [x] Create `GeissBinding.java` in `JWildfire/src/org/jwildfire/visualizer/geiss/`. DONE v1.0.68.
 
 ## Short Term tasks
 - [x] **VoC Engine UI Wiring:** DONE v1.0.50 — `VoCEngineFrame`/`VoCEnginePanel`/`VoCEngineAdapters` in `org.jwildfire.ca.ui`, registered in the window menu as "VoC Engine Lab". Engine picker, generated parameter forms (labels + tooltips), live preview, Run/Step/Randomize. Contract tests added (`VoCEngineContractTest`). Fixed TuringPatternEngine toroidal-wrap AIOOBE found by the tests. *Remaining niceties: none open from the v1.0.50 list — ~~preset save/load~~ DONE v1.0.51, ~~full 3D volume rendering~~ DONE v1.0.52 (MIP).*

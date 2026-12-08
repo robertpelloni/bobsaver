@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.68] - 2026-12-08
+
+### Added (JWildfire)
+- **FFM Native Bridge (Geiss)** — `GeissBinding.java` (`org.jwildfire.visualizer.geiss`, Java 21 FFM) + `native/jw_geiss_bridge.cpp` (extern C init/frame-capture stub). 3 tests incl. g++ compile-and-call smoke. geiss/main.cpp examined read-only (screensaver, not a library).
+
 ## [1.0.67] - 2026-12-08
 
 ### Added (JWildfire)
