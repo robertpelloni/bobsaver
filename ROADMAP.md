@@ -33,7 +33,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
     - [x] Mandelbulb/Hypercomplex fractals referenced in `RaymarchingVisualizer.java` (mandelbulb/hypercomplex/quaternion code paths present) — depth of integration unverified.
     - [x] Strange Attractors (Lorenz, Rossler): `math/AttractorEngine`, `math/LorenzAttractorEngine`, `math/RosslerAttractorEngine`.
 - [x] Gray-Scott reaction-diffusion (`GrayScottEngine`) implemented (was listed under TODO; engine verified 2026-12-08).
-- [ ] OBJ/MTL export for 3D CA and Attractors: **PARTIAL** — `PointCloudOBJWriter.java` exists (point-cloud OBJ only); no MTL writer, no engine->export path.
+- [x] OBJ/MTL export for 3D CA and Attractors: IMPLEMENTED v1.0.56 — `ca/export/VoCObjExporter.java` writes OBJ + MTL (usemtl materials + inline vertex colors), `exportGeometry()` on every Engine Lab adapter (full 3D voxel volumes, planar 2D cells, attractor polylines), Export OBJ button. Legacy `PointCloudOBJWriter.java` unchanged.
 
 ## Phase 3: Machine Learning & Generative AI Orchestration (Planned)
 Sourced from VoC's local execution philosophy, integrated directly into JWildfire's pipeline (requiring local GPU).
