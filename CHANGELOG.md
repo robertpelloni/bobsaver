@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.52] - 2026-12-08
+
+### Improved (JWildfire)
+- **3D CA volume MIP rendering** — Life3D preview upgraded from middle-slice to maximum-intensity projection over the full volume: off-plane activity is no longer hidden. Test updated (`test3DLifeVolumeMip`).
+
 ## [1.0.51] - 2026-12-08
 
 ### Added (JWildfire)

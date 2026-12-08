@@ -1,5 +1,5 @@
 {
-  "nextId": 13,
+  "nextId": 14,
   "tasks": [
     {
       "id": "11",
@@ -17,13 +17,25 @@
       "id": "12",
       "subject": "VoC Engine Lab preset save/load",
       "description": "Remaining nicety flagged in TODO v1.0.50: preset save/load for the VoC Engine Lab. Serialize engine selection + parameter values to a .properties file; Save/Load buttons with tooltips on the panel. Tests + commit + push.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Adding preset save/load to VoC Engine Lab",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796725102269,
-      "updatedAt": 1796725194840
+      "updatedAt": 1796725390765
+    },
+    {
+      "id": "13",
+      "subject": "3D CA volume MIP rendering",
+      "description": "Last flagged VoC Engine Lab nicety: Grid3DSliceAdapter currently renders only the middle Z slice. Upgrade to maximum-intensity projection over the full volume (cheap, no raymarcher needed) so Life3D shows all activity. Update tests if needed, compile, run tests, bump v1.0.52, commit+push JWildfire and root.",
+      "status": "in_progress",
+      "activeForm": "Upgrading 3D CA rendering to volume MIP",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796725390780,
+      "updatedAt": 1796725414829
     }
   ]
 }
