@@ -2,6 +2,13 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.58] - 2026-12-08
+
+### Docs (truth pass + roadmap extraction)
+- **Codebase gap re-analysis** — TODO.md: flipped 4 stale entries (OBJ/MTL 3D Hub -> DONE v1.0.56, 3D LBM -> IMPLEMENTED v1.0.55, Particle Life 3D -> IMPLEMENTED v1.0.57, SPH -> PARTIAL: core v1.0.54 done / multiphase open); merged 2 duplicate-heading blocks the 2026-11-19 truth pass left behind (ML Orchestration, Advanced ML Features).
+- **ROADMAP.md:** Phase 2 blanket UNVERIFIED banner retired (in-submodule verification is real now: v1.0.47-1.0.57 compile+test evidence); Phase 4 OBJ/MTL re-graded UNVERIFIED -> PARTIAL (Engine Lab path done v1.0.56, "all outputs" scope open).
+- **IDEAS.md:** Section 4 expanded "go nuts" — per-repo improvement backlog for JWildfire, projectm, MilkDrop3, geiss, electricsheep, BeatDrop, bobmani, and hub/sync tooling, grounded in the actual codebase.
+
 ## [1.0.57] - 2026-12-08
 
 ### Added (JWildfire)

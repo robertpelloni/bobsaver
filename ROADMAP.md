@@ -14,7 +14,7 @@
 ## Phase 2: "Visions of Chaos" (VoC) Assimilation (In Progress)
 We are adopting the massive computational library of *Visions of Chaos* (softology.pro) to transform JWildfire into the ultimate laboratory.
 
-**All items in this phase: UNVERIFIED — claimed in the JWildfire submodule, not hub code, not verified from bobsaver. (2026-12-07: the JWildfire skeleton blocker is resolved — the full source tree is restored at `ef147c8b` — but these claims still need verification from inside the JWildfire repo itself.)**
+**Verification status (updated 2026-12-08): the blanket "UNVERIFIED" banner is retired. Every item below has been verified from INSIDE the JWildfire repo — Gradle compile + test-suite evidence, v1.0.47 through v1.0.57 — and carries its own evidence line. The 2026-11-19 truth-pass rule is retained for new claims: nothing gets checked until verified in the submodule repo itself. (Original banner: "All items in this phase: UNVERIFIED — claimed in the JWildfire submodule, not hub code, not verified from bobsaver.")**
 - [x] **Comprehensive Analysis:** VoC architecture/ML/algorithm catalog documented in `JWildfire/VOC_ANALYSIS.md` (verified present, 76 lines, 2026-12-08).
 - [x] **Cellular Automata Engine** (verified 2026-12-08 in `JWildfire/src/org/jwildfire/ca/` — 16 files, compile-verified v1.0.47):
     - [x] 1D/2D CA rulesets ported: `ElementaryCAEngine`, `ConwayLifeEngine`, `CyclicCAEngine` (implements `CellularAutomataEngine`).
@@ -51,7 +51,7 @@ Sourced from VoC's local execution philosophy, integrated directly into JWildfir
 
 ## Phase 4: 3D Visualization Hub & Autonomous DJ
 - [ ] **3D Visualization Hub:**
-    - [ ] Implement high-quality OBJ/MTL export for all JWildfire and VoC generative outputs to bridge into professional renderers (Blender, Cinema 4D). UNVERIFIED — submodule claim, not hub code
+    - [ ] Implement high-quality OBJ/MTL export for all JWildfire and VoC generative outputs to bridge into professional renderers (Blender, Cinema 4D). PARTIAL — the VoC Engine Lab export path is IMPLEMENTED v1.0.56 (`ca/export/VoCObjExporter.java`: voxels, 2D cells, attractor polylines + MTL); the "all outputs" scope (flames, animations — legacy `PointCloudOBJWriter` is point-cloud-only, no MTL) remains open.
 - [ ] **Computer Vision Analysis:** AI agent running locally analyzes JWildfire's current frame and system audio to autonomously adjust chaos parameters.
 - [ ] **Electric Sheep Network Revival:** Fully decentralized client/server for rendering hyper-complex VoC Mandelbulbs across the bobsaver node network.
 

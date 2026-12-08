@@ -21,8 +21,7 @@
 - [x] **Visions of Chaos - Strange Attractors:** VERIFIED 2026-12-08 — `math/AttractorEngine`, `LorenzAttractorEngine`, `RosslerAttractorEngine` exist and compile.
 - [x] **Visions of Chaos - Reaction Diffusion:** VERIFIED 2026-12-08 — `GrayScottEngine.java` exists and compiles.
 - [x] **Visions of Chaos - Boids:** VERIFIED 2026-12-08 — `abm/BoidEngine.java` exists and compiles.
-- [ ] **Visions of Chaos - 3D Hub:** UNVERIFIED — submodule claim, not hub code
-    - Implement OBJ/MTL export for 3D CA and Attractors.
+- [x] **Visions of Chaos - 3D Hub:** DONE v1.0.56 — OBJ/MTL export shipped: `ca/export/VoCObjExporter.java` writes OBJ + MTL for 3D CA voxels, 2D cells and attractor polylines; Export OBJ button in Engine Lab. (Phase 4's broader "all generative outputs" scope tracked in ROADMAP.)
 - [ ] **FFM Native Bridge Implementation (Geiss):** UNVERIFIED — submodule claim, not hub code
     - Examine `geiss/main.cpp` or equivalent entry point.
     - Expose `extern "C"` rendering functions for initialization and frame capture.
@@ -33,7 +32,7 @@
 
 - [x] Update `README.md` in root to point to the new `VISION.md` and `DASHBOARD.md`.
 - [ ] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite.
-- [ ] **Visions of Chaos - 3D LBM:** VERIFIED MISSING 2026-12-08 — `fluid/LatticeBoltzmannEngine.java` is D2Q9 (2D) only; no D3Q19 engine exists. Still to implement.
+- [x] **Visions of Chaos - 3D LBM:** IMPLEMENTED v1.0.55 — `fluid/LatticeBoltzmann3DEngine.java` (D3Q19, BGK collision, bounce-back walls, sphere obstacle), Engine Lab volume MIP preview. (Was "VERIFIED MISSING": `LatticeBoltzmannEngine.java` is D2Q9-only.)
 - [ ] Extract the local FFT processing code from `AudioCapture.java` into a standalone modular service so that it can be applied to recorded `.wav`/`.mp3` files (for `Easy Movie Maker`), not just live microphone inputs.
 
 ## Backlog / Needs Refactoring
@@ -42,18 +41,14 @@
 - [ ] **FFM Native Bridge Implementation (MilkDrop3):** UNVERIFIED — submodule claim, not hub code
     - Create `MilkDropBinding.java` via Java 21 FFM.
     - Create native C++ stub `jw_md_bridge.cpp` to expose headless endpoints.
-- [ ] **ML Orchestration Scaffolding (Phase 3):** UNVERIFIED — submodule claim, not hub code
+- [ ] **ML Orchestration Scaffolding (Phase 3):** UNVERIFIED — submodule claim, not hub code (greenfield — VERIFIED ABSENT 2026-12-08)
     - Implement `PythonRPCBridge.java` to act as the communication layer with local Python virtual environments running Stable Diffusion / Audio generative tasks.
-<!-- Truth pass 2026-11-19: an exact duplicate of this block appeared again below; removed. -->
-
-- [ ] **Visions of Chaos - Particle Life (3D):** UNVERIFIED — submodule claim, not hub code
-    - Implement the `ParticleLife3DEngine.java` to support particle interaction matrices in 3D space.
-
-- [ ] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** UNVERIFIED — submodule claim, not hub code
-    - Implement the `SPHEngine.java` to support 2D multiphase fluid simulation using SPH.
-
-- [ ] **ML Orchestration Scaffolding (Phase 3):** UNVERIFIED — submodule claim, not hub code
     - Implement Python virtual environment manager (`PythonEnvironmentManager.java`) to handle the setup and lifecycle of `voc_base`, `voc_sd` environments from Java.
+<!-- Truth pass 2026-11-19: an exact duplicate of this block appeared again below; removed. 2026-12-08: the second near-duplicate block (PythonEnvironmentManager) merged here. -->
+
+- [x] **Visions of Chaos - Particle Life (3D):** IMPLEMENTED v1.0.57 — `abm/ParticleLife3DEngine.java` (asymmetric attraction matrix in a toroidal volume, all-axis true-modulo wrap + velocity caps), Engine Lab volume MIP preview + particle-cloud OBJ export.
+
+- [ ] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** PARTIAL — core SPH IMPLEMENTED v1.0.54 (`fluid/SphFluidEngine.java`, single-phase, spatial hash, Engine Lab entry). The "multiphase" (two miscible fluids) extension remains open.
 
 - [ ] **Video Interpolation Pipeline (Phase 3):** UNVERIFIED — submodule claim, not hub code
     - Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker.
@@ -64,10 +59,8 @@
 - [ ] **Electric Sheep Network Revival (Phase 4):** UNVERIFIED — submodule claim, not hub code
     - Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.
 
-- [ ] **Advanced ML Features:** UNVERIFIED — submodule claim, not hub code
+- [ ] **Advanced ML Features (Phase 3):** UNVERIFIED — submodule claim, not hub code (greenfield)
     - Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters.
-
-- [ ] **Advanced ML Features:** UNVERIFIED — submodule claim, not hub code
     - Implement `DatasetGenerator.java` to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs.
 
 - [ ] **UI/UX Enhancements:**

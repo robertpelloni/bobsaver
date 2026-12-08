@@ -1,5 +1,5 @@
 {
-  "nextId": 19,
+  "nextId": 20,
   "tasks": [
     {
       "id": "11",
@@ -89,13 +89,25 @@
       "id": "18",
       "subject": "3D Particle Life engine variant",
       "description": "Last open engine sub-item from the Phase 2 gap closures (ROADMAP Particle Life entry notes \"3D variant still open\"). Implement ParticleLife3DEngine (3D positions, asymmetric attraction matrix, torus wrap in 3D, velocity caps learned from the 2D wrap bug fix in v1.0.53). Wire into Engine Lab with volume MIP preview (consistent with Grid3DSliceAdapter/LatticeBoltzmann3DAdapter), live-tunable params, contract test (torus wrap bounds in 3D, buffer geometry, live tuning), bump v1.0.57, commit+push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Implementing 3D Particle Life variant",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796728894909,
-      "updatedAt": 1796728910966
+      "updatedAt": 1796729392567
+    },
+    {
+      "id": "19",
+      "subject": "Codebase gap re-analysis + roadmap extraction",
+      "description": "Outstanding broader directive: full codebase gap re-analysis now that all Phase 2 engine gaps are closed (v1.0.48-1.0.57). Re-verify what remains unimplemented/unwired across the JWildfire fork (VoC features, Phase 3 ML items, editor features), evidence-grade each claim against actual source, and extract the next roadmap items into ROADMAP.md/TODO.md. Reconcile with the \"go nuts\" IDEAS.md Section 4 expansion.",
+      "status": "in_progress",
+      "activeForm": "Re-analyzing codebase gaps for roadmap extraction",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796729392579,
+      "updatedAt": 1796729413107
     }
   ]
 }

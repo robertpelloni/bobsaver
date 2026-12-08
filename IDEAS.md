@@ -21,3 +21,44 @@ This document captures brainstorming, radical refactoring ideas, and ambitious p
 *   **apophysis-j:** Deprecate the standalone repo once 100% of the formulas are ingested into JWildfire. Convert it into an archive/reference module to reduce maintenance overhead.
 *   **electricsheep:** Modernize the P2P networking layer. Replace the old BitTorrent/custom tracker logic with IPFS (InterPlanetary File System) for distributing the heavy fractal genome XMLs and rendered frames.
 *   **projectm:** Expose the internal equation compiler to JWildfire via FFM, allowing JWildfire to dynamically generate and inject new MilkDrop preset equations based on AI analysis.
+
+### JWildfire (the hub engine)
+*   **Finish the OBJ/MTL scope:** extend `VoCObjExporter` beyond Engine Lab outputs — flame renders and animation frame sequences as textured meshes (heightfield/displacement OBJ from the z-buffer, flame point clouds with real MTL emission materials) so every JWildfire output can round-trip into Blender.
+*   **Engine Lab growth:** wire the remaining engine knobs as first-class params (Life3D survival/birth ranges, Boids vision radius, Physarum sensor angle), add a param-search mode (random-restart sweeps that screenshot the top-N most "interesting" states by edge-density fitness), and a share-code button that serializes engine+params to a compact URL-safe string.
+*   **Preset ecosystem:** make the `.properties` preset format a documented standard with a `presets/` directory shipped in-repo (curated CA/Particle Life/fluid looks), import/export from the VoC preset format where fields map cleanly.
+*   **FFT service extraction:** pull the local FFT processing out of `AudioCapture.java` into a standalone `AudioSpectrumService` consumable by both the live Music Visualizer and offline `.wav`/`.mp3` files (unblocks Easy Movie Maker audio-reactivity and the Phase 3 latent-reactivity idea).
+*   **AudioListener pub/sub completion:** connect the new pub/sub model to the legacy Swing Music Visualizer so both audio paths (legacy + JavaFX rewrite) share one capture pipeline during the transition.
+*   **transform package prep:** finish the `org.jwildfire.transform` re-examination and ship the apophysis formula mapping document (shared vs unique), then batch-ingest the unique Apophysis formulas behind the existing variation interface.
+*   **Deterministic render harness:** a headless golden-image test for the flame renderer (fixed seed → PNG hash compare) so rendering refactors and the JavaFX rewrite can't silently change output.
+*   **Benchmark harness for the heavy engines:** JMH-style timing for LBM/SPH/Particle Life at production grid sizes — makes the O(n^2) Particle Life neighbor loop a measurable optimization target (spatial hash, same one SPH already uses) instead of a guess.
+
+### projectm
+*   **Re-evaluate the 4.1.x merge in a scratch branch** once the VoC pressure drops: `projectm_pcm_add_float` and the PCM API cleanups are worth having for the audio-reactive pipeline, and the conflicts may shrink with the current tree's stability.
+*   **Preset bridge:** a `ProjectMBinding.java` (FFM) that renders a projectm preset to an offscreen texture JWildfire can composite as a layer in the animation renderer — the visualizer becomes a filter, not a separate window.
+*   **Preset linter:** validate community preset XMLs against the equation compiler before shipping them (catch the malformed-eq crash class early).
+
+### MilkDrop3
+*   **Headless texture extractor:** `milkdrop3_ffi` + `MilkDropBinding.java` (Java 21 FFM) exposing init/frame-capture endpoints, mirroring the planned geiss bridge — same protocol, two visualizers.
+*   **Preset ingestion:** parse MilkDrop preset equations into JWildfire's variation graph where a mapping exists; flag the unmappable ones in the mapping doc rather than half-porting them.
+
+### geiss
+*   **Headless texture extractor:** `geiss_ffi` + `GeissBinding.java`, same FFM protocol as MilkDrop3 — a shared `NativeVisualizer` interface with two implementations beats two bespoke bridges.
+*   **Nested submodule WIP disposition** (owner-gated): the intentionally-dirty geiss nested submodule needs an owner decision — commit, stash, or discard — before any sync tooling touches that tree.
+
+### electricsheep
+*   **IPFS migration:** replace the legacy tracker/BitTorrent flow for genome XML + frame distribution (idea above) — start with a read-only IPFS mirror of the genome archive before touching the render client.
+*   **Genome → JWildfire:** a one-way importer that turns sheep genomes into JWildfire flame files (the gene format is flame-compatible in spirit) — resurrect classic sheep as editable fractals.
+*   **Client revival scope doc:** before any `DecentralizedClient.java` work, document what the modern server protocol must look like (authentication, job queue, anti-abuse) — the Phase 4 item is a network service, not just a socket loop.
+
+### BeatDrop
+*   **Audio pipeline unification:** route BeatDrop's analysis through the same `AudioSpectrumService` extracted from JWildfire — one FFT implementation, two frontends.
+*   **Playlist → animation storyboard:** export a BeatDrop playlist as a timed sequence of JWildfire animation cues (beat markers → parameter keyframes) for the Autonomous DJ concept.
+
+### bobmani
+*   **Continue the staged-deletion footgun hardening:** extend the backup/revert pattern into a pre-commit hook that refuses bulk deletions without an explicit marker.
+
+### Hub / workspace level
+*   **Tree-health guards everywhere:** port the `sync_all.py` merge-source/merge-result/push-safety checks (parent-SHA probes, never `HEAD^` — cmd.exe caret escaping) into any new sync tooling; the 2026-12-07 double wipe proves the cost of skipping this.
+*   **Submodule status dashboard:** extend `DASHBOARD.md` (or the Go backend) with live per-submodule status: dirty/clean, ahead/behind, last verified commit, open owner-gated decisions — one glance answers "what state is the fleet in?".
+*   **Evidence-graded docs convention (adopted):** ROADMAP/TODO claims carry their verification date and the evidence that settled them (this file's truth-pass history is the reason). Keep doing truth passes after every large work block.
+*   **Automated gap sweeps:** a scheduled script that re-runs the "VERIFIED ABSENT" sweeps (grep-based implementation detection) and files a report when new code appears — turns the 2026-12-08 manual sweep into continuous verification.
