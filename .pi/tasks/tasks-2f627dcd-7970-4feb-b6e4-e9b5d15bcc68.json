@@ -1,5 +1,5 @@
 {
-  "nextId": 42,
+  "nextId": 43,
   "tasks": [
     {
       "id": "11",
@@ -365,13 +365,25 @@
       "id": "41",
       "subject": "Engine Lab param-search mode (edge-density fitness sweeps)",
       "description": "IDEAS.md Engine Lab growth remainder: \"a param-search mode (random-restart sweeps that screenshot the top-N most 'interesting' states by edge-density fitness)\". Scope: (1) headless search core (org.jwildfire.ca.ui or a search package): given an EngineEntry-like engine+params, random-restart sweeps — randomize integer params within [min,max], run K steps, score the adapter's getArgb buffer by edge density (mean |luminance delta| over neighbors, maybe + reward for mid-range coverage), keep top-N candidates with their param values + thumbnail pixels; (2) deterministic seeding (seedable Random for reproducible searches) + contract tests: fitness monotonicity sanity (a blank buffer scores lower than a checkerboard), top-N retention logic, deterministic repeat with same seed; (3) UI wiring in VoCEnginePanel: a \"Param search\" button opening a small results dialog showing top-N thumbnails (scaled getArgb) with Apply buttons that push the param values into the form/engine; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.80, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the Engine Lab param-search mode",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796744314548,
-      "updatedAt": 1796744314562
+      "updatedAt": 1796744703719
+    },
+    {
+      "id": "42",
+      "subject": "Share-code button: compact URL-safe engine+params serialization",
+      "description": "IDEAS.md Engine Lab growth last remainder: \"a share-code button that serializes engine+params to a compact URL-safe string\". Scope: (1) headless ParamShare core: encode(engine label, param values) -> compact URL-safe string (short engine id + comma/period-delimited values, base64url-no-padding or plain safe alphabet, plus a tiny version prefix + checksum char so corrupt codes are rejected gracefully like applyPreset); decode -> (engine label, int values) with the same safety contract as presets (unknown engine rejected with clear failure, corrupt codes rejected without exceptions escaping); (2) contract tests: round-trip every engine+param shape (0 params, multi params, negative/boundary values), URL-safety of the alphabet (no +,/,=,spaces), corrupt/truncated code rejection, deterministic encoding; (3) UI: 'Share code' button (encode current engine+params, show dialog with the code + copy-to-clipboard) and 'Load code' (paste dialog -> applyPreset-equivalent application); (4) IDEAS.md annotation closing the Engine Lab growth entry, CHANGELOG, VERSION 1.0.81, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the share-code button",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796744703727,
+      "updatedAt": 1796744703736
     }
   ]
 }

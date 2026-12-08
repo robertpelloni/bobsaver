@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.81] - 2026-12-08
+
+### Added (JWildfire)
+- **Share-code button** — ParamShare core (URL-safe codes, base36 checksum, exact unicode label round-trips) + Share/Load code buttons with preset-grade clamping and grace rules. 4 new contract tests; all ui suites green. Closes the Engine Lab growth param work.
+
 ## [1.0.80] - 2026-12-08
 
 ### Added (JWildfire)
