@@ -59,9 +59,9 @@
 - [ ] **Electric Sheep Network Revival (Phase 4):** UNVERIFIED — submodule claim, not hub code
     - Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.
 
-- [ ] **Advanced ML Features (Phase 3):** UNVERIFIED — submodule claim, not hub code (greenfield)
+- [x] **Advanced ML Features (Phase 3):** DONE v1.0.69–1.0.70 — audio-reactive StableDiffusionWrapper + DatasetGenerator shipped in `org.jwildfire.ml`. (Was "UNVERIFIED — submodule claim, not hub code (greenfield)".)
     - [x] Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters. DONE v1.0.69 — truth note: the class was verified absent, so `org.jwildfire.ml.StableDiffusionWrapper` was CREATED and extended together; `AudioReactiveParams.fromSpectrum` maps bass→cfg / treble→steps / mid→seed deterministically; 5 headless tests.
-    - Implement `DatasetGenerator.java` to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs.
+    - [x] Implement `DatasetGenerator.java` to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs. DONE v1.0.70 — `org.jwildfire.ml.DatasetGenerator`: deterministic streaming image+caption pair generation with `manifest.jsonl` pairing; 5 headless tests (byte-identical reproducibility, pairing, validation).
 
 - [ ] **UI/UX Enhancements:**
     - Build an OpenXR bridge prototype (`OpenXRBridge.java`) to render 3D elements (Mandelbulbs, 3D CA) natively in VR/XR headsets via LWJGL.

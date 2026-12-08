@@ -1,5 +1,5 @@
 {
-  "nextId": 31,
+  "nextId": 32,
   "tasks": [
     {
       "id": "11",
@@ -233,13 +233,25 @@
       "id": "30",
       "subject": "StableDiffusionWrapper + FFT audio-reactive params",
       "description": "TODO.md Advanced ML Features (Phase 3) first sub-item: \"Extend StableDiffusionWrapper.java to support Real-time Latent Space Audio Reactivity using FFT spectrum arrays to perturb generation parameters.\" Truth note: StableDiffusionWrapper does not exist yet (verified absent in the v1.0.63 truth pass) — so CREATE org.jwildfire.ml.StableDiffusionWrapper first (text-to-image over MlBridge: model id e.g. \"sdxl\"/\"flux\", params prompt/negative/seed/steps/cfg, image tensor response), THEN the audio-reactive extension: a deterministic AudioReactiveParams.fromSpectrum(float[] fft) mapping band energies (bass/mid/treble) to param perturbations (cfg/steps/seed jitter) merged into the wire params. Headless tests on the JDK mock HTTP server: wire assertions (prompt escaping, params), response passthrough, deterministic perturbation mapping, validation. Also in this close-out: flip the two done Phase 3 parent checkboxes in TODO.md (Video Interpolation Pipeline line 53, Audio & Speech Architecture line 56 — their only sub-items shipped v1.0.65/v1.0.66) and flip the Advanced ML first sub-item with honest evidence (created + extended). CHANGELOG, VERSION 1.0.69, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building StableDiffusionWrapper with audio reactivity",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796736921728,
-      "updatedAt": 1796736921744
+      "updatedAt": 1796737176481
+    },
+    {
+      "id": "31",
+      "subject": "DatasetGenerator (synthetic image+caption datasets for LoRA)",
+      "description": "TODO.md Advanced ML Features (Phase 3) second sub-item: \"Implement DatasetGenerator.java to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs.\" Design org.jwildfire.ml.DatasetGenerator: config (output dir, count, width/height, seed, caption word pools/templates), streaming per-index generation (no memory blowup) with deterministic per-sample seeding (same seed => identical output bytes), procedural synthetic images (gradient/plasma pattern via BufferedImage, PNG via ImageIO) + caption text, plus a manifest (index -> caption, e.g. manifest.jsonl) so the output is a usable image-caption pair dataset for LoRA fine-tuning. Headless tests in temp dirs: file counts/dims valid PNGs, captions non-blank with template tokens, determinism (same seed identical bytes), different seeds differ, manifest lines pair correctly, validation (count/dims). When both Advanced ML sub-items are done, flip the Advanced ML parent checkbox too. CHANGELOG, VERSION 1.0.70, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building DatasetGenerator",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796737176493,
+      "updatedAt": 1796737209309
     }
   ]
 }

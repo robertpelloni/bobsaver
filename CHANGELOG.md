@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.70] - 2026-12-08
+
+### Added (JWildfire)
+- **DatasetGenerator** — deterministic streaming synthetic image+caption datasets with `manifest.jsonl` pairing for SDXL/Flux LoRA fine-tuning. 5 headless tests. Advanced ML Features (Phase 3) block complete.
+
 ## [1.0.69] - 2026-12-08
 
 ### Added (JWildfire)
