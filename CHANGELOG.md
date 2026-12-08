@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.80] - 2026-12-08
+
+### Added (JWildfire)
+- **Engine Lab param-search mode** — headless ParamSearch core (random-restart sweeps, edge-density fitness, deterministic seeding) + a Param search button with top-6 thumbnails and per-candidate Apply. 4 new contract tests; all suites green.
+
 ## [1.0.79] - 2026-12-08
 
 ### Added (JWildfire)

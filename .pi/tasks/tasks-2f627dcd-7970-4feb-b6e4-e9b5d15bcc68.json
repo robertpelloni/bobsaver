@@ -1,5 +1,5 @@
 {
-  "nextId": 41,
+  "nextId": 42,
   "tasks": [
     {
       "id": "11",
@@ -353,13 +353,25 @@
       "id": "40",
       "subject": "Deterministic render harness + golden-image flame test",
       "description": "IDEAS.md (Modernization entry): \"a deterministic, seeded render harness (golden-image flame test) to catch visual regressions.\" Scope: (1) survey the repo for a headless render entry point (flame/fractal renderer that can render to a BufferedImage/int[] buffer without Swing — check src/org/jwildfire/create and the VoC engine getArgb paths); (2) build a RenderHarness that renders a small fixed flame/scene deterministically (fixed seed, fixed resolution, no wall-clock influence); (3) golden-image strategy that is robust across JVMs/platforms: store the golden as a checksum of quantized pixels or a low-res perceptual signature with tolerance, plus structural invariants (dimensions, non-blank, dynamic range); (4) JUnit test that renders and compares against the stored golden, failing with a clear diff message; (5) document how to regenerate the golden when an intentional visual change lands; (6) IDEAS.md annotation, CHANGELOG, VERSION 1.0.79, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the deterministic render harness",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796742982538,
-      "updatedAt": 1796742982615
+      "updatedAt": 1796744314520
+    },
+    {
+      "id": "41",
+      "subject": "Engine Lab param-search mode (edge-density fitness sweeps)",
+      "description": "IDEAS.md Engine Lab growth remainder: \"a param-search mode (random-restart sweeps that screenshot the top-N most 'interesting' states by edge-density fitness)\". Scope: (1) headless search core (org.jwildfire.ca.ui or a search package): given an EngineEntry-like engine+params, random-restart sweeps — randomize integer params within [min,max], run K steps, score the adapter's getArgb buffer by edge density (mean |luminance delta| over neighbors, maybe + reward for mid-range coverage), keep top-N candidates with their param values + thumbnail pixels; (2) deterministic seeding (seedable Random for reproducible searches) + contract tests: fitness monotonicity sanity (a blank buffer scores lower than a checkerboard), top-N retention logic, deterministic repeat with same seed; (3) UI wiring in VoCEnginePanel: a \"Param search\" button opening a small results dialog showing top-N thumbnails (scaled getArgb) with Apply buttons that push the param values into the form/engine; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.80, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the Engine Lab param-search mode",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796744314548,
+      "updatedAt": 1796744314562
     }
   ]
 }
