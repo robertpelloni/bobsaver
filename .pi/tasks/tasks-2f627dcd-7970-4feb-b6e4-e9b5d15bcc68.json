@@ -1,5 +1,5 @@
 {
-  "nextId": 46,
+  "nextId": 47,
   "tasks": [
     {
       "id": "11",
@@ -413,13 +413,25 @@
       "id": "45",
       "subject": "Fluid metrics overlay (throughput + viscosity profile)",
       "description": "Fluid entry's remaining gap (IDEAS.md): a metrics overlay showing throughput and viscosity profile for the fluid engines. Scope: (1) headless FluidMetrics core (org.jwildfire.ca.fluid): compute metrics from engine state — LBM2D/3D: mean flow speed (from getVelocity()/density-weighted), throughput through a vertical cross-section, effective viscosity from tau (nu=(tau-0.5)/3 profile); SPH: mean particle speed (FluidParticle vx/vy). Return a small immutable metrics record; NaN/empty-state safe. (2) Contract tests with synthetic fields: uniform flow gives known throughput, quiescent field gives zero, empty/degenerate input safe. (3) Panel wiring: a 'Metrics' toggle that paints a small text overlay on the preview (drawn in PreviewPanel.paintComponent) showing the metrics of the current engine when it is a fluid engine; toggle state survives engine switches (like the heatmap hook). (4) IDEAS.md annotation (fluid entry metrics gap -> done), CHANGELOG, VERSION 1.0.84, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the fluid metrics overlay",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796746212576,
-      "updatedAt": 1796746212644
+      "updatedAt": 1796746812832
+    },
+    {
+      "id": "46",
+      "subject": "Audio-reactive Engine Lab mode (FFT bands -> live params)",
+      "description": "Flagship remaining Engine Lab item (IDEAS.md audio-reactive vision): map live FFT band energies to engine params. Scope: (1) headless AudioReactiveBinding core — a SpectrumSource probe interface (bands()/level(band)) + binding logic that maps band levels to param values with base offset, sensitivity, exponential smoothing and clamping to each row's [min,max]; deterministic, silence settles params to base; (2) contract tests with synthetic spectra: clamping at extremes, smoothing determinism (same input sequence -> same outputs), silence -> base, band->param mapping correctness; (3) panel wiring: an 'Audio-reactive' toggle — when on, the existing 33ms timer tick also pulls the spectrum source and pushes clamped values through the param rows' apply consumers (bass/mid/treble -> first three params); live source = whatever the existing AudioCapture/AudioSpectrumService seam offers cheaply, otherwise a documented stub + wire point; (4) IDEAS.md annotation, CHANGELOG, VERSION 1.0.85, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building audio-reactive Engine Lab mode",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796746812844,
+      "updatedAt": 1796746812853
     }
   ]
 }

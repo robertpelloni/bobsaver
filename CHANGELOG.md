@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.85] - 2026-12-08
+
+### Added (JWildfire)
+- **Audio-reactive Engine Lab mode** — AudioReactiveBinding core (bands -> clamped params, EMA smoothing, silence->base) + live mic source over AudioCapture + an Audio-reactive toggle driving the first three params. 7 contract tests; all suites green.
+
 ## [1.0.84] - 2026-12-08
 
 ### Added (JWildfire)
