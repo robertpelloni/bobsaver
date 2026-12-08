@@ -2,6 +2,15 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.50] - 2026-12-08
+
+### Added (JWildfire)
+- **VoC Engine Lab UI** — all 16 engines in `org.jwildfire.ca` now wired to the frontend: engine picker (grouped by family), generated parameter forms with labels + detailed tooltips (rule numbers, reaction constants, agent counts), live preview canvas, Run/Step/Randomize controls, registered in the JWildfire window menu (`VoC Engine Lab`).
+- Engine contract tests (`VoCEngineContractTest`, 7 tests) covering every engine and render adapter.
+
+### Fixed
+- **TuringPatternEngine toroidal-wrap bug** — `getAverage` used `(x + dx + width) % width`, which produces negative indices whenever a kernel radius exceeds the grid width (latent `ArrayIndexOutOfBoundsException`, surfaced by the new tests at small grid sizes). Now `Math.floorMod`, which wraps correctly for any radius.
+
 ## [1.0.49] - 2026-12-08
 
 ### Verified

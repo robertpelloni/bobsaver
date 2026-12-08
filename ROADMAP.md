@@ -20,7 +20,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
     - [x] 1D/2D CA rulesets ported: `ElementaryCAEngine`, `ConwayLifeEngine`, `CyclicCAEngine` (implements `CellularAutomataEngine`).
     - [x] Hodgepodge (`HodgepodgeEngine`) and Multi-scale Turing Patterns (`TuringPatternEngine`) implemented.
     - [x] 3D Cellular Automata ported: `CellularAutomata3DEngine`, `Life3DEngine`.
-    - [ ] **UI wiring + tests: MISSING** — no reference to `org.jwildfire.ca` exists outside the package itself (docs aside). Engines are dead code from the user's perspective. See TODO "VoC Engine UI Wiring".
+    - [x] **UI wiring + tests:** DONE v1.0.50 — "VoC Engine Lab" window (engine picker, generated parameter forms with labels/tooltips, live preview) + `VoCEngineContractTest`. Fixed a latent TuringPatternEngine wrap-around crash found by the tests.
 - [x] **Agent-Based Modeling (ABM)** (verified 2026-12-08):
     - [x] Boids (Separation/Alignment/Cohesion): `abm/BoidEngine.java`.
     - [x] Physarum network generation: `abm/PhysarumEngine.java`.

@@ -1,5 +1,5 @@
 {
-  "nextId": 10,
+  "nextId": 11,
   "tasks": [
     {
       "id": "8",
@@ -17,13 +17,25 @@
       "id": "9",
       "subject": "Verify VoC engine claims in-repo",
       "description": "Verify the VoC engine claims (Gray-Scott, Turing patterns, Boids, Physarum, attractors, 3D CA) actually exist and are wired into the recovered JWildfire tree; update ROADMAP.md/TODO.md checkmarks with evidence.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Verifying VoC engine claims in JWildfire",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796714254560,
-      "updatedAt": 1796714304728
+      "updatedAt": 1796715023610
+    },
+    {
+      "id": "10",
+      "subject": "Wire VoC engines into JWildfire UI + tests",
+      "description": "Section 5 mandate: the 16 engines in JWildfire/src/org/jwildfire/ca/ have zero UI wiring. Create a VoC engine panel (engine picker, parameter forms with labels/tooltips, live preview) following ARCHITECTURE.md's controller pattern, plus engine unit tests. Commit+push per major step.",
+      "status": "in_progress",
+      "activeForm": "Wiring VoC engines into JWildfire UI",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796715023631,
+      "updatedAt": 1796715245081
     }
   ]
 }

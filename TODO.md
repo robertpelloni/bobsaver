@@ -29,7 +29,7 @@
     - Create `GeissBinding.java` in `JWildfire/src/org/jwildfire/visualizer/geiss/`.
 
 ## Short Term tasks
-- [ ] **VoC Engine UI Wiring (discovered 2026-12-08 — the real remaining gap):** All 16 engines in `JWildfire/src/org/jwildfire/ca/` compile but **nothing outside the package references them** — no UI panel, no menu entry, no tests. Wire them into the JavaFX UI (per ARCHITECTURE.md controller pattern): engine picker, parameter forms with labels/tooltips, live preview canvas, preset save/load. Also add unit tests per engine.
+- [x] **VoC Engine UI Wiring:** DONE v1.0.50 — `VoCEngineFrame`/`VoCEnginePanel`/`VoCEngineAdapters` in `org.jwildfire.ca.ui`, registered in the window menu as "VoC Engine Lab". Engine picker, generated parameter forms (labels + tooltips), live preview, Run/Step/Randomize. Contract tests added (`VoCEngineContractTest`). Fixed TuringPatternEngine toroidal-wrap AIOOBE found by the tests. *Remaining niceties: preset save/load, full 3D volume rendering (slice view used for now).*
 
 - [x] Update `README.md` in root to point to the new `VISION.md` and `DASHBOARD.md`.
 - [ ] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite.
