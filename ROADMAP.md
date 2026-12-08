@@ -38,14 +38,15 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
 ## Phase 3: Machine Learning & Generative AI Orchestration (Planned)
 Sourced from VoC's local execution philosophy, integrated directly into JWildfire's pipeline (requiring local GPU).
 - [ ] **Hybrid Native Orchestration:**
-    - [ ] Establish an ONNX Runtime or local Python RPC bridge to JWildfire. UNVERIFIED — submodule claim
-    - [ ] Implement isolated virtual environments (following VoC's `voc_base`, `voc_sd` pattern) to manage model dependencies.
+    - [ ] Establish an ONNX Runtime or local Python RPC bridge to JWildfire. VERIFIED ABSENT 2026-12-08 — no ONNX/RPC/JSON-RPC code anywhere in JWildfire src/ or build.gradle; nothing to bridge yet.
+    - [ ] Implement isolated virtual environments (following VoC's `voc_base`, `voc_sd` pattern) to manage model dependencies. VERIFIED ABSENT 2026-12-08 — no `voc_*` venvs exist; `VoC/MachineLearning/voc_*.txt` are VoC data-dump descriptions, not environments.
 - [ ] **Text-to-Image / Video Pipeline:**
     - [ ] Integrate Stable Diffusion (SDXL/Flux/SD3.5) local inference.
-    - [ ] Implement video interpolation (FILM, RIFE) for Easy Movie Maker.
+    - [ ] Implement video interpolation (FILM, RIFE) for Easy Movie Maker. VERIFIED ABSENT 2026-12-08 (the only "Flux/FILM"-class hits in Java are the `FluxFunc` fractal variation and the "Escher Flux" script — unrelated to ML models).
 - [ ] **Audio & Speech Architecture:**
-    - [ ] Integrate MusicGen and Riffusion for procedural audio.
-    - [ ] Implement F5-TTS / Zonos for high-quality speech.
+    - [ ] Integrate MusicGen and Riffusion for procedural audio. VERIFIED ABSENT 2026-12-08.
+    - [ ] Implement F5-TTS / Zonos for high-quality speech. VERIFIED ABSENT 2026-12-08.
+    - [ ] (All "VERIFIED ABSENT" = swept 2026-12-08 across JWildfire src/, build.gradle and the hub: zero implementation code exists, so Phase 3 remains greenfield — but now honestly scoped, not merely "unverified".)
 <!-- Truth pass 2026-11-19: a duplicated copy of the three Phase 3 items above, with every box checked, previously appeared here and contradicted this section's "Planned" heading. It has been removed. The items above remain Planned / unchecked, except the single ONNX/RPC sub-item, which is a submodule claim and is UNVERIFIED from this hub. -->
 
 ## Phase 4: 3D Visualization Hub & Autonomous DJ
