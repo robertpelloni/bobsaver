@@ -1,5 +1,5 @@
 {
-  "nextId": 53,
+  "nextId": 54,
   "tasks": [
     {
       "id": "50",
@@ -29,13 +29,25 @@
       "id": "52",
       "subject": "Task #52: Easy Movie Maker file-level FILM/RIFE frame interpolation hookup",
       "description": "File-level Easy Movie Maker hookup for video interpolation (TODO.md:53-54 follow-up, ROADMAP.md:45). Headless MovieFrameInterpolation service: PNG frame sequence in -> interpolated sequence out through a pluggable FrameInterpolator seam; default impl packs frame pairs into VideoInterpolationWrapper (FILM/RIFE over the Python RPC bridge). Graceful contract: ML bridge unavailable -> honest diagnostic IOException, no fake interpolation, no partial output left behind. Contract tests with deterministic test-double: output count = in + (in-1)*factor, naming/ordering, empty/1-frame/bad-size cases, error cleanup; wrapper-seam availability smoke guarded by assumptions. UI: Interpolate frames... entry in Easy Movie Maker (factor dialog, background thread, honest unavailability dialog). Close-out: IDEAS/CHANGELOG [1.0.91]/VERSION.md/HANDOFF.md, commits+push both repos. Sibling item (audio SpectrumTimeline hookup) stays queued.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the Easy Movie Maker interpolation hookup",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796754552005,
-      "updatedAt": 1796754618938
+      "updatedAt": 1796756016317
+    },
+    {
+      "id": "53",
+      "subject": "Task #53: Easy Movie Maker audio SpectrumTimeline -> motion curves hookup",
+      "description": "Easy Movie Maker audio hookup (IDEAS.md FFT entry follow-up: SpectrumTimeline -> motion curves). Headless SpectrumMotionCurves core: map an AudioSpectrumService.SpectrumTimeline band envelope onto a MotionCurve amplitude curve (movie-frame mapping via hopSize/sampleRate/fps, EMA smoothing, base+gain*energy clamped to [0,1], clear-then-fill semantics, NaN/empty safety, silence settles to base). UI: Audio -> curves... button in Easy Movie Maker (wav/mp3 chooser, band + base/gain dialog, fills the selected part's script amplitude curves or all parts). Contract tests with synthetic timelines (exact keyframe frames/values, gain/clamp mapping, smoothing determinism, stale-key replacement, loud failures). Close-out: IDEAS/CHANGELOG [1.0.92]/VERSION/HANDOFF, gate green, commits+push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the Easy Movie Maker audio-to-curves hookup",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796756152434,
+      "updatedAt": 1796756223771
     }
   ]
 }

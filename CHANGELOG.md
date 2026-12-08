@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.92] - 2026-12-08
+
+### Added (JWildfire)
+- **Easy Movie Maker audio hookup (SpectrumTimeline -> motion curves)** — `org.jwildfire.create.tina.audio.SpectrumMotionCurves`: maps an offline .wav/.mp3 analysis onto script amplitude curves using the same proportional band folding as the live audio-reactive mode (bass [1,4%), mid [4,16%), treble [16,48%) of the bins), peak-normalized envelope (silence settles to base), base+gain clamped to [0,1], EMA smoothing, hop->movie-frame mapping with peak-wins merging, clear-then-fill + enable. **Audio to Curves...** button in Easy Movie Maker (wav/mp3 chooser, band/base/gain/smoothing dialog; fills the selected flame's scripts or all flames'). `SpectrumMotionCurvesTest`: 7 contracts. Full suite 205 tests / 0 failures / 5 intentional skips.
+
 ## [1.0.91] - 2026-12-08
 
 ### Added (JWildfire)
