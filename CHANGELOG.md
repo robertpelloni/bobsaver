@@ -2,6 +2,12 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.53] - 2026-12-08
+
+### Added (JWildfire)
+- **Particle Life engine** (Tom Mohr style) — closes the ROADMAP "Particle Life: NOT IMPLEMENTED" gap. Typed particles + asymmetric attraction matrix + repulsive core; Engine Lab entry with 5 parameter bindings (Particles, Types, Radius, Beta, Friction; last three live-tunable).
+- Fixed by the new contract test: particle wrap was a single ±size correction (particles could escape the torus at high velocity) — now true modulo wrap + velocity cap.
+
 ## [1.0.52] - 2026-12-08
 
 ### Improved (JWildfire)

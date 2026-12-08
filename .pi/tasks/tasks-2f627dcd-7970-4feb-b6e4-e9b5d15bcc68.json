@@ -1,5 +1,5 @@
 {
-  "nextId": 14,
+  "nextId": 15,
   "tasks": [
     {
       "id": "11",
@@ -29,13 +29,25 @@
       "id": "13",
       "subject": "3D CA volume MIP rendering",
       "description": "Last flagged VoC Engine Lab nicety: Grid3DSliceAdapter currently renders only the middle Z slice. Upgrade to maximum-intensity projection over the full volume (cheap, no raymarcher needed) so Life3D shows all activity. Update tests if needed, compile, run tests, bump v1.0.52, commit+push JWildfire and root.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Upgrading 3D CA rendering to volume MIP",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796725390780,
-      "updatedAt": 1796725414829
+      "updatedAt": 1796725695682
+    },
+    {
+      "id": "14",
+      "subject": "Particle Life engine + UI wiring",
+      "description": "Closes the ROADMAP \"Particle Life simulations (2D/3D): NOT IMPLEMENTED\" gap. Implement org.jwildfire.ca.abm.ParticleLifeEngine (Tom Mohr style: typed particles + asymmetric attraction matrix + toroidal wrap), ParticleLifeAdapter in VoCEngineAdapters, Engine Lab registry entry with param bindings, contract tests. Build+test, bump v1.0.53, commit+push JWildfire + root.",
+      "status": "in_progress",
+      "activeForm": "Implementing Particle Life engine",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796725766627,
+      "updatedAt": 1796725833607
     }
   ]
 }

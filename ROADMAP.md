@@ -24,7 +24,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
 - [x] **Agent-Based Modeling (ABM)** (verified 2026-12-08):
     - [x] Boids (Separation/Alignment/Cohesion): `abm/BoidEngine.java`.
     - [x] Physarum network generation: `abm/PhysarumEngine.java`.
-    - [ ] Particle Life simulations (2D/3D): **NOT IMPLEMENTED** (no matching file).
+    - [x] Particle Life (2D): IMPLEMENTED v1.0.53 — `abm/ParticleLifeEngine.java` (Tom Mohr style, asymmetric attraction matrix), wired into Engine Lab with 5 params. 3D variant still open.
 - [ ] **Fluid Dynamics (Grid & Particle)** (verified 2026-12-08):
     - [x] Lattice Boltzmann D2Q9 (2D): `fluid/LatticeBoltzmannEngine.java` + `fluid/FluidEngine.java`.
     - [ ] LBM 3D (D3Q19): **NOT IMPLEMENTED** (engine is D2Q9 only).
