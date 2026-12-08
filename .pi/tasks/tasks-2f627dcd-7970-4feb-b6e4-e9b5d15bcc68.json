@@ -1,41 +1,29 @@
 {
-  "nextId": 11,
+  "nextId": 13,
   "tasks": [
     {
-      "id": "8",
-      "subject": "Add tree-health pre-push guard to sync_all.py",
-      "description": "Add the Protocol Sync Guardrail tree-health check (merge source non-empty, post-merge tree top-level entries not below half of first parent) to scripts/sync_all.py as an automated pre-push gate. Also fold scripts/test_sync_all.py conventions in. Nondestructive.",
+      "id": "11",
+      "subject": "Full JWildfire test suite run",
+      "description": "Run ./gradlew test across the entire JWildfire test tree to catch regressions beyond the targeted classes. Throttle below-normal priority per directive. Report failures and fix if in scope.",
       "status": "completed",
-      "activeForm": "Codifying tree-health pre-push guard",
+      "activeForm": "Running full JWildfire test suite",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
-      "createdAt": 1796712699217,
-      "updatedAt": 1796714050005
+      "createdAt": 1796724963769,
+      "updatedAt": 1796725102255
     },
     {
-      "id": "9",
-      "subject": "Verify VoC engine claims in-repo",
-      "description": "Verify the VoC engine claims (Gray-Scott, Turing patterns, Boids, Physarum, attractors, 3D CA) actually exist and are wired into the recovered JWildfire tree; update ROADMAP.md/TODO.md checkmarks with evidence.",
-      "status": "completed",
-      "activeForm": "Verifying VoC engine claims in JWildfire",
-      "metadata": {},
-      "blocks": [],
-      "blockedBy": [],
-      "createdAt": 1796714254560,
-      "updatedAt": 1796715023610
-    },
-    {
-      "id": "10",
-      "subject": "Wire VoC engines into JWildfire UI + tests",
-      "description": "Section 5 mandate: the 16 engines in JWildfire/src/org/jwildfire/ca/ have zero UI wiring. Create a VoC engine panel (engine picker, parameter forms with labels/tooltips, live preview) following ARCHITECTURE.md's controller pattern, plus engine unit tests. Commit+push per major step.",
+      "id": "12",
+      "subject": "VoC Engine Lab preset save/load",
+      "description": "Remaining nicety flagged in TODO v1.0.50: preset save/load for the VoC Engine Lab. Serialize engine selection + parameter values to a .properties file; Save/Load buttons with tooltips on the panel. Tests + commit + push.",
       "status": "in_progress",
-      "activeForm": "Wiring VoC engines into JWildfire UI",
+      "activeForm": "Adding preset save/load to VoC Engine Lab",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
-      "createdAt": 1796715023631,
-      "updatedAt": 1796715245081
+      "createdAt": 1796725102269,
+      "updatedAt": 1796725194840
     }
   ]
 }

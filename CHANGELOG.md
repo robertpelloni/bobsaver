@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.51] - 2026-12-08
+
+### Added (JWildfire)
+- **VoC Engine Lab preset save/load** — Save/Load buttons persist engine selection + all parameter values as plain `.properties` files. Load safety: unknown engines rejected, out-of-range values clamped to parameter bounds, corrupt values leave prior state intact (`VoCEnginePresetTest`, 3 tests). Full suite 47+3 tests green.
+
 ## [1.0.50] - 2026-12-08
 
 ### Added (JWildfire)
