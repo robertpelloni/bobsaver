@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.84] - 2026-12-08
+
+### Added (JWildfire)
+- **Fluid metrics overlay** — FluidMetrics core (mean/max speed, throughput, speed profile; NaN/empty-safe) + a Metrics toggle on the Engine Lab preview for LBM2D/SPH. 4 contract tests; all ui + fluid suites green.
+
 ## [1.0.83] - 2026-12-08
 
 ### Added (JWildfire)

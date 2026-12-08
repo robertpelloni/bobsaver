@@ -1,5 +1,5 @@
 {
-  "nextId": 45,
+  "nextId": 46,
   "tasks": [
     {
       "id": "11",
@@ -401,13 +401,25 @@
       "id": "44",
       "subject": "False-color heatmap view for Engine Lab scalar fields",
       "description": "IDEAS.md Engine Lab remaining gap: \"Make spatial fields (fluid density, chemical concentrations, agent trails) render as false-color heatmaps instead of plain state.\" Scope: (1) headless FieldPalette core in org.jwildfire.ca.ui: map a float[] field to ARGB[] through a false-color ramp with min/max normalization (NaN/Inf safety, constant-field degenerate case -> single color, monotonic ramp contract); (2) a small FieldView capability interface (supportsHeatmap/setHeatmap) that adapters can implement; implement it for the scalar-field engines already exposed to the panel — Gray-Scott (V concentration), Physarum (trail map), LBM2D/3D (density) — where their adapters currently paint plain state; (3) panel wiring: a 'False-color field' checkbox near the preview that flips the mode on FieldView adapters (disabled when unsupported), survives engine switches; (4) contract tests: FieldPalette mapping math (ends of ramp, monotonicity, constant field, NaN containment) + at least one adapter heatmap toggle test (Physarum or Gray-Scott: output changes with toggle, ARGB stays valid); (5) IDEAS.md annotation, CHANGELOG, VERSION 1.0.83, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building heatmap field visualization",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796745526386,
-      "updatedAt": 1796745526412
+      "updatedAt": 1796746212484
+    },
+    {
+      "id": "45",
+      "subject": "Fluid metrics overlay (throughput + viscosity profile)",
+      "description": "Fluid entry's remaining gap (IDEAS.md): a metrics overlay showing throughput and viscosity profile for the fluid engines. Scope: (1) headless FluidMetrics core (org.jwildfire.ca.fluid): compute metrics from engine state — LBM2D/3D: mean flow speed (from getVelocity()/density-weighted), throughput through a vertical cross-section, effective viscosity from tau (nu=(tau-0.5)/3 profile); SPH: mean particle speed (FluidParticle vx/vy). Return a small immutable metrics record; NaN/empty-state safe. (2) Contract tests with synthetic fields: uniform flow gives known throughput, quiescent field gives zero, empty/degenerate input safe. (3) Panel wiring: a 'Metrics' toggle that paints a small text overlay on the preview (drawn in PreviewPanel.paintComponent) showing the metrics of the current engine when it is a fluid engine; toggle state survives engine switches (like the heatmap hook). (4) IDEAS.md annotation (fluid entry metrics gap -> done), CHANGELOG, VERSION 1.0.84, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building the fluid metrics overlay",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796746212576,
+      "updatedAt": 1796746212644
     }
   ]
 }
