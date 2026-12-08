@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.56] - 2026-12-08
+
+### Added (JWildfire)
+- **Engine-to-OBJ/MTL export path** — closes the ROADMAP "OBJ/MTL export: PARTIAL" gap. New `ca/export/ObjGeometry` + `VoCObjExporter` (real usemtl/newmtl materials, inline vertex colors, 128-material cap with vertexcolor overflow fallback). Adapters export full 3D voxel volumes, planar 2D cells, and attractor trajectories as polylines. Engine Lab "Export OBJ" button. 6 export tests (suite now 19).
+
 ## [1.0.55] - 2026-12-08
 
 ### Added (JWildfire)

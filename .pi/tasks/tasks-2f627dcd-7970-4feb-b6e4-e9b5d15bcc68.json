@@ -1,5 +1,5 @@
 {
-  "nextId": 17,
+  "nextId": 18,
   "tasks": [
     {
       "id": "11",
@@ -65,13 +65,25 @@
       "id": "16",
       "subject": "3D LBM (D3Q19) engine + UI wiring",
       "description": "Last remaining Phase 2 fluid gap (\"LBM 3D D3Q19: NOT IMPLEMENTED\"). Implement org.jwildfire.ca.fluid.LatticeBoltzmann3DEngine (D3Q19 lattice, BGK collision, Zou/He or bounce-back walls), reuse Grid3DSliceAdapter pattern for volume MIP preview, Engine Lab entry with params, contract tests. Build+test, bump v1.0.55, commit+push JWildfire + root.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Implementing 3D LBM fluid engine",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796726523720,
-      "updatedAt": 1796726599167
+      "updatedAt": 1796726953810
+    },
+    {
+      "id": "17",
+      "subject": "Engine-to-OBJ/MTL export path",
+      "description": "Last \"PARTIAL\" Phase 2 item (ROADMAP): OBJ/MTL export for 3D CA and attractors — PointCloudOBJWriter exists (point-cloud only), no MTL writer, no engine->export path. Implement export: 3D CA voxels -> OBJ cubes/point mesh + MTL material, attractor traces -> OBJ polylines + MTL. Wire into Engine Lab (Export OBJ button), tests, bump v1.0.56, commit+push.",
+      "status": "in_progress",
+      "activeForm": "Building engine-to-OBJ/MTL export path",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796726953825,
+      "updatedAt": 1796726967768
     }
   ]
 }
