@@ -1,5 +1,5 @@
 {
-  "nextId": 18,
+  "nextId": 19,
   "tasks": [
     {
       "id": "11",
@@ -77,13 +77,25 @@
       "id": "17",
       "subject": "Engine-to-OBJ/MTL export path",
       "description": "Last \"PARTIAL\" Phase 2 item (ROADMAP): OBJ/MTL export for 3D CA and attractors — PointCloudOBJWriter exists (point-cloud only), no MTL writer, no engine->export path. Implement export: 3D CA voxels -> OBJ cubes/point mesh + MTL material, attractor traces -> OBJ polylines + MTL. Wire into Engine Lab (Export OBJ button), tests, bump v1.0.56, commit+push.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building engine-to-OBJ/MTL export path",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796726953825,
-      "updatedAt": 1796726967768
+      "updatedAt": 1796728894891
+    },
+    {
+      "id": "18",
+      "subject": "3D Particle Life engine variant",
+      "description": "Last open engine sub-item from the Phase 2 gap closures (ROADMAP Particle Life entry notes \"3D variant still open\"). Implement ParticleLife3DEngine (3D positions, asymmetric attraction matrix, torus wrap in 3D, velocity caps learned from the 2D wrap bug fix in v1.0.53). Wire into Engine Lab with volume MIP preview (consistent with Grid3DSliceAdapter/LatticeBoltzmann3DAdapter), live-tunable params, contract test (torus wrap bounds in 3D, buffer geometry, live tuning), bump v1.0.57, commit+push both repos.",
+      "status": "in_progress",
+      "activeForm": "Implementing 3D Particle Life variant",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796728894909,
+      "updatedAt": 1796728910966
     }
   ]
 }

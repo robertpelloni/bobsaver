@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.57] - 2026-12-08
+
+### Added (JWildfire)
+- **3D Particle Life engine** — the v1.0.53 Tom Mohr force model in a toroidal volume (asymmetric matrix, repulsive core, true-modulo wrap + velocity caps on all axes). Volume MIP preview with z-modulated brightness, live-tunable Radius/Beta/Friction, particle-cloud OBJ export. 20 tests total.
+
 ## [1.0.56] - 2026-12-08
 
 ### Added (JWildfire)

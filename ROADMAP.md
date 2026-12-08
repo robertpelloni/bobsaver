@@ -24,7 +24,7 @@ We are adopting the massive computational library of *Visions of Chaos* (softolo
 - [x] **Agent-Based Modeling (ABM)** (verified 2026-12-08):
     - [x] Boids (Separation/Alignment/Cohesion): `abm/BoidEngine.java`.
     - [x] Physarum network generation: `abm/PhysarumEngine.java`.
-    - [x] Particle Life (2D): IMPLEMENTED v1.0.53 — `abm/ParticleLifeEngine.java` (Tom Mohr style, asymmetric attraction matrix), wired into Engine Lab with 5 params. 3D variant still open.
+    - [x] Particle Life (2D + 3D): IMPLEMENTED v1.0.53 (2D `abm/ParticleLifeEngine.java`) + v1.0.57 (3D `abm/ParticleLife3DEngine.java`, toroidal volume, volume MIP preview) — both wired into Engine Lab.
 - [ ] **Fluid Dynamics (Grid & Particle)** (verified 2026-12-08):
     - [x] Lattice Boltzmann D2Q9 (2D): `fluid/LatticeBoltzmannEngine.java` + `fluid/FluidEngine.java`.
     - [x] LBM 3D (D3Q19): IMPLEMENTED v1.0.55 — `fluid/LatticeBoltzmann3DEngine.java` (BGK collision, bounce-back walls, sphere obstacle), Engine Lab MIP preview. Closes the Phase 2 fluid gap.
