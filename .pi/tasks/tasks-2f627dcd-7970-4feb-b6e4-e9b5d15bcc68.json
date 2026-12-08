@@ -1,5 +1,5 @@
 {
-  "nextId": 51,
+  "nextId": 52,
   "tasks": [
     {
       "id": "50",
@@ -12,6 +12,18 @@
       "blockedBy": [],
       "createdAt": 1796752629440,
       "updatedAt": 1796753637889
+    },
+    {
+      "id": "51",
+      "subject": "Task #51: flame + frame-sequence OBJ/MTL export with emission materials",
+      "description": "Finish the OBJ/MTL scope (IDEAS entry): extend export beyond Engine Lab outputs to flame renders and animation frame sequences. New FlameObjExporter over the existing ObjGeometry/VoCObjExporter seam: (a) heightfield/displacement OBJ from a rendered flame's luminance with a real MTL emission material (Ke lines from pixel/palette colors), (b) flame point-cloud OBJ with emission MTL, (c) animation frame-sequence mode (numbered frame_%04d.obj/.mtl pairs, ceil/stride contract like the timeline recorder). Deterministic tests via RenderHarness's fixed flame (task #40): vertex/face counts, MTL Ke emission present, OBJ syntax validity, frame-count contract, byte-determinism. Close-out: IDEAS.md annotation, CHANGELOG [1.0.90], VERSION.md, HANDOFF.md, commits+push both repos.",
+      "status": "completed",
+      "activeForm": "Building flame/animation OBJ+MTL export",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796753813687,
+      "updatedAt": 1796754377074
     }
   ]
 }

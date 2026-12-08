@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.90] - 2026-12-08
+
+### Added (JWildfire)
+- **Flame + frame-sequence OBJ/MTL export** — `FlameObjExporter`: flame renders -> heightfield/displacement meshes (luminance-displaced grid + quads) and thresholded point clouds, plus a frame-sequence mode over a `FrameSource` seam — all with real MTL emission (`Ke`) so the glow survives import into Blender/MeshLab. `VoCObjExporter` gained quad-face support and an emission-mode overload (legacy writes stay byte-identical). `FlameObjExportTest`: 6 contracts. Full suite 191 tests / 0 failures / 5 intentional skips.
+
 ## [1.0.89] - 2026-12-08
 
 ### Added (JWildfire)
