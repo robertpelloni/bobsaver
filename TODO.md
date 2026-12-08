@@ -50,17 +50,17 @@
 
 - [x] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** IMPLEMENTED v1.0.54 (single-phase core) + v1.0.59 (multiphase: two miscible fluids with per-phase properties and cohesion mixing) — `fluid/SphFluidEngine.java`, Engine Lab entry.
 
-- [ ] **Video Interpolation Pipeline (Phase 3):** UNVERIFIED — submodule claim, not hub code
+- [x] **Video Interpolation Pipeline (Phase 3):** DONE v1.0.65 (model-call layer) — FILM/RIFE integration via `org.jwildfire.ml.VideoInterpolationWrapper`. (Was "UNVERIFIED — submodule claim, not hub code".) *Follow-up: file-level Easy Movie Maker hookup (frame extraction/encoding).*
     - [x] Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker. DONE v1.0.65 — `org.jwildfire.ml.VideoInterpolationWrapper` over the RPC bridge (params-aware infer, packed [2,...] frame pair + alpha); 4 headless wire-contract tests. File-level Easy Movie Maker hookup remains as follow-up work.
 
-- [ ] **Audio & Speech Architecture (Phase 3):** UNVERIFIED — submodule claim, not hub code
+- [x] **Audio & Speech Architecture (Phase 3):** DONE v1.0.66 (model-call layer) — F5-TTS/Zonos integration via `org.jwildfire.ml.SpeechGenerationWrapper`. (Was "UNVERIFIED — submodule claim, not hub code".)
     - [x] Implement `SpeechGenerationWrapper.java` using `PythonEnvironmentManager` and `PythonRPCBridge` to interface with F5-TTS/Zonos. DONE v1.0.66 — `org.jwildfire.ml.SpeechGenerationWrapper` over the RPC bridge (text/speed params on the widened `Map<String,?>` channel); 4 headless wire-contract tests.
 
 - [ ] **Electric Sheep Network Revival (Phase 4):** UNVERIFIED — submodule claim, not hub code
     - Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.
 
 - [ ] **Advanced ML Features (Phase 3):** UNVERIFIED — submodule claim, not hub code (greenfield)
-    - Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters.
+    - [x] Extend `StableDiffusionWrapper.java` to support "Real-time Latent Space Audio Reactivity" using FFT spectrum arrays to perturb generation parameters. DONE v1.0.69 — truth note: the class was verified absent, so `org.jwildfire.ml.StableDiffusionWrapper` was CREATED and extended together; `AudioReactiveParams.fromSpectrum` maps bass→cfg / treble→steps / mid→seed deterministically; 5 headless tests.
     - Implement `DatasetGenerator.java` to procedurally generate massive datasets of synthetic images and captions for fine-tuning custom SDXL/Flux LoRAs.
 
 - [ ] **UI/UX Enhancements:**

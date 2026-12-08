@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.69] - 2026-12-08
+
+### Added (JWildfire)
+- **StableDiffusionWrapper + audio reactivity** — text-to-image over `MlBridge` (sdxl/flux) and `AudioReactiveParams`: deterministic FFT-spectrum → generation-param perturbation (bass→cfg, treble→steps, mid→seed). 5 headless tests. Phase 3 Video Interpolation / Audio & Speech blocks closed at the model-call layer.
+
 ## [1.0.68] - 2026-12-08
 
 ### Added (JWildfire)
