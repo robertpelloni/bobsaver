@@ -1,6 +1,8 @@
 # Omni-Workspace Global TODO
 
-> **Truth pass, 2026-11-19:** This list previously marked nearly every Visions of Chaos / FFM / ML item complete. Those items, if they exist at all, live in the **JWildfire submodule — not in this hub — and are UNVERIFIED from bobsaver**, whose pinned JWildfire master is currently a skeleton (8 `src/` files vs 2,137; see README Blocker). They are unchecked below until verified in that repo itself. Only hub/dashboard work verified in this repo's own handoff record stays checked. Duplicate Phase 3 scaffolding entries have been de-duplicated.
+> **Truth pass, 2026-11-19:** This list previously marked nearly every Visions of Chaos / FFM / ML item complete. Those items, if they exist at all, live in the **JWildfire submodule — not in this hub — and are UNVERIFIED from bobsaver**. They are unchecked below until verified in that repo itself. Only hub/dashboard work verified in this repo's own handoff record stays checked. Duplicate Phase 3 scaffolding entries have been de-duplicated.
+>
+> **Update, 2026-12-07:** The JWildfire skeleton blocker is resolved — full source tree recovered at `ef147c8b` (see CHANGELOG 1.0.46). The VoC engine files listed below (org.jwildfire.ca: Gray-Scott, Turing, Boids, Physarum, attractors, 3D CA) do exist in the recovered tree, but remain unchecked pending verification from inside the JWildfire repo.
 >
 > The original preamble — "tasks for AI agents to execute autonomously without pausing" — is **withdrawn**. Owner-gated items (submodule merges, re-pins, sync.ps1) must not be auto-run.
 

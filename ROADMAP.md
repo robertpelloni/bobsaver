@@ -14,7 +14,7 @@
 ## Phase 2: "Visions of Chaos" (VoC) Assimilation (In Progress)
 We are adopting the massive computational library of *Visions of Chaos* (softology.pro) to transform JWildfire into the ultimate laboratory.
 
-**All items in this phase: UNVERIFIED — claimed in the JWildfire submodule, not hub code, not verified from bobsaver, and JWildfire master is currently a skeleton (see README Blocker).**
+**All items in this phase: UNVERIFIED — claimed in the JWildfire submodule, not hub code, not verified from bobsaver. (2026-12-07: the JWildfire skeleton blocker is resolved — the full source tree is restored at `ef147c8b` — but these claims still need verification from inside the JWildfire repo itself.)**
 - [ ] **Comprehensive Analysis:** Analyzed VoC's architecture, ML installer, and algorithmic catalog (documented in `JWildfire/VOC_ANALYSIS.md`).
 - [ ] **Cellular Automata Engine:**
     - [ ] Port VoC's 1D and 2D CA rulesets into JWildfire `org.jwildfire.ca`.
@@ -55,3 +55,6 @@ Single-page dashboard, pure-Go backend (no sqlite/GORM/Fiber), fail-closed auth,
 
 ## 1.0.45 status (2026-11-19)
 Truth pass only: README / VISION / ROADMAP / TODO / HANDOFF corrected to match the code that is actually here. No new capability. Blocker remains the JWildfire skeleton; owner-gated submodule merge resolution is still pending.
+
+## 1.0.46 status (2026-12-07)
+Branch reconciliation + JWildfire wipe recovery: the 6d851b50 source-tree wipe is repaired (union of healthy `main` + `308e1f8d` JavaFX modernization line, both HANDOFF records preserved); JWildfire `main`/`master`/jules unified at `ef147c8b` and re-pinned. projectm unified at `17d28ec75` (jules-ffb00a99 content was already on origin/main; README banner retained). apophysis-j / MilkDrop3 / electricsheep jules branches verified merged or reverse-merged. bobmani staged-deletion footgun backed up and reverted. README Blocker resolved.

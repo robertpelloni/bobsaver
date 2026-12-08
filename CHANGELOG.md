@@ -1,3 +1,21 @@
+# Omni-Workspace Root Changelog
+
+All notable changes to the root workspace and submodule architecture will be documented in this file.
+
+## [1.0.46] - 2026-12-07
+
+### Fixed
+- **JWildfire source-tree wipe recovery** (third instance of the documented wipe class, cf. ddc #277, Simply-Love-SM5 #336): commit `6d851b50` ("chore: sync uncommitted changes") had deleted 5,216 files (entire `src/org` + `resources/org`, 2.18M lines) on the master line; merge `e2539122` (the pinned commit!) cemented the loss while framing it as "keep deletions of MainEditorFrame/TinaController". Both files were wipe casualties, not design decisions. Recovered via union merge of healthy `main` (5,773-file tree, VoC engines) with `308e1f8d` (JavaFX Transformations modernization: ARCHITECTURE.md, Camera/LayersTabControllerFX, fxmls) plus post-wipe doc deltas; HANDOFF.md records from both lines unioned. Tree verified byte-identical across main/master. Root submodule pin updated off the gutted commit.
+- **bobmani staged-deletion footgun**: 73 files (6,001 deletions incl. .gitmodules, Cargo.toml, all docs) were staged-but-uncommitted in the MilkDrop3 nested submodule — the exact "deletion marker" pattern from the Protocol Sync Guardrail. Nondestructively backed up to `backups/` and reverted.
+- **CHANGELOG double-header**: stranded `# Omni-Workspace Root Changelog` H1 mid-file moved to top; entry order preserved.
+
+### Changed
+- **projectm reconciliation**: local `main` fast-forwarded 45 commits to `origin/main` (already contained jules-ffb00a99 work: GraphicsBackend.hpp, renderer/audio fixes + build-artifact cleanup); `master`'s README "UNBRANDED VIBES" banner retained via union merge with badges retargeted to `main`; `master` + `jules-1661493...` reverse-merged to the unified tip. All three branches pushed unified at `17d28ec75`.
+- **JWildfire branch unification**: `main`, `master`, `jules-9169863700792038266-e794b8d0` all at `ef147c8b` (full-tree recovery + doc-delta adoption).
+- **MilkDrop3**: bobmani pointer advanced `8a88f84` -> `33c73d7` (87 commits: KSM v2.0.0-alpha33 pin, cargo rename app->bobmani 0.2.31, doc symlink fixes; tree health 35->37 entries verified); jules branch fast-forwarded to main.
+- **apophysis-j**: jules branches reverse-merged to main; `maven.yml` conflict resolved keeping "Build and Test" step name + both artifact patterns (fat jar for headless Rhino fixes + thin jar) with 7d retention; CHANGELOG entries unioned.
+- **electricsheep**: all 3 jules branches verified 0 unique commits (already merged/obsolete) — no action needed.
+
 ## [1.0.45] - 2026-11-17
 
 - Fixed (found by exhaustive probe tests, promoted to regression tests): pipeline workspace-escape traversal, state-snapshot/DB-backup filename collisions, queue duplicate task IDs (atomic seq), null-vs-[] JSON in conflicts/prune/shadow/submodule lists.
@@ -18,10 +36,6 @@
 ### Changed
 - Dashboard consolidated to one page (geiss/src/App.jsx): all backend routes wired with labelled forms, descriptions and tooltips, value-ordered; purple accent removed.
 - scripts/sync_all.py: dropped stale BeatDrop entry (not a submodule).
-# Omni-Workspace Root Changelog
-
-All notable changes to the root workspace and submodule architecture will be documented in this file.
-
 ## [1.0.41] - 2026-11-08
 
 ### Added

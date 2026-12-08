@@ -1,6 +1,32 @@
 # Session Handoff
 
-## Current summary (2026-11-19, v1.0.45, head 11ad1cee)
+## Current summary (2026-12-07, v1.0.46)
+
+### What happened this session
+1. **JWildfire source-tree wipe RECOVERED** (the v1.0.45 blocker — now resolved):
+   - Root cause confirmed: commit `6d851b50` ("chore: sync uncommitted changes") deleted 5,216 files / 2.18M lines (all of `src/org` + `resources/org`) on the master line. Merge `e2539122` — which the root PINNED — cemented the loss while its message framed it as "keep deletions of MainEditorFrame/TinaController". Those two files were wipe casualties, not design decisions (ARCHITECTURE.md still synchronizes through TinaController; `308e1f8d` modified both). Third instance of the documented wipe class (cf. ddc #277, Simply-Love-SM5 #336).
+   - Recovery: union merge of healthy `main` (00476234, full 5,773-file tree + VoC engines) with `308e1f8d` (full tree + JavaFX Transformations modernization: ARCHITECTURE.md, Camera/LayersTabControllerFX, camera_tab/layers_tab.fxml). Post-wipe doc deltas (AGENTS/CLAUDE env-injection blocks, README alpha banner) adopted. Both HANDOFF records (VoC-analysis + JavaFX-modernization) unioned — no content lost. `main` = `master` = jules branch = `ef147c8b`, all pushed. Root pin updated off the gutted commit.
+2. **projectm unified at `17d28ec75`**: local main was 45 behind origin/main, which already contained the jules-ffb00a99 work (GraphicsBackend.hpp, renderer/audio fixes) + build-artifact cleanup. master's README "UNBRANDED VIBES" banner retained via union (badges retargeted to main). master + jules-1661493 reverse-merged. All pushed.
+3. **bobmani staged-deletion footgun**: 73 files (6,001 deletions incl. .gitmodules, Cargo.toml, all docs) staged-but-uncommitted in MilkDrop3's nested bobmani submodule — the exact "deletion marker" pattern from the Protocol Sync Guardrail. Backed up to `backups/bobmani-staged-deletions-20261207-235704.patch` and reverted nondestructively. bobmani pointer then advanced `8a88f84` -> `33c73d7` (87 commits; tree health 35->37 verified per guardrail) and committed in MilkDrop3.
+4. **Remaining jules branches**: apophysis-j both branches reverse-merged (CHANGELOG conflicts unioned; maven.yml keeps "Build and Test" name + both fat/thin artifact patterns, 7d retention); MilkDrop3 jules branch fast-forwarded (`borg` gitlink removal was intentional — `84b0671`, renamed to tormentnexus); electricsheep's 3 branches verified 0 unique commits. geiss has no jules branches; its aios/fwber WIP left untouched (live work).
+5. **Docs governance**: CHANGELOG double-header fixed (stranded H1 moved to top), VERSION.md -> 1.0.46, README/ROADMAP/TODO blocker notes updated to "RESOLVED".
+
+### Key lessons for successor models
+- **Never trust a merge commit message over the tree diff.** `e2539122`'s message named 2 files; the actual loss was 5,216. Always `git diff --stat` merge^2..merge and count tree files before accepting a "keep deletions" resolution.
+- **`git cherry` patch-equivalence does not mean content equivalence** — add-then-delete sequences hide in it. JWildfire local main's commits were all patch-equivalent to origin/main, yet the trees differed by 2.18M lines because of the later wipe.
+- When merging a line that deleted files the other line kept, git silently auto-deletes unmodified files. Use `git merge --no-commit` + `git checkout <good-side> -- .` to force the union, then verify `git diff` between result and good side is empty.
+- The wipe signature to watch for: a "chore: sync uncommitted changes" / "auto checkpoint" commit touching thousands of files with near-total deletions. Tree-health check (top-level entries vs first parent, must not drop below half) before any push of a merge result.
+
+### Open items / next steps
+- Verify the recovered JWildfire tree actually compiles (gradle build) — not attempted this session.
+- VoC engine claims in ROADMAP/TODO remain UNVERIFIED pending in-repo verification (files exist in the recovered tree).
+- geiss nested aios/fwber WIP disposition is owner-gated (telemetry).
+- `scripts/test_sync_all.py` is untracked test scaffolding — kept, to be folded into the sync tooling or archived.
+
+
+---
+
+## Prior summary (2026-11-19, v1.0.45) — superseded 2026-12-07
 
 - bobsaver is a submodule hub with essentially no application code of its own (see `README.md`). The only hub-native work in the record below is the single-page dashboard in `geiss/src/App.jsx`, its pure-Go backend, and `scripts/system_tray.py`.
 - **Blocker:** JWildfire master is a skeleton — `src/` has 8 files vs 2,137 on the branch carrying the real tree; `tina/base` was mass-deleted in 6d851b50, a restore attempt was reverted, and a merge was aborted 2026-11-17. Owner decision pending: promote the branch tree to master, or keep master docs-only. Do not piecemeal-restore.
