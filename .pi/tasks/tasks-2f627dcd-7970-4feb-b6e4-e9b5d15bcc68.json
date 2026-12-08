@@ -1,5 +1,5 @@
 {
-  "nextId": 38,
+  "nextId": 39,
   "tasks": [
     {
       "id": "11",
@@ -317,13 +317,25 @@
       "id": "37",
       "subject": "Particle Life spatial hash + measured evidence",
       "description": "From the IDEAS.md benchmark entry: make the O(n^2) Particle Life neighbor loop a measurable optimization target (spatial hash like SPH already uses) instead of a guess. Scope: (1) read JWildfire ParticleLifeEngine.java (and the 3D variant) to find the pairwise force loop; (2) implement a spatial hash grid (cell = interaction radius; rebuild per step, query neighbor cells) behind the same math so results stay correct; (3) correctness test: brute-force reference vs spatial-hash forces on randomized configs within tight tolerance (summation-order differences allowed ~1e-9); (4) timing evidence: a small headless benchmark comparing brute vs hash at production-ish particle counts (print results; avoid flaky hard assertions on wall time); (5) update the IDEAS.md/TODO benchmark entry with the measured outcome, CHANGELOG, VERSION 1.0.76, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Optimizing Particle Life with a spatial hash",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796740351302,
-      "updatedAt": 1796740351313
+      "updatedAt": 1796741033428
+    },
+    {
+      "id": "38",
+      "subject": "Engine Lab first-class params (Life3D/Boids/Physarum knobs)",
+      "description": "IDEAS.md Engine Lab growth entry: wire the remaining engine knobs as first-class params (Life3D survival/birth ranges, Boids vision radius, Physarum sensor angle). The VoCEnginePanel form auto-binds to engine setters (established pattern from Gray-Scott feed/kill). Scope: (1) inspect Life3DEngine, BoidsEngine, PhysarumEngine for hard-coded knobs lacking public setters; (2) add independent live-tunable setters following the existing setter conventions (clamped ranges, javadoc doc comments); (3) verify the Engine Lab form picks them up via the existing binding (check VoCEngineAdapters/VoCEnginePanel param discovery mechanism); (4) contract test coverage for the new setters (clamp behavior + step-stability with extreme values); (5) update the IDEAS.md Engine Lab growth entry, CHANGELOG, VERSION 1.0.77, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Wiring Engine Lab first-class params",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796741033442,
+      "updatedAt": 1796741033454
     }
   ]
 }

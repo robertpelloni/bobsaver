@@ -1,5 +1,10 @@
 # Omni-Workspace Root Changelog
+## [1.0.77] - 2026-12-08
 
+### Added (JWildfire)
+- **Engine Lab first-class params** — Life 3D birth/survival ranges, full Boids flocking set, full Physarum sensor set wired into the Engine Lab form with tooltips and live tuning. 5 new contract tests (clamping + extreme-value step-stability); all suites green.
+
+## [1.0.76] - 2026-12-08
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
 ## [1.0.76] - 2026-12-08
