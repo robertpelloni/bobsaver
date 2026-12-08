@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.59] - 2026-12-08
+
+### Added (JWildfire)
+- **Multiphase SPH** — closes the last Phase 2 gap ("Multiphase" extension). Two miscible fluid phases with per-phase rest density/stiffness/viscosity sharing one pressure field, unlike-phase cohesion via a new Mixing knob, per-phase hue rendering (blue/amber). 21 tests total. Phase 2 is now complete.
+
 ## [1.0.58] - 2026-12-08
 
 ### Docs (truth pass + roadmap extraction)

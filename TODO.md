@@ -48,7 +48,7 @@
 
 - [x] **Visions of Chaos - Particle Life (3D):** IMPLEMENTED v1.0.57 — `abm/ParticleLife3DEngine.java` (asymmetric attraction matrix in a toroidal volume, all-axis true-modulo wrap + velocity caps), Engine Lab volume MIP preview + particle-cloud OBJ export.
 
-- [ ] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** PARTIAL — core SPH IMPLEMENTED v1.0.54 (`fluid/SphFluidEngine.java`, single-phase, spatial hash, Engine Lab entry). The "multiphase" (two miscible fluids) extension remains open.
+- [x] **Visions of Chaos - Smoothed Particle Hydrodynamics (SPH):** IMPLEMENTED v1.0.54 (single-phase core) + v1.0.59 (multiphase: two miscible fluids with per-phase properties and cohesion mixing) — `fluid/SphFluidEngine.java`, Engine Lab entry.
 
 - [ ] **Video Interpolation Pipeline (Phase 3):** UNVERIFIED — submodule claim, not hub code
     - Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker.

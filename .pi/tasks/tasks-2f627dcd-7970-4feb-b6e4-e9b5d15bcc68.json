@@ -1,5 +1,5 @@
 {
-  "nextId": 20,
+  "nextId": 21,
   "tasks": [
     {
       "id": "11",
@@ -101,13 +101,25 @@
       "id": "19",
       "subject": "Codebase gap re-analysis + roadmap extraction",
       "description": "Outstanding broader directive: full codebase gap re-analysis now that all Phase 2 engine gaps are closed (v1.0.48-1.0.57). Re-verify what remains unimplemented/unwired across the JWildfire fork (VoC features, Phase 3 ML items, editor features), evidence-grade each claim against actual source, and extract the next roadmap items into ROADMAP.md/TODO.md. Reconcile with the \"go nuts\" IDEAS.md Section 4 expansion.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Re-analyzing codebase gaps for roadmap extraction",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796729392579,
-      "updatedAt": 1796729413107
+      "updatedAt": 1796730511137
+    },
+    {
+      "id": "20",
+      "subject": "Multiphase SPH extension (two miscible fluids)",
+      "description": "Last remaining \"still open\" item in Phase 2 (ROADMAP: SPH entry notes \"Multiphase\" extension (two miscible fluids) still open). Extend fluid/SphFluidEngine.java to two miscible fluid phases (per-particle phase type, per-phase rest density/stiffness/viscosity, cross-phase mixing forces), wire phase-color rendering into the SphFluidAdapter (two-hue coloring by phase, blended by speed), live-tunable mixing param, contract test (both phases stay bounded, phase count respected, live tuning stable), bump v1.0.59, commit+push both repos. This completes Phase 2 entirely.",
+      "status": "in_progress",
+      "activeForm": "Implementing multiphase SPH extension",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796730511153,
+      "updatedAt": 1796730527717
     }
   ]
 }
