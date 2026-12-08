@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.66] - 2026-12-08
+
+### Added (JWildfire)
+- **SpeechGenerationWrapper** — F5-TTS/Zonos speech synthesis over `MlBridge` (text/speed as params; codec now encodes Number|String). 4 headless wire-contract tests. Empty tensors allowed for text-only models.
+
 ## [1.0.65] - 2026-12-08
 
 ### Added (JWildfire)

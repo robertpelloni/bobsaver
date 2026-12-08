@@ -54,7 +54,7 @@
     - [x] Integrate local video interpolation tools (FILM, RIFE) by creating `VideoInterpolationWrapper.java` using the `PythonEnvironmentManager` and `PythonRPCBridge` scaffolding to support Easy Movie Maker. DONE v1.0.65 — `org.jwildfire.ml.VideoInterpolationWrapper` over the RPC bridge (params-aware infer, packed [2,...] frame pair + alpha); 4 headless wire-contract tests. File-level Easy Movie Maker hookup remains as follow-up work.
 
 - [ ] **Audio & Speech Architecture (Phase 3):** UNVERIFIED — submodule claim, not hub code
-    - Implement `SpeechGenerationWrapper.java` using `PythonEnvironmentManager` and `PythonRPCBridge` to interface with F5-TTS/Zonos.
+    - [x] Implement `SpeechGenerationWrapper.java` using `PythonEnvironmentManager` and `PythonRPCBridge` to interface with F5-TTS/Zonos. DONE v1.0.66 — `org.jwildfire.ml.SpeechGenerationWrapper` over the RPC bridge (text/speed params on the widened `Map<String,?>` channel); 4 headless wire-contract tests.
 
 - [ ] **Electric Sheep Network Revival (Phase 4):** UNVERIFIED — submodule claim, not hub code
     - Implement `DecentralizedClient.java` to handle NIO socket connections, polling for fractal rendering jobs, and submitting finished frame results to the tracking server.

@@ -1,5 +1,5 @@
 {
-  "nextId": 27,
+  "nextId": 28,
   "tasks": [
     {
       "id": "11",
@@ -185,13 +185,25 @@
       "id": "26",
       "subject": "VideoInterpolationWrapper (FILM/RIFE via RPC bridge)",
       "description": "TODO.md Phase 3 sub-item line 54: integrate local video interpolation tools (FILM, RIFE) by creating VideoInterpolationWrapper.java using the PythonEnvironmentManager and PythonRPCBridge scaffolding (now org.jwildfire.ml). Scope: wrapper class over MlBridge (model ids \"film\"/\"rife\") exposing frame-pair interpolation (MlTensor frameA/frameB + alpha in [0,1]), packing both frames into one wire tensor [2,...] with a small optional \"params\" extension to MlJson requests (backward compatible; response unchanged). Validation of matching shapes + alpha range. Headless tests against the JDK mock HTTP server asserting the wire layout (data concat, shape [2]+orig, alpha param) and error paths. The Easy Movie Maker file-level hookup stays a separate future task (note it in the TODO flip). Flip TODO line 54 with DONE evidence, CHANGELOG, VERSION 1.0.65, Gradle gate, commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building VideoInterpolationWrapper",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796734468830,
-      "updatedAt": 1796734492813
+      "updatedAt": 1796734945227
+    },
+    {
+      "id": "27",
+      "subject": "SpeechGenerationWrapper (F5-TTS/Zonos via RPC bridge)",
+      "description": "TODO.md Phase 3 sub-item line 57: implement SpeechGenerationWrapper.java using PythonEnvironmentManager + PythonRPCBridge (now org.jwildfire.ml) to interface with F5-TTS/Zonos. Design: wrapper over MlBridge with model ids \"f5-tts\"/\"zonos\"; speak(text, speed) -> MlTensor audio waveform [samples]; params channel must widen from Map<String,Double> to Map<String,?> (Number|String encoded accordingly in MlJson; VideoInterpolationWrapper callers unaffected) so the text prompt travels as params:{text, speed}. Validation: non-blank text, speed in (0,4]. Headless tests on the JDK mock HTTP server: wire assertions (text escaping, speed param), response passthrough, validation rejections. Flip TODO line 57 with DONE evidence, CHANGELOG, VERSION 1.0.66, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building SpeechGenerationWrapper",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796734945249,
+      "updatedAt": 1796734990587
     }
   ]
 }
