@@ -41,7 +41,7 @@
 - [ ] **FFM Native Bridge Implementation (MilkDrop3):** UNVERIFIED — submodule claim, not hub code
     - Create `MilkDropBinding.java` via Java 21 FFM.
     - Create native C++ stub `jw_md_bridge.cpp` to expose headless endpoints.
-- [ ] **ML Orchestration Scaffolding (Phase 3):** UNVERIFIED — submodule claim, not hub code (greenfield — VERIFIED ABSENT 2026-12-08)
+- [x] **ML Orchestration Scaffolding (Phase 3):** DONE v1.0.63–1.0.66 — hub code landed in `org.jwildfire.ml` (RPC bridge + venv manager + FILM/RIFE and F5-TTS/Zonos wrappers); the Python-side model services remain to be stood up. (Was "UNVERIFIED — submodule claim, not hub code (greenfield — VERIFIED ABSENT 2026-12-08)".)
     - [x] Implement `PythonRPCBridge.java` to act as the communication layer with local Python virtual environments running Stable Diffusion / Audio generative tasks. DONE v1.0.63 — implemented as `org.jwildfire.ml.PythonRpcMlBridge` (plus `MlBridge`/`MlTensor`/`MlJson`): HTTP/JSON loopback RPC, 7 headless mock-server tests. ONNX Runtime impl left as a documented future `MlBridge`.
     - [x] Implement Python virtual environment manager (`PythonEnvironmentManager.java`) to handle the setup and lifecycle of `voc_base`, `voc_sd` environments from Java. DONE v1.0.64 — `org.jwildfire.ml.PythonEnvironmentManager` (+ `EnvSpec`/`EnvHandle`/`CommandRunner` seam): idempotent venv create + stamped pip installs, phantom-creation check, 8 headless tests.
 <!-- Truth pass 2026-11-19: an exact duplicate of this block appeared again below; removed. 2026-12-08: the second near-duplicate block (PythonEnvironmentManager) merged here. -->
