@@ -42,7 +42,7 @@ Sourced from VoC's local execution philosophy, integrated directly into JWildfir
     - [ ] Implement isolated virtual environments (following VoC's `voc_base`, `voc_sd` pattern) to manage model dependencies. VERIFIED ABSENT 2026-12-08 — no `voc_*` venvs exist; `VoC/MachineLearning/voc_*.txt` are VoC data-dump descriptions, not environments.
 - [ ] **Text-to-Image / Video Pipeline:**
     - [ ] Integrate Stable Diffusion (SDXL/Flux/SD3.5) local inference.
-    - [ ] Implement video interpolation (FILM, RIFE) for Easy Movie Maker. VERIFIED ABSENT 2026-12-08 (the only "Flux/FILM"-class hits in Java are the `FluxFunc` fractal variation and the "Escher Flux" script — unrelated to ML models).
+    - [x] Implement video interpolation (FILM, RIFE) for Easy Movie Maker. DONE v1.0.91 (file-level hookup) — `org.jwildfire.ml.MovieFrameInterpolation` + `MlFrameInterpolator` + **Interpolate Frames...** button in Easy Movie Maker (7 contract tests). (Was VERIFIED ABSENT 2026-12-08 — the only "Flux/FILM"-class hits in Java were the `FluxFunc` fractal variation and the "Escher Flux" script; FILM/RIFE inference itself runs in the local Python service, so direct in-render interpolation remains open.)
 - [ ] **Audio & Speech Architecture:**
     - [ ] Integrate MusicGen and Riffusion for procedural audio. VERIFIED ABSENT 2026-12-08.
     - [ ] Implement F5-TTS / Zonos for high-quality speech. VERIFIED ABSENT 2026-12-08.

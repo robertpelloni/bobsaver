@@ -1,5 +1,5 @@
 {
-  "nextId": 52,
+  "nextId": 53,
   "tasks": [
     {
       "id": "50",
@@ -24,6 +24,18 @@
       "blockedBy": [],
       "createdAt": 1796753813687,
       "updatedAt": 1796754377074
+    },
+    {
+      "id": "52",
+      "subject": "Task #52: Easy Movie Maker file-level FILM/RIFE frame interpolation hookup",
+      "description": "File-level Easy Movie Maker hookup for video interpolation (TODO.md:53-54 follow-up, ROADMAP.md:45). Headless MovieFrameInterpolation service: PNG frame sequence in -> interpolated sequence out through a pluggable FrameInterpolator seam; default impl packs frame pairs into VideoInterpolationWrapper (FILM/RIFE over the Python RPC bridge). Graceful contract: ML bridge unavailable -> honest diagnostic IOException, no fake interpolation, no partial output left behind. Contract tests with deterministic test-double: output count = in + (in-1)*factor, naming/ordering, empty/1-frame/bad-size cases, error cleanup; wrapper-seam availability smoke guarded by assumptions. UI: Interpolate frames... entry in Easy Movie Maker (factor dialog, background thread, honest unavailability dialog). Close-out: IDEAS/CHANGELOG [1.0.91]/VERSION.md/HANDOFF.md, commits+push both repos. Sibling item (audio SpectrumTimeline hookup) stays queued.",
+      "status": "in_progress",
+      "activeForm": "Building the Easy Movie Maker interpolation hookup",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796754552005,
+      "updatedAt": 1796754618938
     }
   ]
 }

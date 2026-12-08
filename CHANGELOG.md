@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.91] - 2026-12-08
+
+### Added (JWildfire)
+- **Easy Movie Maker file-level FILM/RIFE frame interpolation** (TODO.md Phase 3 follow-up) — `org.jwildfire.ml.MovieFrameInterpolation` (PNG-sequence -> interpolated sequence: exact contract n + (n-1)*factor frames at alphas j/(factor+1); loud failures on bad input; failed runs leave no half-sequence) + `MlFrameInterpolator` (ARGB <-> [3,H,W] channel-first tensors over `VideoInterpolationWrapper`/`PythonRpcMlBridge`; ML-down surfaces the documented "frame interpolation unavailable" diagnostic — never fake frames) + an **Interpolate Frames...** button in Easy Movie Maker (frame dir + factor 1-8 + output dir, background thread). `MovieFrameInterpolationTest`: 7 contracts. Full suite 198 tests / 0 failures / 5 intentional skips.
+
 ## [1.0.90] - 2026-12-08
 
 ### Added (JWildfire)
