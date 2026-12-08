@@ -15,21 +15,25 @@
 We are adopting the massive computational library of *Visions of Chaos* (softology.pro) to transform JWildfire into the ultimate laboratory.
 
 **All items in this phase: UNVERIFIED — claimed in the JWildfire submodule, not hub code, not verified from bobsaver. (2026-12-07: the JWildfire skeleton blocker is resolved — the full source tree is restored at `ef147c8b` — but these claims still need verification from inside the JWildfire repo itself.)**
-- [ ] **Comprehensive Analysis:** Analyzed VoC's architecture, ML installer, and algorithmic catalog (documented in `JWildfire/VOC_ANALYSIS.md`).
-- [ ] **Cellular Automata Engine:**
-    - [ ] Port VoC's 1D and 2D CA rulesets into JWildfire `org.jwildfire.ca`.
-    - [ ] Implement Hodgepodge (chemical reactions) and Multi-scale Turing Patterns.
-    - [ ] Port 3D Cellular Automata (B56/S45 Moore 3D).
-- [ ] **Agent-Based Modeling (ABM):**
-    - [ ] Boids (Flocking) integration (Separation/Alignment/Cohesion).
-    - [ ] Physarum (Slime Mold) network generation.
-    - [ ] Particle Life simulations (2D/3D).
-- [ ] **Fluid Dynamics (Grid & Particle):**
-    - [ ] Port Lattice Boltzmann Method (LBM) D2Q9 simulations.
-    - [ ] Implement Multiphase Smoothed Particle Hydrodynamics (SPH).
-- [ ] **Fractals & Physics:**
-    - [ ] Integrate Mandelbulb and Hypercomplex 3D/4D fractals into the `RaymarchingVisualizer`.
-    - [ ] Add Strange Attractor (Lorenz, Rossler) visualizations.
+- [x] **Comprehensive Analysis:** VoC architecture/ML/algorithm catalog documented in `JWildfire/VOC_ANALYSIS.md` (verified present, 76 lines, 2026-12-08).
+- [x] **Cellular Automata Engine** (verified 2026-12-08 in `JWildfire/src/org/jwildfire/ca/` — 16 files, compile-verified v1.0.47):
+    - [x] 1D/2D CA rulesets ported: `ElementaryCAEngine`, `ConwayLifeEngine`, `CyclicCAEngine` (implements `CellularAutomataEngine`).
+    - [x] Hodgepodge (`HodgepodgeEngine`) and Multi-scale Turing Patterns (`TuringPatternEngine`) implemented.
+    - [x] 3D Cellular Automata ported: `CellularAutomata3DEngine`, `Life3DEngine`.
+    - [ ] **UI wiring + tests: MISSING** — no reference to `org.jwildfire.ca` exists outside the package itself (docs aside). Engines are dead code from the user's perspective. See TODO "VoC Engine UI Wiring".
+- [x] **Agent-Based Modeling (ABM)** (verified 2026-12-08):
+    - [x] Boids (Separation/Alignment/Cohesion): `abm/BoidEngine.java`.
+    - [x] Physarum network generation: `abm/PhysarumEngine.java`.
+    - [ ] Particle Life simulations (2D/3D): **NOT IMPLEMENTED** (no matching file).
+- [ ] **Fluid Dynamics (Grid & Particle)** (verified 2026-12-08):
+    - [x] Lattice Boltzmann D2Q9 (2D): `fluid/LatticeBoltzmannEngine.java` + `fluid/FluidEngine.java`.
+    - [ ] LBM 3D (D3Q19): **NOT IMPLEMENTED** (engine is D2Q9 only).
+    - [ ] Multiphase SPH: **NOT IMPLEMENTED**.
+- [ ] **Fractals & Physics** (verified 2026-12-08):
+    - [x] Mandelbulb/Hypercomplex fractals referenced in `RaymarchingVisualizer.java` (mandelbulb/hypercomplex/quaternion code paths present) — depth of integration unverified.
+    - [x] Strange Attractors (Lorenz, Rossler): `math/AttractorEngine`, `math/LorenzAttractorEngine`, `math/RosslerAttractorEngine`.
+- [x] Gray-Scott reaction-diffusion (`GrayScottEngine`) implemented (was listed under TODO; engine verified 2026-12-08).
+- [ ] OBJ/MTL export for 3D CA and Attractors: **PARTIAL** — `PointCloudOBJWriter.java` exists (point-cloud OBJ only); no MTL writer, no engine->export path.
 
 ## Phase 3: Machine Learning & Generative AI Orchestration (Planned)
 Sourced from VoC's local execution philosophy, integrated directly into JWildfire's pipeline (requiring local GPU).

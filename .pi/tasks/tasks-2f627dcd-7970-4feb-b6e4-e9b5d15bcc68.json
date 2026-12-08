@@ -1,5 +1,5 @@
 {
-  "nextId": 9,
+  "nextId": 10,
   "tasks": [
     {
       "id": "8",
@@ -12,6 +12,18 @@
       "blockedBy": [],
       "createdAt": 1796712699217,
       "updatedAt": 1796714050005
+    },
+    {
+      "id": "9",
+      "subject": "Verify VoC engine claims in-repo",
+      "description": "Verify the VoC engine claims (Gray-Scott, Turing patterns, Boids, Physarum, attractors, 3D CA) actually exist and are wired into the recovered JWildfire tree; update ROADMAP.md/TODO.md checkmarks with evidence.",
+      "status": "in_progress",
+      "activeForm": "Verifying VoC engine claims in JWildfire",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796714254560,
+      "updatedAt": 1796714304728
     }
   ]
 }

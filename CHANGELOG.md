@@ -2,6 +2,16 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.49] - 2026-12-08
+
+### Verified
+- **VoC engine claims verified in-repo** (JWildfire `ef147c8b`): all 16 engines in `src/org/jwildfire/ca/` exist and compile — CA (Elementary 1D, Conway 2D, Cyclic, Hodgepodge, Turing patterns, 3D CA/Life), ABM (Boids, Physarum), Fluid (LBM D2Q9), Math (Lorenz/Rossler/Attractor). Gray-Scott verified. VOC_ANALYSIS.md confirmed.
+
+### Found missing (now honestly tracked in ROADMAP.md/TODO.md)
+- Particle Life, SPH, 3D LBM (D3Q19): not implemented.
+- OBJ/MTL export: partial (`PointCloudOBJWriter` point-cloud only, no MTL).
+- **Real gap identified: zero UI wiring and zero tests for all 16 engines** — nothing outside `org.jwildfire.ca` references them. New TODO item "VoC Engine UI Wiring" tracks the Section 5 work.
+
 ## [1.0.48] - 2026-12-08
 
 ### Added

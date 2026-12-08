@@ -13,26 +13,14 @@
     - *Result:* Successfully merged AI feature branches in BeatDrop and projectm using `-X theirs`.
 - [x] **LLM Instruction Normalization:**
     - Rewrite `CLAUDE.md`, `GEMINI.md`, `GPT.md`, and `copilot-instructions.md` in all repos to contain ONLY the single line: `> PLEASE READ docs/UNIVERSAL_LLM_INSTRUCTIONS.md`. Remove redundancy.
-- [ ] **Visions of Chaos - Comprehensive Analysis:** UNVERIFIED — submodule claim, not hub code
-    - Conduct deep-dive analysis of Softology's Visions of Chaos algorithms, revision history, and ML architecture.
-    - *Result:* Documented in `JWildfire/VOC_ANALYSIS.md`. Updated `INTEGRATION_PLAN.md`.
-- [ ] **Visions of Chaos - Cellular Automata Scaffold:** UNVERIFIED — submodule claim, not hub code
-    - Create the `org.jwildfire.ca` package within the `JWildfire` submodule.
-    - Implement a basic `CellularAutomataEngine` interface.
-    - Port the standard 1D and 2D "Game of Life" ruleset as the first VoC integration proof-of-concept.
-- [ ] **Visions of Chaos - Complex CA:** UNVERIFIED — submodule claim, not hub code
-    - Implement the **Hodgepodge machine** (chemical reaction simulation) engine.
-    - Implement **Cyclic CA** and **Multi-scale Turing Patterns**.
-- [ ] **Visions of Chaos - 3D CA:** UNVERIFIED — submodule claim, not hub code
-    - Implement the 3D version of the CA framework to support voxel-based simulations.
-- [ ] **Visions of Chaos - Physarum:** UNVERIFIED — submodule claim, not hub code
-    - Implement the Physarum (slime mold) network simulation.
-- [ ] **Visions of Chaos - Strange Attractors:** UNVERIFIED — submodule claim, not hub code
-    - Implement the Lorenz and Rossler attractor engines in `org.jwildfire.ca.math`.
-- [ ] **Visions of Chaos - Reaction Diffusion:** UNVERIFIED — submodule claim, not hub code
-    - Implement the Gray-Scott reaction-diffusion simulation.
-- [ ] **Visions of Chaos - Boids:** UNVERIFIED — submodule claim, not hub code
-    - Implement the flocking simulation using Reynolds' Separation/Alignment/Cohesion rules.
+- [x] **Visions of Chaos - Comprehensive Analysis:** VERIFIED 2026-12-08 in JWildfire repo — `VOC_ANALYSIS.md` exists (76 lines), `INTEGRATION_PLAN.md` present.
+- [x] **Visions of Chaos - Cellular Automata Scaffold:** VERIFIED 2026-12-08 — `org.jwildfire.ca` package with `CellularAutomataEngine` interface, `ElementaryCAEngine` (1D), `ConwayLifeEngine` (2D) exist and compile.
+- [x] **Visions of Chaos - Complex CA:** VERIFIED 2026-12-08 — `HodgepodgeEngine`, `CyclicCAEngine`, `TuringPatternEngine` all exist and compile.
+- [x] **Visions of Chaos - 3D CA:** VERIFIED 2026-12-08 — `CellularAutomata3DEngine`, `Life3DEngine` exist and compile.
+- [x] **Visions of Chaos - Physarum:** VERIFIED 2026-12-08 — `abm/PhysarumEngine.java` exists and compiles.
+- [x] **Visions of Chaos - Strange Attractors:** VERIFIED 2026-12-08 — `math/AttractorEngine`, `LorenzAttractorEngine`, `RosslerAttractorEngine` exist and compile.
+- [x] **Visions of Chaos - Reaction Diffusion:** VERIFIED 2026-12-08 — `GrayScottEngine.java` exists and compiles.
+- [x] **Visions of Chaos - Boids:** VERIFIED 2026-12-08 — `abm/BoidEngine.java` exists and compiles.
 - [ ] **Visions of Chaos - 3D Hub:** UNVERIFIED — submodule claim, not hub code
     - Implement OBJ/MTL export for 3D CA and Attractors.
 - [ ] **FFM Native Bridge Implementation (Geiss):** UNVERIFIED — submodule claim, not hub code
@@ -41,10 +29,11 @@
     - Create `GeissBinding.java` in `JWildfire/src/org/jwildfire/visualizer/geiss/`.
 
 ## Short Term tasks
+- [ ] **VoC Engine UI Wiring (discovered 2026-12-08 — the real remaining gap):** All 16 engines in `JWildfire/src/org/jwildfire/ca/` compile but **nothing outside the package references them** — no UI panel, no menu entry, no tests. Wire them into the JavaFX UI (per ARCHITECTURE.md controller pattern): engine picker, parameter forms with labels/tooltips, live preview canvas, preset save/load. Also add unit tests per engine.
+
 - [x] Update `README.md` in root to point to the new `VISION.md` and `DASHBOARD.md`.
 - [ ] Connect the new `AudioListener` Pub/Sub model in JWildfire to the existing Swing-based Music Visualizer to ensure backward compatibility during the JavaFX rewrite.
-- [ ] **Visions of Chaos - 3D LBM:** UNVERIFIED — submodule claim, not hub code
-    - Implement the 3D version of the Lattice Boltzmann fluid engine.
+- [ ] **Visions of Chaos - 3D LBM:** VERIFIED MISSING 2026-12-08 — `fluid/LatticeBoltzmannEngine.java` is D2Q9 (2D) only; no D3Q19 engine exists. Still to implement.
 - [ ] Extract the local FFT processing code from `AudioCapture.java` into a standalone modular service so that it can be applied to recorded `.wav`/`.mp3` files (for `Easy Movie Maker`), not just live microphone inputs.
 
 ## Backlog / Needs Refactoring
