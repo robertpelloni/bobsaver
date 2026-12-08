@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.73] - 2026-12-08
+
+### Verified (JWildfire)
+- **Hub end-to-end build verified** — `shadowJar` assembles `JWildfire-9.03-SNAPSHOT-all.jar` with every new package (ml, ffm, electricsheep, visualizer.geiss, visualizer.xr). FFM bindings remain proven by the v1.0.67/68 native smokes. Native submodule builds stay owner-gated.
+
 ## [1.0.72] - 2026-12-08
 
 ### Added (JWildfire)

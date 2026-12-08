@@ -67,7 +67,7 @@
     - [x] Build an OpenXR bridge prototype (`OpenXRBridge.java`) to render 3D elements (Mandelbulbs, 3D CA) natively in VR/XR headsets via LWJGL. DONE v1.0.72 — `org.jwildfire.visualizer.xr.OpenXRBridge`: instance/system lifecycle + stereo view config via LWJGL OpenXR 3.3.3, graceful no-headset degradation (5 tests). *Follow-up: per-eye frame loop (session/swapchain/XR_KHR_opengl_enable) to feed engine frames to the compositor.*
 
 - [x] **Dashboard (1.0.42):** consolidate all backend routes onto one value-ordered page; fix backend build (drop dead sqlite) and register pipeline/refactor/server routes so tray quit works.
-- [ ] Build/run native submodules (projectm/MilkDrop3/geiss C++) and JWildfire hub; verify FFM bindings end-to-end.
+- [ ] Build/run native submodules (projectm/MilkDrop3/geiss C++) and JWildfire hub; verify FFM bindings end-to-end. *Verified non-gated parts (2026-12-08, v1.0.73): JWildfire hub builds and assembles end-to-end (shadowJar `JWildfire-9.03-SNAPSHOT-all.jar`, all new packages included); FFM bindings verified end-to-end via g++ compile-and-call smokes (v1.0.67 MilkDrop, v1.0.68 Geiss). REMAINING (owner-gated): building/running the native submodule trees (projectm/MilkDrop3/geiss C++) — those working trees hold intentionally-dirty WIP and are not to be touched without the owner.*
 - [ ] Add auth to read-only-but-sensitive scans if backend is ever exposed beyond localhost.
 
 - [x] 1.0.43 synthesis: fail-closed auth, contract fixes, honest automation, unified shutdown, version/docs truth (see geiss/MANUAL.md). Open owner decisions: aios/fwber telemetry disposition, JWildfire/projectm merge/rebase resolution (do not run sync.ps1).
