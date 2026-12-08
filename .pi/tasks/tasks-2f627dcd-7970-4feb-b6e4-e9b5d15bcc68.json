@@ -1,5 +1,5 @@
 {
-  "nextId": 28,
+  "nextId": 29,
   "tasks": [
     {
       "id": "11",
@@ -204,6 +204,18 @@
       "blockedBy": [],
       "createdAt": 1796734945249,
       "updatedAt": 1796735413170
+    },
+    {
+      "id": "28",
+      "subject": "FFM Native Bridge (MilkDropBinding.java + jw_md_bridge.cpp)",
+      "description": "TODO.md backlog item: FFM Native Bridge Implementation (MilkDrop3) — (1) Create MilkDropBinding.java via Java 21 FFM (java.lang.foreign), (2) create native C++ stub jw_md_bridge.cpp to expose headless endpoints. Constraints: the milkdrop nested submodule's tree is owner-gated WIP — examine READ-ONLY for the extern C contract; all new artifacts go in the JWildfire repo (e.g. src/org/jwildfire/ffm/ + native/), never inside the submodule. MilkDropBinding: Linker/SymbolLookup loading a jw_md_bridge library with graceful 'native lib not built' failure; function descriptors for headless endpoints (init/frame/step/render/shutdown-style). jw_md_bridge.cpp: extern C stub in JWildfire/native with build instructions (g++/cl). Headless tests: binding handles missing lib gracefully, descriptors/symbol names well-formed. If a C++ toolchain exists, compile the stub as a smoke test. Flip the TODO item with evidence, CHANGELOG, VERSION 1.0.67, Gradle gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building MilkDropBinding FFM scaffolding",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796735527695,
+      "updatedAt": 1796735558734
     }
   ]
 }

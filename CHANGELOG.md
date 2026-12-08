@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.67] - 2026-12-08
+
+### Added (JWildfire)
+- **FFM Native Bridge** — `MilkDropBinding.java` (Java 21 FFM) + `native/jw_md_bridge.cpp` (stable `jw_md_*` C-ABI headless stub). 3 tests including a real g++ compile-and-call end-to-end smoke. Graceful fallback when the native lib is absent.
+
 ## [1.0.66] - 2026-12-08
 
 ### Added (JWildfire)
