@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.64] - 2026-12-08
+
+### Added (JWildfire)
+- **PythonEnvironmentManager** — `org.jwildfire.ml` venv lifecycle for `voc_base`/`voc_sd`: idempotent creation + stamped pip installs through an injectable `CommandRunner` seam. 8 headless tests. Completes the Phase 3 ML-orchestration scaffolding pair with the RPC bridge.
+
 ## [1.0.63] - 2026-12-08
 
 ### Added (JWildfire)

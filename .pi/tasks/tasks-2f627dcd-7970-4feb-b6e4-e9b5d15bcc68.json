@@ -1,5 +1,5 @@
 {
-  "nextId": 25,
+  "nextId": 26,
   "tasks": [
     {
       "id": "11",
@@ -161,13 +161,25 @@
       "id": "24",
       "subject": "Local Python RPC inference bridge (org.jwildfire.ml)",
       "description": "Phase 3 first item from TODO.md: establish a local Python RPC (HTTP/JSON) bridge to JWildfire. Per the TODO's own DO rule (\"use a local Python inference RPC bridge (HTTP/JSON) for heavy ML\"), implement org.jwildfire.ml: an MlBridge interface + PythonRpcMlBridge (java.net.http.HttpClient, JSON request {model, data, shape} / response {data, shape}), headless-tested against an in-process mock HTTP server (com.sun.net.httpserver). Avoid new JSON deps if feasible (hand-roll the tiny fixed schema) or use an existing dep if already present in build.gradle. Leave an OnnxRuntimeMlBridge as documented future work. Tests must run without Python. Update TODO.md (Phase 3 item -> DONE, ONNX noted as future impl), CHANGELOG, VERSION 1.0.63; compile-test via Gradle; commit + push both repos.",
-      "status": "in_progress",
+      "status": "completed",
       "activeForm": "Building the Python RPC inference bridge",
       "metadata": {},
       "blocks": [],
       "blockedBy": [],
       "createdAt": 1796733646661,
-      "updatedAt": 1796733663174
+      "updatedAt": 1796734102150
+    },
+    {
+      "id": "25",
+      "subject": "PythonEnvironmentManager (voc_base/voc_sd venv lifecycle)",
+      "description": "TODO.md Phase 3 sub-item (the pair of the just-shipped RPC bridge): implement Python virtual environment manager (PythonEnvironmentManager.java) to handle setup and lifecycle of voc_base, voc_sd environments from Java. Design in org.jwildfire.ml: EnvSpec (name + requirements), PythonEnvironmentManager with ensure(spec) creating venvs via an injectable CommandRunner (ProcessBuilder impl default; stub-injectable for headless tests), interpreter verification, pip requirements install, EnvHandle exposing interpreter path. Reuse MlException. Tests must not require real Python (fake CommandRunner capturing invocations; optional integration test guarded by assumption if python present). Flip TODO line 46 with DONE evidence, CHANGELOG, VERSION 1.0.64, Gradle compile+test gate, commit + push both repos.",
+      "status": "in_progress",
+      "activeForm": "Building PythonEnvironmentManager",
+      "metadata": {},
+      "blocks": [],
+      "blockedBy": [],
+      "createdAt": 1796734102179,
+      "updatedAt": 1796734183507
     }
   ]
 }
