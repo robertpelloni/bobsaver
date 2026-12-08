@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.78] - 2026-12-08
+
+### Added (JWildfire)
+- **Preset ecosystem** — presets/ ships 28 curated Engine Lab looks across every family, with the format documented (presets/README.md), load-dialog discovery, and a round-trip test over every shipped file. Two real format bugs caught while landing (comment escaping, ISO-8859-1 label encoding).
+
 ## [1.0.77] - 2026-12-08
 
 ### Added (JWildfire)
