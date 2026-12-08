@@ -2,6 +2,11 @@
 
 All notable changes to the root workspace and submodule architecture will be documented in this file.
 
+## [1.0.75] - 2026-12-08
+
+### Added (JWildfire)
+- **Apophysis dispositions resolved** — the original `secant` formula ingested as `SecantFunc` (faithful port, 4 contract tests); Moebius covered by `MobiusFunc` (apophysis-j's variant has likely port bugs, documented), Move ≡ affine translation. `APOPHYSIS_MAPPING.md` settled with spot-checks (Lazysusan/Popcorn2 exact, Butterfly constant-normalized). True formula gap closed.
+
 ## [1.0.74] - 2026-12-08
 
 ### Added (docs)
