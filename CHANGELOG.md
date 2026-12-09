@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.105] - 2026-12-08
+
+### Changed
+- **TinaController decomposition, staged slice 3 (steering-corrected target)** — planned as "refresh orchestration" but scoping showed that cluster is thin unique orchestration (no repeated shape, extraction would move code without dedup or testability wins), so the slice redirected to the named file/mutation dispatch target per the steer discipline. Extracted `TinaPaletteOps`: the layer-append merge (`appendLayers`, now pure and unit-tested) plus the three palette-generator entry points (random / create-similar / grab-from-flame) which all funnel into one shared apply-palette cascade but with **three different orderings** of saveUndoPoint / key-frame table rebuild / guards — divergence that was invisible inside the 7,100-line controller and is now pinned by tests (random rebuilds the table before the undo point; similar takes the undo point first and never rebuilds; grab discards key frames and rebuilds inside the cascade). Guard sets pinned per entry (similar guards flame AND layer; random NPEs on a null layer exactly as the original did). Controller keeps the file-dialog handling and 15 one-line palette delegates (generated-UI wiring — moving them is churn). 5 new contract tests; testing caught 5 wrong expectations in the new tests (all against preserved original semantics — including `Layer.setPalette`'s PALETTE_SIZE validation rejecting a bare `new RGBPalette()`, which is original production behavior) and a wrong `SimilarGradientCreator` package guess. Full suite 328 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.104] - 2026-12-08
 
 ### Changed
