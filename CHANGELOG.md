@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.103] - 2026-12-08
+
+### Changed
+- **TinaController decomposition, staged slice 1** — the 7,104-line flame-editor controller gets its first extracted collaborator. The field-edit dispatch cluster (9 slider/textfield change handlers: palette/layer/xform × slider/textfield/reset) moved into a new `TinaFieldEdits` class behind narrow `ViewState`/`Session` seams, replacing nine copies of one guard→write→refresh shape and three inline copies of the palette-`modified` reflection with a single shared implementation. TinaController keeps thin delegating methods with the original signatures (including the two protected xform ones) so every generated call site is untouched and behavior is identical — including deliberately preserved quirks pinned by tests: palette paths guard only on the flame (a null layer NPEs where it always did), xform edits never require a layer, and reset reads defaults from fresh model instances. 8 new contract tests pin the per-kind guard asymmetries, enter/leave exception-safety, refresh ordering, and the shared reflection helper. Full suite 313 tests / 0 failures / 15 intentional skips. Future slices: table-model clusters, refresh orchestration, file/mutation dispatch.
+
 ## [1.0.102] - 2026-12-08
 
 ### Added
