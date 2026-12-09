@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.100] - 2026-12-08
+
+### Added
+- **SPH OpenCL GPU acceleration** (`SphGpu` + crash-isolated `SphGpuProbe`) — the last member of the GPU-compute trio (Particle Life, LBM 2D/3D, SPH), closing the IDEAS.md "Remaining: SPH kernel" note. Three kernels mirror `SphFluidEngine.step()` exactly: poly6 density + per-phase linear EOS, spiky pressure + viscosity Laplacian + unlike-phase cohesion, and integration with wall restitution. Design decision worth keeping: neighbor lists are built on the CPU each step (the engine's spatial hash, flattened to CSR in the exact `neighbors()` walk order) and uploaded — a GPU-side hash rebuild with atomics would be run-to-run nondeterministic and would break both summation-order parity and the determinism contract; the O(n) hash build is cheap and the O(n·k) force math is where the GPU earns its keep. Engine seam follows the established opt-in contract (`setGpuAcceleration`/`isGpuAccelerationActive`, never throws, CPU authoritative). UI: the Engine Lab **GPU accel** toggle now covers SPH as well (four accelerated engines: Particle Life 2D, LBM 2D, LBM 3D, SPH). 4 new tests: 5-step CPU/GPU parity from deterministic seeded two-phase state (x/y/vx/vy/density/pressure), run-to-run determinism, availability diagnostic contract, print-only GPU-vs-CPU benchmark (1024 particles × 20 steps). On this machine the crash-isolated probe denies (broken NVIDIA OpenCL stack) and the parity tests skip honestly — the CPU path stays authoritative. Full suite 289 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.99] - 2026-12-08
 
 ### Added
