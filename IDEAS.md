@@ -18,7 +18,7 @@ This document captures brainstorming, radical refactoring ideas, and ambitious p
 *   **Headless Render Farm Mode:** Create a pure CLI mode for JWildfire that listens on a Redis queue for rendering jobs, allowing a cluster of cheap Raspberry Pis or cloud instances to render high-res fractal sequences collaboratively.
 
 ## 4. Specific Repository Improvements
-*   **apophysis-j:** Deprecate the standalone repo once 100% of the formulas are ingested into JWildfire. Convert it into an archive/reference module to reduce maintenance overhead.
+*   **apophysis-j:** Deprecate the standalone repo once 100% of the formulas are ingested into JWildfire. Convert it into an archive/reference module to reduce maintenance overhead. **UPDATE 2026-12-08 (v1.0.97): DONE** — ingest was already 41/41 (v1.0.75: 38 exact-name shared + 3 dispositions settled: Moebius covered-superset with the apophysis-j port bugs documented, Secant ingested as `SecantFunc`, Move covered by the affine translation). The repo is now an archive/reference module: `ARCHIVE.md` (disposition table + revival guide) + README archive banner + `APOPHYSIS_MAPPING.md` cross-reference. *Owner-gated remainder: flip the GitHub "Archive repository" flag.*
 *   **electricsheep:** Modernize the P2P networking layer. Replace the old BitTorrent/custom tracker logic with IPFS (InterPlanetary File System) for distributing the heavy fractal genome XMLs and rendered frames.
 *   **projectm:** Expose the internal equation compiler to JWildfire via FFM, allowing JWildfire to dynamically generate and inject new MilkDrop preset equations based on AI analysis.
 

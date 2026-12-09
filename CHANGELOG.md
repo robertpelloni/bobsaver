@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.97] - 2026-12-08
+
+### Changed
+- **apophysis-j converted to an archive/reference module** (IDEAS.md deprecation steer: 100% formula ingest was already complete at 41/41 — v1.0.75 settled the 3 near-covered names: Moebius covered-superset with the apophysis-j transcription's port bugs documented, Secant ingested as `SecantFunc`, Move covered by the affine post-translation). The submodule gains `ARCHIVE.md` (the reference-module charter: where the live implementations live (`org.jwildfire.create.tina.variation` + `VariationFuncList.java`), the full disposition table, what is preserved, and a revival guide) and a README archive banner superseding the stale ALPHA notice. JWildfire's `APOPHYSIS_MAPPING.md` gains the source-repo status cross-reference. Docs-only: no code changed, full suite stays 265 tests / 0 failures / 9 intentional skips. *Owner-gated remainder: the GitHub "Archive repository" flag.*
+
 ## [1.0.96] - 2026-12-08
 
 ### Added (JWildfire)
