@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.98] - 2026-12-08
+
+### Added
+- **IPFS phase 2 — verified genome/frame exchange** (IDEAS.md line 64 remainder). `IpfsTransport` gains the write-side `put` seam; `HttpIpfsTransport.put` publishes via kubo `/api/v0/add` (hand-rolled multipart envelope, `cid-version=1&raw-leaves=true&chunker=size-N` pinned so the returned CID is content-computable, 1 MiB single-block cap refuses multi-block DAGs this class cannot verify); `IpfsGenomeMirror.publish` verifies the content address **before AND after** the transport hop (daemon may not misname our content, nor store something other than what was published — both fail loudly, nothing misnamed ever caches). `DecentralizedClient` gains the IPFS exchange seam: `withIpfsMirror(...)`, `ipfs:<cid>` job payloads resolve through the verified mirror to plain genome XML before reaching callers (poisoned mirror cannot substitute a genome), and `submitFrameByCid(...)` publishes frames as content-addressed blocks and sends only the CID (`result-cid` wire message). Legacy inline payloads and `submitFrame` are untouched — the mirror is opportunistic, so an IPFS daemon being down cannot take the client offline. UI: **Publish genome (IPFS)...** button on the Electric Sheep frame beside Fetch (file → verified publish → shareable CID). 16 new contract tests (mirror publish two-sided verification, transport add-path against the stub API server incl. multipart round-trip and the oversize/empty/HTTP-error/unusable-Hash refusals, client IPFS paths incl. tampered-mirror rejection). Full suite 281 tests / 0 failures / 9 intentional skips.
+
 ## [1.0.97] - 2026-12-08
 
 ### Changed
