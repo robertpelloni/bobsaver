@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.99] - 2026-12-08
+
+### Added
+- **Lattice Boltzmann 3D (D3Q19) OpenCL GPU acceleration** (`LatticeBoltzmann3DGpu` + crash-isolated `LatticeBoltzmann3DGpuProbe`) — the 3D sibling of the shipped LBM2D seam. Three kernels mirror `LatticeBoltzmann3DEngine.step()` exactly in the CPU's own order (in-place BGK collision with body force, streaming with fullway bounce-back into the zero-filled buffer, macroscopic recompute in direction order). Unlike the 2D D2Q9 loop (whose scatter ordering needed last-writer-wins + stale-slot replication), the 3D zero-fill plus single-writer slot structure makes the gather kernel exactly equivalent — stream source and bounce target are the same cell s = c - e[d], so the branches are complementary. Engine wiring follows the established opt-in contract (`setGpuAcceleration`/`isGpuAccelerationActive`, never throws, state round-trips host-side every step so a mid-run GPU failure can't leave the CPU path on stale data). UI: Engine Lab **GPU accel** toggle now covers Lattice Boltzmann 3D too (also fixes a latent ClassCastException: the toggle's dispatch blind-cast every non-ParticleLife backend to the 2D engine). 4 new tests: CPU/GPU parity over 5 steps with obstacles (rho + velocity + macro-kernel cross-check), run-to-run determinism, availability diagnostic contract, and a print-only GPU-vs-CPU benchmark (32^3 x 20 steps, no wall-clock assertions). On this machine the crash-isolated probe denies (broken NVIDIA OpenCL stack) and the parity tests skip honestly — the CPU path stays authoritative. Full suite 285 tests / 0 failures / 12 intentional skips.
+
 ## [1.0.98] - 2026-12-08
 
 ### Added
