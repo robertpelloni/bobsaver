@@ -76,7 +76,7 @@
 - [x] **Export tooling program:** DONE — PNG frames + GIF (v1.0.89), flame/frame-sequence OBJ/MTL (v1.0.90), WebM via honest ffmpeg wrapper (v1.0.102).
 - [x] **GPU acceleration program:** DONE (opt-in seams + permanent CPU fallback) — Particle Life, LBM 2D, LBM 3D, SPH OpenCL offload (v1.0.94–1.0.100). Parity suites skip honestly on this machine's broken NVIDIA OpenCL stack; a driver update activates them.
 - [x] **IPFS migration program (Electric Sheep):** DONE all 3 phases (v1.0.98–1.0.101) — verified content-addressed storage with poisoned-mirror rejection.
-- [ ] **TinaController decomposition program:** slices 1–3 DONE (v1.0.103–1.0.105: `TinaFieldEdits`, `TinaTableModels`, `TinaPaletteOps`). Remaining candidates (mouse/key interaction handlers, undo flow) are thinner; decide continue-vs-close when the queue next opens.
+- [x] **TinaController decomposition program:** DONE slices 1–4 (v1.0.103–1.0.107: `TinaFieldEdits`, `TinaTableModels`, `TinaPaletteOps`, `TinaKeyDispatch`) — 35 contract tests over previously-untestable editor logic. Program closed; undo-flow orchestration judged below the value threshold.
 - [x] **Docs-content truth pass:** DONE v1.0.105 — ROADMAP claims re-verified in-repo (FlameObjExporter / IPFS / GPU seams / decomposition confirmed; a stale "flocking/boids" handoff claim checked and correctly excluded), MEMORY.md refreshed (first since 2026-04-22), VISION truth-pass header updated.
 - [ ] **Owner-gated:** apophysis-j GitHub archive flag; geiss nested WIP disposition; native submodule builds (projectm/MilkDrop3/geiss C++).
 - [ ] **Runtime-gated:** NVIDIA driver update (activates GPU parity suites + benchmarks); OpenXR GL binding + swapchain (needs a headset).

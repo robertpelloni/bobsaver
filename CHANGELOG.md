@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.107] - 2026-12-08
+
+### Changed
+- **TinaController decomposition, staged slice 4 (final) — program closed.** Extracted `TinaKeyDispatch`: the editor's arrow/number-key switch (buried in an anonymous `KeyAdapter`) became a pure headless-testable dispatch of (key code, modifiers, drag mode) → action. The 4× repeated modifier ladder now lives once in `moveStep` (alt = rotate/scale; ctrl = 0.1, shift = 10.0, plain = 1.0; precedence alt > ctrl > shift > plain), with MOVE_TRIANGLE vs GRADIENT routing and the preserved quirks pinned by tests — including the arrow-key gradient deltas' original up-is-(1,+1) asymmetry. Controller keeps only the re-entrancy flag and focus handling. 6 new contract tests. **Decomposition program totals (slices 1–4, v1.0.103–107):** `TinaFieldEdits` (field-edit dispatch), `TinaTableModels` (4 editor tables), `TinaPaletteOps` (palette/file dispatch), `TinaKeyDispatch` (keyboard dispatch) — 4 collaborators behind narrow seams, 35 contract tests over previously-untestable editor logic, every preserved quirk pinned. Remaining candidates (undo flow orchestration) judged below the value threshold; program closed with the controller's generated wiring and unique orchestration intentionally left in place. Full suite 334 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.106] - 2026-12-08
 
 ### Changed
