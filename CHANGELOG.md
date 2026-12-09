@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.106] - 2026-12-08
+
+### Changed
+- **Docs-content truth pass** (the named open item from HANDOFF; directive Sections 3–4 governance) — all five governance docs re-verified against the actual JWildfire tree. **MEMORY.md refreshed for the first time since 2026-04-22** (7 months): removed dead BeatDrop submodule entry, marked apophysis ingest complete (41/41), replaced stale class names (`OBJExporter`→`VoCObjExporter`/`FlameObjExporter`, old audio pipeline→`AudioSpectrumService`) and added patterns 6–10 (GPU OpenCL seams + crash-isolated probes, ML bridge + CommandRunner seam, verified content-addressed IPFS storage, contract-test/quirk-pinning discipline, decomposition seams). **ROADMAP**: Phase 2 evidence banner extended to v1.0.105 with the post-v1.0.59 programs itemized; Phase 4 OBJ claim corrected from "PARTIAL — flames/animations open" to DONE (v1.0.90 `FlameObjExporter` verified present); Electric Sheep line updated with client + IPFS progress; 1.0.105 status entry added. **VISION**: truth-pass header updated — the "still missing" list (Particle Life/SPH/3D LBM) and "not present" list (FFM bridges/ML orchestration/3D export/Electric Sheep) were all stale (shipped v1.0.52–1.0.101); aspirations accurately split from verified capability. **TODO**: Current Program Status section added (export/GPU/IPFS programs DONE, decomposition slices 1–3, owner- and runtime-gated items named). One claim was checked and found FALSE before writing: a "flocking/boids DONE" line in an older handoff record has no corresponding code in the tree (no `FlockingEngine`, no `ca/boids/`) — correctly excluded from all docs (truth discipline: verify before marking).
+
 ## [1.0.105] - 2026-12-08
 
 ### Changed

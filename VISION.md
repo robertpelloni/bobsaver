@@ -1,13 +1,14 @@
 # Omni-Workspace Global Vision & Design Architecture
 
-> **ASPIRATIONAL — PARTIALLY REALIZED (truth pass, updated 2026-12-08, v1.0.50)**
+> **ASPIRATIONAL — PARTIALLY REALIZED (truth pass, updated 2026-12-08, v1.0.105)**
 >
-> Everything below remains a stated ambition, not a roadmap of record. Verified state as of v1.0.50 (2026-12-08):
+> Everything below remains a stated ambition, not a roadmap of record. Verified state as of v1.0.105 (2026-12-08):
 >
 > - bobsaver root: `scripts/` sync tooling (with tree-health guards), submodule pointers, VoC *data* dump.
-> - **VoC engine assimilation: PARTIALLY DONE and verified in-repo** (v1.0.49): 16 engines in `JWildfire/src/org/jwildfire/ca/` (CA x7, ABM x2, fluid x2, math x3 + interfaces) compile and are wired to the UI (v1.0.50: "VoC Engine Lab" window with parameter forms + live preview + contract tests). Still missing: Particle Life, SPH, 3D LBM, full 3D rendering.
-> - JWildfire: recovered from the 2026-12 wipe (v1.0.46), full 5,773-file tree, build-verified (v1.0.47), all branches unified.
-> - **NOT verified / not present**: FFM native-visualizer bridge claims, ML orchestration (ONNX/Python RPC, SD/SDXL/Flux, FILM/RIFE, MusicGen/Riffusion, F5-TTS/Zonos), 3D export hub, autonomous DJ, Electric Sheep rendering network. Claims about these remain submodule-asserted or aspirational (see ROADMAP.md Phase 3).
+> - **VoC engine assimilation: largely DONE and verified in-repo** (evidence v1.0.47–v1.0.105): ~20 engine classes/interfaces in `JWildfire/src/org/jwildfire/ca/` — CA (1D/2D/3D incl. Hodgepodge/Turing/Gray-Scott), ABM (Boids, Physarum, Particle Life 2D+3D), fluid (LBM D2Q9 + D3Q19, SPH single- and multi-phase), attractors — all wired to the "VoC Engine Lab" window (parameter forms + live preview + presets + timeline recorder + OBJ/MTL/WebM export + param search + share codes), with GPU acceleration seams for 4 engines and contract/golden tests. Still aspirational: full VoC catalog breadth (e.g. hypercomplex fractal depth), autonomous DJ.
+> - JWildfire: recovered from the 2026-12 wipe (v1.0.46), full tree, build-verified (v1.0.47), all branches unified.
+> - **Verified in-repo since the last pass**: FFM native-bridge endpoints (`MilkDropBinding`/`GeissBinding` + C stubs, g++ smoke-tested — engine cores still to plug in), ML orchestration hub code (`org.jwildfire.ml`: RPC bridge, venv manager, FILM/RIFE + F5-TTS/Zonos + StableDiffusion wrappers, dataset generator — Python model services still to stand up), 3D export hub (`VoCObjExporter`/`FlameObjExporter`/`EngineTimelineRecorder`/`WebmEncoder`), Electric Sheep client + verified IPFS storage (`DecentralizedClient`, `IpfsCid`/`HttpIpfsTransport`/`IpfsGenomeMirror`/`IpfsFrameArchive`).
+> - **Still aspirational**: autonomous DJ, computer-vision auto-parameterization, Python-side model services, native engine cores behind the FFM stubs, decentralized rendering loop.
 >
 > Do not cite the sections below as current capability beyond what this header states.
 
