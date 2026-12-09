@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.102] - 2026-12-08
+
+### Added
+- **WebM export** (`WebmEncoder`) — the timeline recorder's remaining export gap (numbered PNGs + pure-Java GIF shipped in v1.0.89; WebM was deliberately deferred to a wrapper instead of a hand-rolled muxer/codec). Thin, honest ffmpeg wrapper over the injectable `org.jwildfire.ml.CommandRunner` seam (the same one the Python ML lifecycle uses): `availabilityMessage()` probes `ffmpeg -version` once and caches the verdict (missing ffmpeg = named diagnostic, GIF stays the no-dependency fallback, never throws); encode produces constant-quality VP9 (`-crf 30 -b:v 0`, `yuv420p`) from the recorder's exact `baseName_%04d.png` numbering. Honesty contracts: a failed encode **deletes any partial output** before surfacing the stderr tail (a broken export can never look like a real video), and exit-0-with-no-file is a named IOException, not a silent no-op. UI: **Export WebM...** button beside the timeline recorder (availability pre-check with honest denial dialog, worker thread, base-name/fps prompts). 7 contract tests against a fake CommandRunner (pinned argv shape incl. the numbering pattern and VP9 flags, partial-output deletion, exit-0-no-output loud failure, validation-before-process, cached non-throwing availability, bare exit-code naming). Testing surfaced 3 real test-fixture bugs (exact-vs-suffix argv matching, a shared temp dir leaking valid frames across validation cases, missing fixture mkdirs) — all fixed; the encoder itself was correct per the pinned argv dump. Full suite 305 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.101] - 2026-12-08
 
 ### Added
