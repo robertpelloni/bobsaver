@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.95] - 2026-12-08
+
+### Added (JWildfire)
+- **OpenXR per-eye frame loop (headless-verifiable core)** — the documented v1.0.72 follow-up, landed in its locally-verifiable form. `XrFrameLoop`: one frame = wait -> begin -> per-eye (locate -> acquire -> render -> release) -> end -> submit, over `FrameSession`/`EyeRenderer` seams that map 1:1 to the OpenXR calls (`xrWaitFrame`/`xrBeginFrame`/`xrLocateViews`/swapchain acquire+release/`xrEndFrame`/submit) so the GL binding plugs in behind the seam later. Failure contract unit-tested against a scripted fake: a begun frame ALWAYS ends (leaking one wedges the runtime session), released eyes get their acquired target back, failed frames never submit, <2 views rejected with clean unwind. `XrStereoMath`: OpenXR FOV-angle asymmetric-frustum projection (the tan-based construction every conforming runtime uses) + IPD eye placement + point projection, pure math. `StereoSbsRenderer`: engine `ObjGeometry` -> side-by-side stereo PNG (z-buffered point cloud, per-vertex colors from the parallel color list, poisoned-vertex skip, auto-framing with explicit-rig overload) with real horizontal parallax proven by contract. **Stereo SBS...** Engine Lab button renders the current engine's geometry to an SBS PNG any VR photo viewer shows in depth. `XrStereoMathTest` (8) + `XrFrameLoopTest` (6) + `StereoSbsRendererTest` (7) + existing `OpenXRBridgeTest` (5). Full suite 243 tests / 0 failures / 9 intentional skips. *Remaining runtime-gated: GL graphics binding + swapchain image acquisition (`XR_KHR_opengl_enable`) — needs a headset + GL context.*
+
 ## [1.0.94] - 2026-12-08
 
 ### Added (JWildfire)
