@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.94] - 2026-12-08
+
+### Added (JWildfire)
+- **Lattice Boltzmann (2D) GPU acceleration** — `LatticeBoltzmannGpu`: two OpenCL kernels mirroring the CPU D2Q9 step (`lbm_stream` gather-streaming + bounce-back reproducing the CPU loop's last-writer-wins semantics and stale-slot artifact so parity is bit-meaningful; `lbm_collide` BGK collision with inlet override) + `LatticeBoltzmannGpuProbe` crash-isolated child-JVM smoke pass (this machine's NVIDIA OpenCL stack hard-crashes at `clSetKernelArg`, so the probe is the authority and the CPU path stays authoritative here). `LatticeBoltzmannEngine.step()` gained the opt-in GPU path (`setGpuAcceleration`, probe-gated, never-throws; a denied request leaves the CPU path bit-exact; any CL error drops back permanently; re-init releases and reopens the seam at the new grid size). The Engine Lab **GPU accel** toggle now covers Particle Life 2D AND Lattice Boltzmann 2D (honest denial dialog, resets on engine switch). `LatticeBoltzmannGpuTest` (3 parity contracts with obstacles exercising bounce-back paths, skip-guarded) + `LatticeBoltzmannGpuWiringTest` (5 contracts mirroring the Particle Life suite: default-off, honest state, bit-exact fallback, no-residue toggling, sustained GPU/CPU float32 parity) + `EngineBenchmarkTest.benchmarkLbm2DGpuVsCpu` (prints both clocks + speedup where OpenCL works, assumption-skips honestly otherwise). Full suite 222 tests / 0 failures / 9 intentional skips (5 pre-existing + 4 new GPU guards on this broken-driver machine). *Remaining from the GPU entry: SPH kernel (deferred — unverifiable on this machine's broken OpenCL stack).*
+
 ## [1.0.93] - 2026-12-08
 
 ### Added (JWildfire)
