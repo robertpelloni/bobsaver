@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.104] - 2026-12-08
+
+### Changed
+- **TinaController decomposition, staged slice 2** — the four editor table models (transformations, layers, palette colors, relative weights) moved from anonymous `DefaultTableModel` closures into a new `TinaTableModels` class over a narrow `Hooks` seam (22 controller callbacks: state accessors + refresh/undo routing). The bug-prone logic is now headless-testable for the first time: the plain/final/background row arithmetic (`xFormAt`, `transformRowCaption`, `isValidRowIndexForWeight`), the weight-edit rule that finals look editable but write nothing, the xaos A-to-B vs B-from-A transpose semantics, and the palette edit cascade ordering (model rebuild before regeneration). Preserved quirks pinned by tests: layers-table edits land on the CURRENT layer (not the row's), reading a transform cell lazily defaults an UNSET ColorType as a render side effect, empty weight input becomes "0". Controller keeps renderer wiring and column sizing only. 10 new contract tests; testing caught 4 wrong expectations in the new tests (all against preserved original semantics — the extraction was correct) plus a real wiring bug (no-arg hook method shadowing the controller's 5-arg `refreshFlameImage` inside the anonymous class) and a wrong-class import (two `RGBColor` types exist; the palette models use `tina.palette.RGBColor`). Full suite 323 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.103] - 2026-12-08
 
 ### Changed
