@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.101] - 2026-12-08
+
+### Added
+- **IPFS phase 3 — verified frame/AV distribution** (the last named remainder of the IPFS roadmap: "genome + frame distribution, then frame/AV distribution"). `IpfsFrameArchive` publishes an ordered frame sequence as content-addressed blocks plus a hand-rolled JSON manifest (`jw-ipfs-frames` v1: name + ordered frame CIDs) published under its own CID — one manifest CID addresses the whole sequence. Every layer is content-address verified: frames before AND after the publish hop, and on fetch the manifest against its CID first, then each frame against the CID the verified manifest names — a poisoned mirror can neither reorder, swap, nor substitute a frame without the mismatch failing loudly. Manifest parsing is deliberately strict (exact type + version before any embedded CID is trusted). Publish pre-validates every frame so one bad entry never leaves a partial archive on the daemon. Honest size contract: one block per frame, so the transport's 1 MiB single-block limit applies and oversized frames fail by name rather than becoming unverifiable multi-block DAGs. UI: **Publish frames (IPFS)...** / **Fetch frames (IPFS)...** buttons on the Electric Sheep IPFS bar (directory in/out, filename order = sequence order). 9 contract tests (round-trip order/bytes, manifest content-address identity, frame + manifest tamper rejection through cold readers, foreign-manifest and version rejection, lost-block loud failure, empty-input and empty-manifest-list validation). Testing surfaced a real contract subtlety now documented in the tests: the mirror's verified cache legitimately serves published content, so transport-level tamper tests must read through a cold mirror. Full suite 298 tests / 0 failures / 15 intentional skips.
+
 ## [1.0.100] - 2026-12-08
 
 ### Added
