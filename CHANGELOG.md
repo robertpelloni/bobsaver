@@ -1,4 +1,9 @@
 # Omni-Workspace Root Changelog
+## [1.0.96] - 2026-12-08
+
+### Added (JWildfire)
+- **Electric Sheep IPFS genome mirror (read-only phase 1)** — the first slice of the tracker-&gt;IPFS migration, per the IDEAS.md steer (mirror first, render client untouched). `org.jwildfire.electricsheep.ipfs`: `IpfsCid` (CIDv1 raw + sha2-256 in multibase base32lower, hand-rolled RFC 4648 codec anchored to the spec's test vectors, parse/verify/roundtrip contracts — the CID IS the checksum) + `IpfsTransport` seam + `HttpIpfsTransport` (kubo HTTP API `POST /api/v0/cat`, all failure modes as named IOExceptions; daemon liveness via `/api/v0/id` so "daemon down" is never conflated with "block absent") + `IpfsGenomeMirror` (content-address verification before return AND cache — a poisoned mirror, MITM'd daemon, or corrupted cache cannot hand out a genome that doesn't match its name; verified-only cache with copy-in/copy-out buffer hygiene, transport failures never cached, offline `putVerified` archive import). **Fetch genome (IPFS)...** button on the Electric Sheep frame (Swing toolbar beside the JavaFX UI; bad CID / daemon down / content mismatch all land in one honest dialog). 22 contract tests (`IpfsCidTest` 8, `IpfsGenomeMirrorTest` 8, `HttpIpfsTransportTest` 6 with an in-process stub HTTP API server). Full suite 265 tests / 0 failures / 9 intentional skips. *Phase 2 remains: IPFS-backed distribution inside `DecentralizedClient`, then frame exchange.*
+
 ## [1.0.95] - 2026-12-08
 
 ### Added (JWildfire)
