@@ -102,3 +102,6 @@ Full route crawl live on `localhost:8080`: 11 GET 200 (incl. `/system/status`, t
 
 ## Loop E2E browser audit (2026-12-22 /loop, escalated shell, uncommitted)
 CDP listeners attached in a dedicated audit tab (closed after): 568 events, 0 console errors, 0 exceptions; 13×200, 5×401 (exactly the auth-gated calls), 1×404 `favicon.ico` (P2 cosmetic). 15/19 controls fired; 4 correctly guarded (empty-input ×2, no-submodule, quit confirm). Screenshot verified visually, no defects. Matrix: Edge pass, Muse.ai deferred (send gate). Triage P0 none / P1 none / P2 favicon + carried opens.
+
+## Loop budget + Tier-2/3 re-hold (2026-12-22, clock 08:58:39-05:00, uncommitted)
+Shell clock live; no loop-start stamp recorded so remaining budget unconfirmed, all legs complete regardless. Prune `autoPrune` rail re-verified by read; Tier-3 unchanged. CDP 200: Bobbi thread present, no dashboard tab, nothing driven. Muse.ai sweep routed to Robert (needs unanimous 2-model pass + his approval).
