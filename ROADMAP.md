@@ -99,3 +99,6 @@ Gap extraction: 4-button title gap closed in `geiss/src/App.jsx` (Route Task, Re
 
 ## Loop E2E QA pass (2026-12-22 /loop, escalated shell, uncommitted)
 Full route crawl live on `localhost:8080`: 11 GET 200 (incl. `/system/status`, tray, logs, shadow/diff, backup list, queue, conflicts `[]`, drift, prune scan-only); 3 GET 401 fail-closed (`dashboard`, `audit`, `telemetry`); 9 POST no-key 401 zero-side-effect (`autofix`, `route`, `dashboard`, `pipeline`, `refactor`, `telemetry`, `backup`, both shutdowns). CDP 200: no dashboard tab, Bobbi thread present, nothing driven/posted; debate deferred. Browser-console errors unknown (no listener). P0 none; P1 none new. Backend stopped after crawl.
+
+## Loop E2E browser audit (2026-12-22 /loop, escalated shell, uncommitted)
+CDP listeners attached in a dedicated audit tab (closed after): 568 events, 0 console errors, 0 exceptions; 13×200, 5×401 (exactly the auth-gated calls), 1×404 `favicon.ico` (P2 cosmetic). 15/19 controls fired; 4 correctly guarded (empty-input ×2, no-submodule, quit confirm). Screenshot verified visually, no defects. Matrix: Edge pass, Muse.ai deferred (send gate). Triage P0 none / P1 none / P2 favicon + carried opens.
