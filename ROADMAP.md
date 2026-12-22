@@ -108,3 +108,6 @@ Shell clock live; no loop-start stamp recorded so remaining budget unconfirmed, 
 
 ## Loop parity re-hold (2026-12-22 /loop 29m, file-tools only, uncommitted)
 Fresh reads: 19 `App.jsx` fetch sites / 18 URLs mapped to 19 `main.go:14-34` handlers; badge chain `1.0.107`; 3/3 sections; fail-closed `auth.go` + `authMutatingOnly`; all buttons titled; secrets clean. No shell/CDP/Muse.ai legs (blocked, not retried). No code changed; commit/push blocked.
+
+## Loop CDP-target + probe pass (2026-12-22 /loop, file-tools + fetch, uncommitted)
+CDP `:9222` list verified: bare `Muse` page (`https://muse.ai/`, id `C77D49B4…`, no project thread) — debate leg stays deferred (no thread, no tab-driving shell, external-send ladder). No dashboard tab and no `:8080` target in the list; `:8080/` and `/api/system/server/status` both 404 via fetch (backend down, not false-green). Parity re-held: 18 `/api/` call sites all registered, zero `true &&`, 3/3 sections, badge `1.0.107`, fail-closed auth. No builds/tests (shell down, not retried); no code changed; commit/push blocked.
