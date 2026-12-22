@@ -96,3 +96,6 @@ Gap extraction closed file-only: 19 `App.jsx` fetch sites / 18 URLs all register
 
 ## Loop tooltip fix + re-hold (2026-12-22 /loop 29m, file-tools only, uncommitted)
 Gap extraction: 4-button title gap closed in `geiss/src/App.jsx` (Route Task, Refresh, Execute refactor, Refresh Logs) — all 16 buttons now titled, zero-ambiguity hold. Parity re-held: 19 sites / 18 URLs → `main.go:14-34`, badge `1.0.107`, 3/3 sections, fail-closed auth. CDP `:9222` 200 with `Chat — Bobbi` thread `thread/841f6c0d-2015-4b6a-8c8f-d60831b05252`, nothing driven/posted/closed; `:8080` 127.0.0.1 404 = wrong-server probe. `vite build` + `go test` GREEN owed; `VERSION.md` stays `1.0.107`; commit/push blocked.
+
+## Loop E2E QA pass (2026-12-22 /loop, escalated shell, uncommitted)
+Full route crawl live on `localhost:8080`: 11 GET 200 (incl. `/system/status`, tray, logs, shadow/diff, backup list, queue, conflicts `[]`, drift, prune scan-only); 3 GET 401 fail-closed (`dashboard`, `audit`, `telemetry`); 9 POST no-key 401 zero-side-effect (`autofix`, `route`, `dashboard`, `pipeline`, `refactor`, `telemetry`, `backup`, both shutdowns). CDP 200: no dashboard tab, Bobbi thread present, nothing driven/posted; debate deferred. Browser-console errors unknown (no listener). P0 none; P1 none new. Backend stopped after crawl.
